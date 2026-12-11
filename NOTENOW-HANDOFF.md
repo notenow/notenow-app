@@ -56,9 +56,9 @@ Eric wants the code modular and easy to maintain, like ZineNow and ZEditor. Some
 ## Design: direction D, "Hybrid"
 Source files are in `notenow-design.zip` (open the `.dc.html` files in a browser). Files: `Hybrid.dc.html` (both panels open), `HybridCollapsed.dc.html` (collapsed, folders pop-out), `HybridCalendar.dc.html` (busy week), plus earlier directions `Main` (A), `Paper` (B), `Quiet` (C), `Calendar`.
 - Family look from ZineNow and ZEditor, evolved: dark warm theme, orange accent.
-- Wordmark: "Note" white, "Now" bold orange `#f28c38`.
+- Wordmark: "Note" white, "Now" bold burnt orange `#d2581c` (chosen to sit close to ZineNow's `#dd531a`; link text orange `#f4814a`; text on orange is dark).
 - Colours: panels `#151310`, note list `#171512`, writing area `#0e0d0c` (darker than the panels), borders `#2a251f`, text `#ece6dc`, muted text `#a39a8c`, wiki-link `#f6a561` on `rgba(242,140,56,0.14)`.
-- Task bar colours: gold `#e9b44c`, orange `#f28c38`, blue `#7fb2e5`, green `#8fc98f`, rose `#e48b95`, with dark text. Google Calendar events are outlined, not filled.
+- Task bar colours: gold `#e9b44c`, orange `#d2581c`, blue `#7fb2e5`, green `#8fc98f`, rose `#e48b95`, with dark text. Google Calendar events are outlined, not filled.
 - Fonts: DM Sans for the interface, Source Serif 4 for note text.
 - Layout: left panel (full with folders and tags, or a 64px icon rail with a pop-out for folders and tags), note list, writing area, right panel ("This note": outline, backlinks, tasks here; or a thin icon strip with a link-count badge). Both panels collapse.
 - Phone and tablet: panels become slide-in drawers and the editor takes the full screen. Buttons at least 40px high.

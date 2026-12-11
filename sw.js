@@ -4,7 +4,7 @@
 // The list below is made by tools/make-precache.js - run it after changing app files.
 
 // BEGIN FILES (made by tools/make-precache.js)
-const VERSION = 'a39dcdb019';
+const VERSION = '858743a0e5';
 const FILES = [
  "./",
  "css/base.css",
