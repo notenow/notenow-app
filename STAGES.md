@@ -7,3 +7,4 @@ so the commit of each finished stage is listed here. To make a real tag later:
 | Stage | Commit |
 |---|---|
 | stage-1 | c6f9498 |
+| stage-2 | 1caa2c2 |
