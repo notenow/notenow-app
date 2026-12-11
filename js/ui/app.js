@@ -1,5 +1,5 @@
 // app.js - builds the screen: connects each panel to its place and shows the right view in the middle.
-import { state } from '../state.js';
+import { state, setState } from '../state.js';
 import { on } from '../util/events.js';
 import { initLayout } from './layout.js';
 import { mountLeftPanel } from './left-panel.js';
@@ -22,6 +22,14 @@ export function startApp() {
   initEditorEvents(main);
   mountEditorView(main);
   initLayout();
+
+  // phone: choosing a note opens the editor; choosing a folder/search/menu item shows the list
+  on('state', (p) => {
+    if (!p || !document.body.classList.contains('is-phone')) return;
+    if ('selectedId' in p && state.pane !== 'editor') setState({ pane: 'editor' });
+    else if (('filter' in p || 'search' in p || ('view' in p && state.view === 'notes')) && !('selectedId' in p) && state.pane !== 'list') setState({ pane: 'list' });
+  });
+  main.addEventListener('click', (e) => { if (e.target.closest('[data-act="back"]')) setState({ pane: 'list' }); });
 
   let shown = 'notes';
   on('state', () => {

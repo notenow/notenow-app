@@ -1,0 +1,46 @@
+/* responsive.css - tablets and phones. Loaded last so it can adjust everything else.
+   Under 1024px the left and right panels become slide-in drawers.
+   Under 700px (phone) the list and the editor take turns filling the screen. */
+@media (max-width:1023px){
+  .app{grid-template-columns:var(--list-w) minmax(0,1fr)}
+  .app.view-wide{grid-template-columns:minmax(0,1fr)}
+  .panel-list{grid-column:1}
+  .panel-main{grid-column:2}
+  .app.view-wide .panel-main{grid-column:1}
+  .panel-left,.panel-right{position:fixed;top:0;bottom:0;z-index:50;width:min(320px,88vw);transition:transform .22s ease;box-shadow:var(--shadow);grid-column:auto;padding-top:max(16px,env(safe-area-inset-top))}
+  .panel-left{left:0;transform:translateX(-105%)}
+  .panel-right{right:0;transform:translateX(105%);padding-left:18px;padding-right:18px}
+  .app[data-drawer=left] .panel-left,.app[data-drawer=right] .panel-right{transform:none}
+  .only-small{display:inline-flex!important}
+  .only-big{display:none!important}
+  .toolbar{padding:max(12px,env(safe-area-inset-top)) 16px 0}
+  .write-scroll{padding:14px 16px 24px}
+  .note-title{font-size:28px}
+  .cal-head{padding:max(14px,env(safe-area-inset-top)) 16px 0}
+  .cal-legend{padding:10px 16px 0}
+  .cal-grid,.tl-scroll{margin:12px 16px 16px}
+  .tv{padding:12px 16px}
+  .panel-list{padding-top:max(20px,env(safe-area-inset-top))}
+  .scrim{z-index:45}
+}
+@media (max-width:699px){
+  .app,.app.view-wide{grid-template-columns:minmax(0,1fr)}
+  .panel-list,.panel-main,.app.view-wide .panel-main{grid-column:1}
+  .app[data-pane=editor] .panel-list{display:none}
+  .app[data-pane=list] .panel-main{display:none}
+  .app.view-wide .panel-main{display:flex!important}
+  .only-phone{display:inline-flex!important}
+  .cal-head h1{font-size:20px}
+  .cal-head .seg button,.cal-head .btn{padding:0 10px}
+  .cal-legend{display:none}
+  .day{padding:4px 5px}
+  .bar{font-size:11px;padding:0 5px}
+  .cal-dow div{padding:8px 4px}
+  .dlg-back{padding:8px;align-items:flex-end}
+  .tl-name{width:140px}
+  .tl-todayline{display:none}
+  .write-col{min-height:300px}
+}
+@media (min-width:700px){.only-phone{display:none!important}}
+@media (max-width:1023px) and (min-width:700px){.only-phone{display:none!important}}
+.only-phone{display:none}

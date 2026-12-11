@@ -19,7 +19,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 |---|---|
 | `index.html` | The single page: four panel areas and the script that starts the app |
 | `manifest.webmanifest` | Makes the app installable (name, icons, colours) |
-| `sw.js` | Service worker: keeps a copy of the files so the app opens offline |
+| `sw.js` | Service worker: saves every app file at install so the app opens offline (file list made by `tools/make-precache.js`) |
 | `NOTENOW-HANDOFF.md` | Eric's decisions for the whole project |
 | `DECISIONS.md` | Choices made during the overnight build, with reasons |
 | `PROGRESS.md` | Done / next / needs testing with real Google / known problems |
@@ -38,6 +38,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `note-content.css` | Look of rendered markdown (preview) and task lines |
 | `calendar.css` | Calendar, tasks list, selected-day panel, task box |
 | `dialogs.css` | Pop-up boxes |
+| `responsive.css` | Tablet and phone layouts (drawers, one screen at a time) |
 
 ### js/
 | File | What it does |
@@ -92,6 +93,8 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/dialog.js` | Generic pop-ups (confirm, ask for text) |
 | `ui/backup-ui.js` | Export and Import buttons (zip download, file picker) |
 | `ui/timeline-view.js` | Timeline: one row per task along a day ruler |
+| `ui/install.js` | The "Install app" offer |
+| `ui/shortcuts.js` | Keyboard shortcuts (Ctrl+K = search) |
 | `ui/icons.js` | All icons |
 
 ### tests/ and tools/
@@ -103,3 +106,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/browser3.js` | Clicks through Stage 3 (CodeMirror, live view, timeline, export/import) |
 | `tools/editor-build/` | The ONLY build step: packs CodeMirror into one file. `sh tools/editor-build/build.sh` |
 | `tools/make-icons.js` | Makes PNG icons from the SVG ones |
+| `tools/make-precache.js` | Refreshes the file list in `sw.js`. RUN IT after adding or changing app files |
+| `tests/browser4.js` | Phone, tablet, light theme, Ctrl+K |
+| `tests/browser5.js` | Opens the app offline |
+| `tests/run-all.sh` | Runs every test (starts its own test server) |

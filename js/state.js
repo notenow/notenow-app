@@ -9,6 +9,7 @@ export const state = {
   selectedDay: null,        // calendar: the day shown in the right panel
   calDate: null,            // calendar: any day inside the month/week on screen
   sync: { status: 'local', text: 'Local only', at: 0 },
+  pane: 'list',             // phone only: which screen is shown, 'list' or 'editor'
   drawer: null,             // phone/tablet: 'left' | 'right' | null
 };
 export function setState(patch) {

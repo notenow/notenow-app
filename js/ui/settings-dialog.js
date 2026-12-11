@@ -8,6 +8,7 @@ import { state } from '../state.js';
 import { APP_VERSION } from '../config.js';
 import { signInAndSync, signOutAndForget, syncNow, googleUserLabel } from '../google/connect.js';
 import { agoLabel } from '../util/dates.js';
+import { canInstall, installApp } from './install.js';
 
 export async function openSettings() {
   const persistent = await isPersistent();
@@ -19,6 +20,7 @@ export async function openSettings() {
       <div class="dlg-actions left">${signed
         ? '<button class="btn" data-a="sync">Sync now</button><button class="btn danger" data-a="signout">Sign out</button>'
         : '<button class="btn primary" data-a="signin">Sign in with Google</button>'}</div></section>
+    ${canInstall() ? '<section class="set"><h3>App</h3><div class="dlg-actions left"><button class="btn primary" data-a="install">Install NoteNow on this device</button></div></section>' : ''}
     <section class="set"><h3>Look</h3><div class="seg" role="group"><button data-theme="dark" class="${getSetting('theme') === 'dark' ? 'on' : ''}">Dark</button><button data-theme="light" class="${getSetting('theme') === 'light' ? 'on' : ''}">Light</button></div></section>
     <section class="set"><h3>This browser</h3>
       <p class="muted">${listNotes().length} notes saved here. Storage is ${persistent ? 'protected from automatic clean-up.' : 'not yet protected from automatic clean-up.'}</p>
@@ -33,6 +35,7 @@ export async function openSettings() {
     if (a === 'signin') { d.close(); signInAndSync(); }
     else if (a === 'signout') { d.close(); signOutAndForget(); }
     else if (a === 'sync') { d.close(); syncNow(true); }
+    else if (a === 'install') { d.close(); (await installApp()) && toast('NoteNow is installed.'); }
     else if (a === 'persist') { toast((await askPersistent()) ? 'Your notes are now protected.' : 'The browser did not agree. Installing the app usually helps.'); d.close(); }
     else if (a === 'samples') { if (await askConfirm('Remove the example notes that came with the app? Your own notes are not touched.', 'Remove')) { toast(`${await clearSamples()} sample notes removed.`); } }
     else if (a === 'export' || a === 'import') { d.close(); const m = await import('./backup-ui.js'); a === 'export' ? m.exportAll() : m.importZip(); }

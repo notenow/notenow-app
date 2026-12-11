@@ -5,12 +5,13 @@
 Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch main).
 
 ## Done
+- Stage 4 build: phone and tablet layouts (slide-in drawers, list/editor screens on phone), light theme, offline save of every file, install button, Ctrl+K, update notice.
 - Stage 3 build: zip export/import, Timeline, CodeMirror 6 editor module (default; falls back to the simple editor), live view toggle.
 - Stage 2 build: task dates + Add to calendar box, Tasks screen, Month/Week calendar with Gantt bars, +N more, selected-day panel, wiki links with suggestions, backlinks, tags, folders, Google Calendar code.
 - Stage 1 build: PWA shell, local notes (IndexedDB), note list, search, editor + preview toggle, collapsible panels, Google sign-in / Drive sync code (untested with real Google), settings, README.
 
 ## Next
-- Stage 4: phone/tablet layouts (drawers), light theme polish, general polish. Then REVIEW-QUESTIONS.md.
+- Write REVIEW-QUESTIONS.md, final check of all tests, push. (All four stages are built.)
 
 ## Needs testing by Eric with real Google
 - Sign in (Settings > Sign in with Google), the unverified-app warning, consent screen
@@ -18,6 +19,9 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Edit on phone, see it on PC (sync), conflict dialog when both change
 - Deleting a note moves its file to the Drive trash
 - Offline editing then syncing when back online
+- Phone: list screen, tap a note, Back button, menu drawer, right drawer, calendar fit, buttons easy to tap
+- Tablet (portrait and landscape): list + editor, drawers
+- Light theme: Settings > Look > Light
 - Installing the app on the phone / tablet / PC (Chrome menu > Install app)
 - Tick "Add to calendar" on a task: an all-day event appears in Google Calendar with a link back; changing the dates updates it; unticking or deleting the task removes it
 - Opening the link in a calendar event opens the right note (?note=ID)

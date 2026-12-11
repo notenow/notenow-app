@@ -49,6 +49,7 @@ function build(n) {
   shownId = n.id; shownPreview = state.preview;
   el.innerHTML = `
     <div class="toolbar">
+      <button class="icon-btn only-phone" data-act="back" aria-label="Back to the list">${icon('left')}</button>
       <button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button>
       <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>

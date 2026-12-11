@@ -6,16 +6,17 @@ import { listDate } from '../util/dates.js';
 import { listNotes, createNote } from '../data/notes.js';
 import { filterNotes, noteTags, snippetOf } from '../data/query.js';
 import { icon } from './icons.js';
-import { closeDrawers } from './layout.js';
+import { closeDrawers, openDrawer } from './layout.js';
 
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><h2 data-title></h2><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div><div class="nl-items" data-items></div>`;
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div><div class="nl-items" data-items></div>`;
   el.addEventListener('click', (e) => {
+    if (e.target.closest('[data-act=drawer-left]')) return openDrawer('left');
     if (e.target.closest('[data-new]')) return newNote();
     const card = e.target.closest('[data-id]');
-    if (card) { setState({ selectedId: card.dataset.id, preview: state.preview }); closeDrawers(); }
+    if (card) { setState({ selectedId: card.dataset.id, pane: 'editor' }); closeDrawers(); }
   });
   ['state', 'notes'].forEach((n) => on(n, render));
   render();
@@ -32,7 +33,7 @@ function newNote() {
   const folder = state.filter.kind === 'folder' ? state.filter.value : '';
   const body = state.filter.kind === 'tag' ? `#${state.filter.value}\n\n` : '';
   const n = createNote({ title: 'Untitled', folder, body });
-  setState({ selectedId: n.id, preview: false, search: '', view: 'notes' });
+  setState({ selectedId: n.id, preview: false, search: '', view: 'notes', pane: 'editor' });
   closeDrawers();
   setTimeout(() => { const t = document.querySelector('.note-title'); t && (t.focus(), t.select()); }, 50);
 }
