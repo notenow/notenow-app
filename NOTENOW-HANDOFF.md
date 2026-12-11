@@ -75,7 +75,7 @@ Source files are in `notenow-design.zip` (open the `.dc.html` files in a browser
 - Scopes: `drive.file`, `calendar.events`.
 - OAuth Client ID (web application): `156823121332-b5cog6bct4qgbe83g2dfeine87cmukt4.apps.googleusercontent.com`
 - Authorized JavaScript origin: `https://notenow.github.io`. App address: `https://notenow.github.io/notenow-app/`
-- API key (for the file picker): not created yet, to be added here.
+- API key (for the file picker; locked to the website `https://notenow.github.io/*` and to the Picker, Drive and Calendar APIs): `AIzaSyAaYwc1xY7CxrG8XXfCcegtNvhvJAqV6Ks`
 - Never store the client secret anywhere.
 
 ## Open
