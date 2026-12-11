@@ -1,6 +1,6 @@
 // note-list.js - the second column: a list of notes for the chosen folder / tag / search.
 import { state, setState } from '../state.js';
-import { on } from '../util/events.js';
+import { on, onBusy } from '../util/events.js';
 import { esc } from '../util/dom.js';
 import { listDate } from '../util/dates.js';
 import { listNotes, createNote } from '../data/notes.js';
@@ -18,7 +18,7 @@ export function mountNoteList(root) {
     const card = e.target.closest('[data-id]');
     if (card) { setState({ selectedId: card.dataset.id, pane: 'editor' }); closeDrawers(); }
   });
-  ['state', 'notes'].forEach((n) => on(n, render));
+  on('state', render); onBusy(['notes'], render);
   render();
 }
 

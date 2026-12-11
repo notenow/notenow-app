@@ -3,7 +3,7 @@
 import { getSetting, setSetting } from '../data/settings.js';
 import { listNotes } from '../data/notes.js';
 import { setState, state } from '../state.js';
-import { on } from '../util/events.js';
+import { on, emit, syncing } from '../util/events.js';
 import { toast } from '../util/dom.js';
 import { getToken, revoke, signInInteractive, hasValidToken } from './auth.js';
 import { runSync } from './sync.js';
@@ -39,7 +39,7 @@ export async function syncNow(manual = false, allowQuiet = false) {
   if (!getSetting('googleWasSignedIn') || running) return;
   if (!navigator.onLine) return status('offline', 'Offline: saved on this device');
   if (!manual && !allowQuiet && !hasValidToken()) return status('idle', 'Tap to sync');
-  running = true; status('busy', 'Syncing…');
+  running = true; syncing.on = true; status('busy', 'Syncing…');
   try {
     await getToken(manual);
     const r = await runSync({ askConflict });
@@ -51,7 +51,7 @@ export async function syncNow(manual = false, allowQuiet = false) {
   } catch (e) {
     if (e.code === 'needs-signin') status('idle', 'Tap to sign in again');
     else { status('error', 'Sync failed. Will retry.'); if (manual) toast(`Sync problem: ${e.message}`); console.warn('sync failed', e); }
-  } finally { running = false; }
+  } finally { running = false; syncing.on = false; emit('notes', { type: 'syncdone' }); }
 }
 
 let soon;

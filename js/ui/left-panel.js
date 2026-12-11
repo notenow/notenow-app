@@ -1,7 +1,7 @@
 // left-panel.js - the left panel: search, main menu, folders, tags, sync status.
 // Full width (220px) or a thin icon rail (64px) with pop-outs for folders and tags.
 import { state, setState } from '../state.js';
-import { on } from '../util/events.js';
+import { on, onBusy } from '../util/events.js';
 import { esc } from '../util/dom.js';
 import { agoLabel } from '../util/dates.js';
 import { getSetting, setSetting } from '../data/settings.js';
@@ -28,7 +28,7 @@ export function mountLeftPanel(root) {
   el.addEventListener('input', (e) => {
     if (e.target.matches('[data-search]')) { setState({ search: e.target.value, view: 'notes' }); }
   });
-  ['state', 'notes', 'settings'].forEach((n) => on(n, render));
+  on('state', render); onBusy(['notes', 'settings'], render);
   setInterval(render, 60000);          // keeps "Synced 3 min ago" fresh
   render();
 }

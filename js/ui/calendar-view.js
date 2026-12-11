@@ -1,7 +1,7 @@
 // calendar-view.js - the Month and Week calendar. Tasks with a start and due date are drawn as
 // Gantt-style bars; busy days show "+N more"; Google Calendar events are outlined, not filled.
 import { state, setState } from '../state.js';
-import { on } from '../util/events.js';
+import { on, onBusy } from '../util/events.js';
 import { esc } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
 import { today, addDays, startOfWeek, parseYmd, ymd, monthName, dayOfMonth, dayMonth, daysBetween } from '../util/dates.js';
@@ -20,7 +20,7 @@ export function mountCalendarView(root) {
   if (!state.selectedDay) state.selectedDay = today();
   if (!bound) {
     bound = true;
-    ['notes', 'gcal', 'settings'].forEach((n) => on(n, () => { if (state.view === 'calendar') render(); }));
+    onBusy(['notes', 'gcal', 'settings'], () => { if (state.view === 'calendar') render(); });
     on('state', (p) => { if (state.view === 'calendar' && p && ('calDate' in p || 'selectedDay' in p)) render(); });
   }
   el.onclick = onClick;

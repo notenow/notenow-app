@@ -1,6 +1,6 @@
 // timeline-view.js - Timeline: one row per task, a bar from start to due along a scrolling day ruler.
 import { state, setState } from '../state.js';
-import { on } from '../util/events.js';
+import { on, onBusy } from '../util/events.js';
 import { esc } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
 import { today, addDays, daysBetween, startOfWeek, parseYmd, dayOfMonth, monthName, weekdayShort, rangeLabel } from '../util/dates.js';
@@ -16,7 +16,7 @@ export function mountTimelineView(root) {
   if (!state.selectedDay) state.selectedDay = today();
   if (!bound) {
     bound = true;
-    ['notes', 'gcal', 'settings'].forEach((n) => on(n, () => { if (state.view === 'timeline') render(); }));
+    onBusy(['notes', 'gcal', 'settings'], () => { if (state.view === 'timeline') render(); });
     on('state', (p) => { if (state.view === 'timeline' && p && 'selectedDay' in p) render(); });
   }
   el.onclick = onClick;
