@@ -70,6 +70,14 @@ Source files are in `notenow-design.zip` (open the `.dc.html` files in a browser
 3. Zip export and import, Timeline view, live view in the editor.
 4. Phone and tablet layouts, light theme, polish.
 
+## Google setup values (public, safe to keep in the repo)
+- Google Cloud project: NoteNow. Sign-in screen: External, Testing mode, Eric's Gmail as test user.
+- Scopes: `drive.file`, `calendar.events`.
+- OAuth Client ID (web application): `156823121332-b5cog6bct4qgbe83g2dfeine87cmukt4.apps.googleusercontent.com`
+- Authorized JavaScript origin: `https://notenow.github.io`. App address: `https://notenow.github.io/notenow-app/`
+- API key (for the file picker): not created yet, to be added here.
+- Never store the client secret anywhere.
+
 ## Open
 - Decided: Eric already created the free GitHub organization `notenow`. The repo and the web address go there (GitHub Pages).
 - Decided: the Looker Studio panel is left out of version 1.
