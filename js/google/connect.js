@@ -16,11 +16,12 @@ let running = false, lastRun = 0;
 
 export function googleUserLabel() { return getSetting('googleEmail') || ''; }
 
-function status(s, text) { setState({ sync: { status: s, text, at: s === 'ok' ? Date.now() : state.sync.at } }); }
+// overlay=true shows the full-screen "please wait" cover (only when you pressed something).
+function status(s, text, overlay = false) { setState({ sync: { status: s, text, overlay: s === 'busy' && overlay, at: s === 'ok' ? Date.now() : state.sync.at } }); }
 
 export async function signInAndSync() {
   try {
-    status('busy', 'Signing in…');
+    status('busy', 'Signing in to Google…', true);
     await signInInteractive();
     setSetting('googleWasSignedIn', true);
     const mail = await whoAmI(); if (mail) setSetting('googleEmail', mail);
@@ -39,7 +40,7 @@ export async function syncNow(manual = false, allowQuiet = false) {
   if (!getSetting('googleWasSignedIn') || running) return;
   if (!navigator.onLine) return status('offline', 'Offline: saved on this device');
   if (!manual && !allowQuiet && !hasValidToken()) return status('idle', 'Tap to sync');
-  running = true; syncing.on = true; status('busy', 'Syncing…');
+  running = true; syncing.on = true; status('busy', manual ? 'Syncing your notes…' : 'Syncing…', manual);
   try {
     await getToken(manual);
     const r = await runSync({ askConflict });

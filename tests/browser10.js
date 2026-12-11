@@ -20,10 +20,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
     await p.waitForTimeout(300);
     await p.click('[data-act=settings]'); await p.waitForSelector('.dlg');
     await p.click('[data-a=signin]');
-    const t0 = Date.now();
+    const sawOverlay = await p.waitForSelector('.busy:not([hidden])', { timeout: 3000 }).then(() => true, () => false);
     await p.waitForTimeout(3000);
     const alive = await Promise.race([p.evaluate(() => 'ok'), new Promise((r) => setTimeout(() => r('frozen'), 3000))]);
     const n = await p.evaluate(() => window.__n);
+    ok(sawOverlay, `${view}: a please-wait cover shows while signing in`);
+    ok(await p.locator('.busy').isHidden(), `${view}: the cover goes away when done`);
     ok(alive === 'ok', `${view}: page still answers after sign-in`);
     ok(n < 600, `${view}: not redrawing endlessly after sign-in (${n} changes)`);
     ok(errors.length === 0, `${view}: no page errors ${errors.join('|')}`);

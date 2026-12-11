@@ -44,3 +44,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Fix 2: background sync no longer asks Google quietly (the flashing window). It does that once when the app opens; after that it waits for you to press Sync if the sign-in has expired (status shows 'Tap to sync').
 - Fix 3: Month/Week/Timeline froze when signed in to Google (the screen redrew itself endlessly after loading Google events). Now it only redraws when events actually changed. Test added in browser6.
 - Fix 4: freeze right after Google sign-in (calendar/timeline open) reproduced and fixed; also, while a sync runs the screens no longer redraw for every single note saved. Test: browser10.
+- Please-wait cover while signing in or pressing Sync (background syncs only show the small status). Test in browser10.
