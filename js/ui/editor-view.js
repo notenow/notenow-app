@@ -16,8 +16,9 @@ import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { parseTaskLine } from '../text/tasks.js';
 import { toast } from '../util/dom.js';
+import { getSetting, setSetting } from '../data/settings.js';
 
-let el, editor = null, shownId = null, shownPreview = null, bound = false;
+let el, editor = null, shownId = null, shownPreview = null, bound = false, buildToken = 0;
 
 export function mountEditorView(root) {
   el = root; editor = null; shownId = null;
@@ -29,7 +30,7 @@ function onChange(info) {
   if (state.view !== 'notes') return;
   const n = getNote(state.selectedId);
   if (!n) { shownId = null; return showEmpty(); }
-  if (info && info.type === 'bodyfix' && info.id === shownId && !state.preview) { if (editor.getValue() !== n.body) editor.setValue(n.body); return updateMeta(n); }
+  if (info && info.type === 'bodyfix' && info.id === shownId && !state.preview) { if (editor && editor.getValue() !== n.body) editor.setValue(n.body); return updateMeta(n); }
   const external = info && ['loaded', 'synced', 'deleted', 'bodyfix'].includes(info.type);
   if (n.id !== shownId || state.preview !== shownPreview || external && !isTyping()) return build(n);
   updateMeta(n);
@@ -43,6 +44,7 @@ function showEmpty() {
 
 function build(n) {
   if (editor) { editor.destroy(); editor = null; }
+  buildToken++;
   hideSuggestions();
   shownId = n.id; shownPreview = state.preview;
   el.innerHTML = `
@@ -56,6 +58,7 @@ function build(n) {
       <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
       <span style="flex:1"></span>
       <button class="icon-btn only-small" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
+      <button class="btn toggle" data-act="live" hidden title="Live view: hide the markdown symbols on lines you are not editing">Live</button>
       <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
     </div>
     <div class="write-scroll"><div class="write-col">
@@ -69,8 +72,13 @@ function build(n) {
     body.innerHTML = `<div class="note-content">${renderMarkdown(n.body, { titles: new Set(listNotes().map((x) => x.title.toLowerCase())) })}</div>`;
     el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
   } else {
-    editor = createEditor(body, { onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor) });
-    editor.setValue(n.body);
+    const token = ++buildToken;
+    createEditor(body, { live: getSetting('editorLive'), onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor) }).then((ed) => {
+      if (token !== buildToken) return ed.destroy();               // the screen changed while loading
+      editor = ed; ed.setValue(getNote(n.id).body);
+      const live = el.querySelector('[data-act=live]');
+      if (live) { live.hidden = !ed.supportsLive; live.classList.toggle('on', !!getSetting('editorLive')); }
+    });
   }
 }
 function updateMeta(n) {
@@ -96,6 +104,7 @@ export function initEditorEvents(root) {
     if (ed && n) return openTaskEditor({ noteId: n.id, line: +ed.dataset.editLine });
     if (!b) return;
     if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
+    else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');
     else if (b.dataset.fmt && editor) {

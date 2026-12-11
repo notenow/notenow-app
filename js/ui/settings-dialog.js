@@ -27,8 +27,8 @@ export async function openSettings() {
     <section class="set"><h3>Backup</h3><div class="dlg-actions left"><button class="btn" data-a="export">Export all notes (zip)</button><button class="btn" data-a="import">Import notes (zip)</button></div></section>
     <p class="muted small">NoteNow ${APP_VERSION}</p>` });
   d.el.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-theme]');
-    if (t) { setSetting('theme', t.dataset.theme); d.el.querySelectorAll('[data-theme]').forEach((b) => b.classList.toggle('on', b === t)); return; }
+    const t = e.target.closest('button[data-theme]');
+    if (t) { setSetting('theme', t.dataset.theme); d.el.querySelectorAll('button[data-theme]').forEach((b) => b.classList.toggle('on', b === t)); return; }
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'signin') { d.close(); signInAndSync(); }
     else if (a === 'signout') { d.close(); signOutAndForget(); }

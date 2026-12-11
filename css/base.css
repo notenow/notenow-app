@@ -36,3 +36,4 @@ button.chip:hover{border-color:var(--accent)}
 .dot.bad{background:var(--danger)}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bg-active);color:var(--text-strong);border:1px solid var(--border-strong);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow);z-index:100;max-width:90vw}
+.btn.toggle.on{background:var(--bg-active);color:var(--text-strong);border-color:var(--accent)}

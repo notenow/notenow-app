@@ -5,8 +5,8 @@ No server: static files on GitHub Pages. Live at https://notenow.github.io/noten
 
 - Read `NOTENOW-HANDOFF.md` for every decision, `DECISIONS.md` for choices made while building,
   `PROGRESS.md` for what is done / next / needs testing.
-- No build step. Open `index.html` through any static web server (for example `python3 -m http.server 8765`).
-- Tests: `node tests/unit.mjs` (text tools) and `node tests/browser.js` (needs the server above and Playwright).
+- No build step for the app itself (only the editor library is packed once, see `tools/editor-build`). Open `index.html` through any static web server (for example `python3 -m http.server 8765`).
+- Tests: `node tests/unit.mjs` (text tools, calendar maths, zip) and `node tests/browser*.js` (need the server above and Playwright).
 
 ## Rules for the code
 One small file per job. Colours and fonts live only in `css/tokens.css`. Each module is used through a few clear
@@ -52,6 +52,8 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/settings.js` | Small choices in localStorage |
 | `data/notes.js` | The notes: create, change, delete, save locally |
 | `data/sample-notes.js` | Example notes for local-only mode |
+| `data/zip.js` | Makes and reads .zip files (no library) |
+| `data/backup.js` | Notes <-> zip (folders as real folders) |
 | `data/query.js` | Filter by folder / tag / search, counts, snippets |
 | `text/markdown.js` | Markdown to safe HTML |
 | `text/tasks.js` | Task lines: read, write, tick |
@@ -61,7 +63,11 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `calendar/pack.js` | Places task bars in a week row, counts "+N more" |
 | `calendar/items.js` | Turns tasks into calendar items, picks bar colours |
 | `editor/editor.js` | The ONE door to the editor (swap the editor here) |
-| `editor/textarea-editor.js` | The simple editor (plain text box) |
+| `editor/textarea-editor.js` | The simple editor (plain text box); also the fallback |
+| `editor/codemirror-editor.js` | The better editor (CodeMirror 6): colours, undo, checkboxes, suggestions, live view |
+| `editor/cm-theme.js` | Looks of the CodeMirror editor (uses tokens.css names) |
+| `editor/cm-live.js` | Checkboxes, coloured links/tags/dates, and the live view that hides symbols |
+| `editor/vendor/cm6.bundle.js` | CodeMirror packed into ONE file (made by `tools/editor-build`, do not edit) |
 | `google/auth.js` | Google sign-in |
 | `google/drive.js` | Google Drive calls |
 | `google/sync.js` | Notes <-> Drive folder, conflicts |
@@ -84,7 +90,8 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/settings-dialog.js` | Settings box |
 | `ui/conflict-dialog.js` | "Which version do you want to keep?" |
 | `ui/dialog.js` | Generic pop-ups (confirm, ask for text) |
-| `ui/backup-ui.js` | Zip export / import (later) |
+| `ui/backup-ui.js` | Export and Import buttons (zip download, file picker) |
+| `ui/timeline-view.js` | Timeline: one row per task along a day ruler |
 | `ui/icons.js` | All icons |
 
 ### tests/ and tools/
@@ -93,4 +100,6 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/unit.mjs` | Checks the text modules |
 | `tests/browser.js` | Clicks through Stage 1 in a test browser |
 | `tests/browser2.js` | Clicks through Stage 2 (links, tasks, calendar) |
+| `tests/browser3.js` | Clicks through Stage 3 (CodeMirror, live view, timeline, export/import) |
+| `tools/editor-build/` | The ONLY build step: packs CodeMirror into one file. `sh tools/editor-build/build.sh` |
 | `tools/make-icons.js` | Makes PNG icons from the SVG ones |

@@ -21,8 +21,8 @@ export function showSuggestions(info, editor) {
   if (!box) { box = document.createElement('div'); box.className = 'suggest'; document.body.appendChild(box);
     box.addEventListener('mousedown', (e) => { const b = e.target.closest('[data-i]'); if (b) { e.preventDefault(); pick(+b.dataset.i); } }); }
   const ta = document.activeElement;
-  const r = ta && ta.getBoundingClientRect ? ta.getBoundingClientRect() : { left: 100, top: 100 };
-  box.style.left = `${Math.min(r.left + 30, window.innerWidth - 260)}px`; box.style.top = `${Math.min(r.top + 80, window.innerHeight - 220)}px`;
+  const r = info.rect ? { left: info.rect.left - 10, top: info.rect.bottom - 70 } : ta && ta.getBoundingClientRect ? ta.getBoundingClientRect() : { left: 100, top: 100 };
+  box.style.left = `${Math.max(8, Math.min(r.left + 30, window.innerWidth - 260))}px`; box.style.top = `${Math.min(r.top + 80, window.innerHeight - 220)}px`;
   draw();
 }
 function draw() {

@@ -42,3 +42,20 @@ r = packWeek([it('x', '2026-11-30', '2026-12-08')], wk);
 assert.deepEqual([r.segs[0].col0, r.segs[0].col1, r.segs[0].clipL, r.segs[0].clipR], [0, 1, true, false]);
 assert.equal(packWeek([it('y', '2026-12-20', '2026-12-21')], wk).segs.length, 0);
 console.log('calendar tests passed');
+
+// zip export / import
+import { makeZip, readZip, textOf } from '../js/data/zip.js';
+import { exportZip, readNotesFromZip } from '../js/data/backup.js';
+import { writeFileSync } from 'node:fs';
+const z = await makeZip([{ name: 'a/一个笔记.md', data: 'hello '.repeat(50) }, { name: 'b.md', data: 'tiny' }]);
+const back = await readZip(z);
+assert.deepEqual(back.map((e) => e.name), ['a/一个笔记.md', 'b.md']);
+assert.equal(textOf(await back[0].bytes()), 'hello '.repeat(50));
+assert.equal(textOf(await back[1].bytes()), 'tiny');
+const ns = [{ id: 'x1', title: 'Plan: A/B', folder: 'Ads', body: '# Plan\n- [ ] t @2026-12-14', created: 1, updated: 2 }, { id: 'x2', title: 'Plan: A/B', folder: 'Ads', body: 'dup', created: 1, updated: 2 }, { id: 'x3', title: 'Top', folder: '', body: '你好', created: 1, updated: 2 }];
+const zb = await exportZip(ns);
+writeFileSync(process.env.ZIP_OUT || '/tmp/notenow-test.zip', zb);
+const imp = await readNotesFromZip(zb);
+assert.equal(imp.length, 3);
+assert.deepEqual(imp.map((n) => [n.title, n.folder, n.body]), ns.map((n) => [n.title, n.folder, n.body]));
+console.log('zip tests passed');

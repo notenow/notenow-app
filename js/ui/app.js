@@ -10,8 +10,9 @@ import { renderPlaceholder } from './placeholder-view.js';
 import { openDrawer } from './layout.js';
 import { mountCalendarView } from './calendar-view.js';
 import { mountTasksView } from './tasks-view.js';
+import { mountTimelineView } from './timeline-view.js';
 
-const views = { calendar: mountCalendarView, tasks: mountTasksView };  // screens other than the notes view
+const views = { calendar: mountCalendarView, tasks: mountTasksView, timeline: mountTimelineView };  // screens other than the notes view
 
 export function startApp() {
   const main = document.getElementById('main');

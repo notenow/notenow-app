@@ -13,7 +13,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && !/gsi|accounts.google|ERR_/.test(m.text())) errors.push(m.text()); });
-  await p.goto('http://localhost:8765/'); await p.waitForSelector('.card');
+  await p.goto('http://localhost:8765/?editor=textarea'); await p.waitForSelector('.card');
   ok((await p.locator('.card').count()) === 6, 'six sample notes listed');
   await p.screenshot({ path: `${OUT}/s1-main.png` });
 

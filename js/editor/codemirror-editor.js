@@ -1,0 +1,84 @@
+// codemirror-editor.js - the better editor (CodeMirror 6): colours, undo, tick-able checkboxes,
+// [[ and # suggestions, and the optional live view. Follows the contract in editor.js.
+import { EditorState, EditorView, Compartment, keymap, history, historyKeymap, defaultKeymap, markdown, markdownLanguage, markdownKeymap, drawSelection, placeholder } from './vendor/cm6.bundle.js';
+import { theme, highlight } from './cm-theme.js';
+import { liveView } from './cm-live.js';
+
+export function createCodeMirrorEditor(host, opts = {}) {
+  let live = !!opts.live;
+  let external = false;                // true while we put text in ourselves (so it is not "a change")
+  const liveSlot = new Compartment();
+
+  const view = new EditorView({
+    parent: host,
+    state: EditorState.create({
+      doc: '',
+      extensions: [
+        history(), drawSelection(), EditorView.lineWrapping,
+        markdown({ base: markdownLanguage }),
+        keymap.of([...markdownKeymap, ...historyKeymap, ...defaultKeymap]),
+        theme, highlight, placeholder('Start writing…'),
+        liveSlot.of(liveView(() => live)),
+        EditorView.contentAttributes.of({ 'aria-label': 'Note text', spellcheck: 'true' }),
+        EditorView.updateListener.of((u) => {
+          if (u.docChanged && !external && opts.onChange) opts.onChange(u.state.doc.toString());
+          if (u.docChanged || u.selectionSet) suggest(u.view);
+        }),
+      ],
+    }),
+  });
+
+  // [[ and # suggestions (the screen shows the list; see ui/suggest.js)
+  function suggest(v) {
+    if (!opts.onSuggest) return;
+    const sel = v.state.selection.main;
+    if (!sel.empty || !v.hasFocus) return opts.onSuggest(null);
+    const line = v.state.doc.lineAt(sel.head);
+    const before = line.text.slice(0, sel.head - line.from);
+    const rect = v.coordsAtPos(sel.head);
+    let m = /\[\[([^\]\n]*)$/.exec(before);
+    if (m) return opts.onSuggest({ kind: 'wiki', query: m[1], rect, apply: (t) => complete(sel.head - m[1].length, sel.head, `${t}]]`) });
+    m = /(?:^|\s)#([\p{L}\p{N}_\/-]*)$/u.exec(before);
+    if (m) return opts.onSuggest({ kind: 'tag', query: m[1], rect, apply: (t) => complete(sel.head - m[1].length, sel.head, `${t} `) });
+    opts.onSuggest(null);
+  }
+  function complete(from, to, text) {
+    view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length } });
+    view.focus(); opts.onSuggest && opts.onSuggest(null);
+  }
+
+  return {
+    supportsLive: true,
+    getValue: () => view.state.doc.toString(),
+    setValue(text) {
+      if (text === view.state.doc.toString()) return;
+      const sel = view.state.selection.main;
+      external = true;
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: Math.min(sel.anchor, text.length), head: Math.min(sel.head, text.length) } });
+      external = false;
+    },
+    focus: () => view.focus(),
+    destroy: () => view.destroy(),
+    getCursorLine: () => view.state.doc.lineAt(view.state.selection.main.head).number - 1,
+    insertText(text) { view.dispatch(view.state.replaceSelection(text)); view.focus(); },
+    wrapSelection(before, after = before) {
+      const r = view.state.selection.main;
+      const sel = view.state.sliceDoc(r.from, r.to);
+      view.dispatch({ changes: { from: r.from, to: r.to, insert: before + sel + after },
+        selection: sel ? { anchor: r.from + before.length + sel.length + after.length } : { anchor: r.from + before.length } });
+      view.focus();
+    },
+    toggleLinePrefix(prefix) {
+      const line = view.state.doc.lineAt(view.state.selection.main.head);
+      const has = line.text.startsWith(prefix);
+      view.dispatch({ changes: has ? { from: line.from, to: line.from + prefix.length } : { from: line.from, insert: prefix } });
+      view.focus();
+    },
+    scrollToLine(n) {
+      const line = view.state.doc.line(Math.min(view.state.doc.lines, n + 1));
+      view.dispatch({ selection: { anchor: line.from }, effects: EditorView.scrollIntoView(line.from, { y: 'start', yMargin: 20 }) });
+      view.focus();
+    },
+    setLive(on) { live = !!on; view.dispatch({ effects: liveSlot.reconfigure(liveView(() => live)) }); },
+  };
+}
