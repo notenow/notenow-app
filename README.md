@@ -57,6 +57,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/backup.js` | Notes <-> zip (folders as real folders) |
 | `data/query.js` | Filter by folder / tag / search, counts, snippets |
 | `text/markdown.js` | Markdown to safe HTML |
+| `text/whatsapp.js` | Markdown to WhatsApp text style (bold, italic, lists, checkboxes) |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |
@@ -88,6 +89,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/tasks-view.js` | All tasks, grouped by due date |
 | `ui/task-editor.js` | Box for a task's dates and "Add to calendar" |
 | `ui/placeholder-view.js` | Shown for screens built later |
+| `ui/share-dialog.js` | Share / copy box: WhatsApp text, Copy, Share, Open WhatsApp |
 | `ui/settings-dialog.js` | Settings box |
 | `ui/conflict-dialog.js` | "Which version do you want to keep?" |
 | `ui/dialog.js` | Generic pop-ups (confirm, ask for text) |
@@ -111,4 +113,5 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/browser5.js` | Opens the app offline |
 | `tests/browser6.js` | Google sign-in, Drive sync, conflicts, Calendar, checked against a pretend Google |
 | `tests/fake-google.js` | The pretend Google used by `browser6.js` (never used by the app) |
+| `tests/browser7.js` | Share / copy for WhatsApp |
 | `tests/run-all.sh` | Runs every test (starts its own test server) |

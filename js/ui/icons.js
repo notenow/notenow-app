@@ -21,6 +21,7 @@ const P = {
   timeline: '<path d="M4 6h9M4 12h13M4 18h7"/><circle cx="16" cy="6" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="14" cy="18" r="1.5"/>',
   cloud: '<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8z"/>',
   eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  share: '<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
   edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',
 };
 export function icon(name, size = 18, sw = 1.8) {

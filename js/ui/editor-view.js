@@ -14,6 +14,7 @@ import { showSuggestions, hideSuggestions } from './suggest.js';
 import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
+import { openShare } from './share-dialog.js';
 import { parseTaskLine } from '../text/tasks.js';
 import { toast } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
@@ -58,6 +59,7 @@ function build(n) {
       <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
       <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
       <span style="flex:1"></span>
+      <button class="icon-btn" data-act="share" aria-label="Share or copy for WhatsApp" title="Share or copy (WhatsApp)">${icon('share')}</button>
       <button class="icon-btn only-small" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
       <button class="btn toggle" data-act="live" hidden title="Live view: hide the markdown symbols on lines you are not editing">Live</button>
       <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
@@ -105,6 +107,7 @@ export function initEditorEvents(root) {
     if (ed && n) return openTaskEditor({ noteId: n.id, line: +ed.dataset.editLine });
     if (!b) return;
     if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
+    else if (b.dataset.act === 'share') openShare(getNote(state.selectedId));
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');

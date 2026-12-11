@@ -15,3 +15,4 @@
 .two-col h4{margin:0 0 6px;color:var(--text-strong)}
 .conf{background:var(--bg-write);border:1px solid var(--border);border-radius:var(--radius);padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;margin:0 0 10px}
 @media (max-width:640px){.two-col{grid-template-columns:1fr}}
+.share-text{width:100%;margin-top:12px;background:var(--bg-write);border:1px solid var(--border-strong);border-radius:var(--radius);color:var(--text);padding:12px;font-family:var(--font-ui);font-size:14px;line-height:1.5;resize:vertical;min-height:180px}
