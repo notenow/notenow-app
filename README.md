@@ -115,4 +115,5 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/fake-google.js` | The pretend Google used by `browser6.js` (never used by the app) |
 | `tests/browser7.js` | Share / copy for WhatsApp |
 | `tests/browser8.js` | Draggable column lines |
+| `tests/browser9.js` | Top bar: build number, refresh, screen size |
 | `tests/run-all.sh` | Runs every test (starts its own test server) |

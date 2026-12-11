@@ -1,0 +1,20 @@
+/* topbar.css - the thin bar at the top (build number, refresh, display gear). */
+.topbar{flex:none;display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:var(--bg-panel);border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);position:relative;z-index:60}
+.tb-name{font-weight:600;color:var(--text-soft)}
+.tb-build{font-family:var(--font-mono);font-size:11px;color:var(--text-faint)}
+.tb-gap{flex:1}
+.tb-btn{width:26px;height:26px}
+.tb-btn.spin svg{animation:tbspin .8s linear infinite}
+@keyframes tbspin{to{transform:rotate(360deg)}}
+.tb-gear{position:relative}
+.tb-pop{position:absolute;right:0;top:calc(100% + 6px);width:250px;padding:12px 14px;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--shadow);color:var(--text);font-size:13px}
+.tb-pop[hidden]{display:none}
+.tb-pop-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px}
+.tb-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.tb-ctl{display:flex;align-items:center;gap:8px}
+.tb-ctl input{flex:1;min-width:0;margin:0;accent-color:var(--accent)}
+.tb-step,.tb-reset{border:1px solid var(--border-strong);background:transparent;color:inherit;border-radius:6px;cursor:pointer;font:inherit}
+.tb-step{width:28px;height:28px;padding:0;font-size:15px}
+.tb-step:disabled,.tb-reset:disabled{opacity:.4;cursor:default}
+.tb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:var(--text-muted)}
+.tb-reset{padding:3px 12px;font-size:12px}

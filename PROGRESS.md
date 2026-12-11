@@ -40,3 +40,5 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - All column lines can be dragged to resize (double-click resets; widths remembered).
 - Fix: Month/Week/Timeline no longer ask Google quietly for access (that made Google's window flash). Google events show once you are signed in and the sign-in is fresh.
 - Needs testing by Eric with real Google: the Google window no longer flashes when switching Month/Week; Google events appear after Sync.
+- Top bar: build number, refresh button (gets the newest version, keeps your notes) and a gear with a Screen size slider (75-175%). Like ZEditor.
+- Fix 2: background sync no longer asks Google quietly (the flashing window). It does that once when the app opens; after that it waits for you to press Sync if the sign-in has expired (status shows 'Tap to sync').

@@ -5,7 +5,7 @@ import { listNotes } from '../data/notes.js';
 import { setState, state } from '../state.js';
 import { on } from '../util/events.js';
 import { toast } from '../util/dom.js';
-import { getToken, revoke, signInInteractive } from './auth.js';
+import { getToken, revoke, signInInteractive, hasValidToken } from './auth.js';
 import { runSync } from './sync.js';
 import { whoAmI } from './drive.js';
 import { askConflict } from '../ui/conflict-dialog.js';
@@ -33,9 +33,12 @@ export function signOutAndForget() {
 }
 
 // manual=true: the user pressed a button, so Google's pop-up may open if needed.
-export async function syncNow(manual = false) {
+// Asking Google for a new key quietly makes its little window flash, so background syncs only
+// do that once when the app opens (allowQuiet). After that they wait until you press Sync.
+export async function syncNow(manual = false, allowQuiet = false) {
   if (!getSetting('googleWasSignedIn') || running) return;
   if (!navigator.onLine) return status('offline', 'Offline: saved on this device');
+  if (!manual && !allowQuiet && !hasValidToken()) return status('idle', 'Tap to sync');
   running = true; status('busy', 'Syncing…');
   try {
     await getToken(manual);
@@ -59,7 +62,7 @@ export function syncSoon() { clearTimeout(soon); soon = setTimeout(() => syncNow
 export function initGoogle() {
   if (!getSetting('googleWasSignedIn')) return;
   status('idle', 'Connecting…');
-  syncNow(false);
+  syncNow(false, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastRun > 60000) syncNow(false); });
   window.addEventListener('online', () => syncNow(false));
   setInterval(() => { if (!document.hidden) syncNow(false); }, 5 * 60000);

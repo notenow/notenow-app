@@ -23,3 +23,6 @@ Change any of them in the morning (see REVIEW-QUESTIONS.md).
 - If a note's Drive file disappears (trashed in Drive), the app uploads the note again instead of deleting it. Safety over tidiness.
 - The offline copy (service worker) shows the saved app first and refreshes in the background, so after an update you may need to open the app twice to see the new version.
 - No client secret anywhere. Sign-in uses Google's browser token flow; the token lasts about an hour and is renewed quietly, or by tapping the sync status.
+
+## Screen size (top bar gear)
+Uses CSS zoom on the whole app. Phone/tablet layout switches still follow the real screen width, not the zoomed width, so a very large zoom on a small screen can feel cramped; use Reset.

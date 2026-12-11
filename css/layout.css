@@ -1,5 +1,6 @@
 /* layout.css - the four-column frame and how panels collapse. */
-.app{--left-w:var(--left-user,220px);--list-w:var(--list-user,280px);--right-w:var(--right-user,250px);display:grid;height:100vh;height:100dvh;grid-template-columns:var(--left-w) var(--list-w) minmax(0,1fr) var(--right-w);background:var(--bg-write)}
+.shell{display:flex;flex-direction:column;zoom:var(--ui-zoom,1);height:calc(100vh / var(--ui-zoom,1));height:calc(100dvh / var(--ui-zoom,1))}
+.app{--left-w:var(--left-user,220px);--list-w:var(--list-user,280px);--right-w:var(--right-user,250px);display:grid;flex:1;min-height:0;grid-template-columns:var(--left-w) var(--list-w) minmax(0,1fr) var(--right-w);background:var(--bg-write)}
 .app.left-collapsed{--left-w:var(--rail-w)}
 .app.right-collapsed{--right-w:var(--strip-w)}
 .app.view-wide{--list-w:0px}              /* calendar and tasks use the wide middle */

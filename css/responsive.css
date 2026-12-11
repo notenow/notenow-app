@@ -9,7 +9,7 @@
   .panel-list{grid-column:1}
   .panel-main{grid-column:2}
   .app.view-wide .panel-main{grid-column:1}
-  .panel-left,.panel-right{position:fixed;top:0;bottom:0;z-index:50;width:min(320px,88vw);transition:transform .22s ease;box-shadow:var(--shadow);grid-column:auto;padding-top:max(16px,env(safe-area-inset-top))}
+  .panel-left,.panel-right{position:fixed;top:30px;bottom:0;z-index:50;width:min(320px,88vw);transition:transform .22s ease;box-shadow:var(--shadow);grid-column:auto;padding-top:max(16px,env(safe-area-inset-top))}
   .panel-left{left:0;transform:translateX(-105%)}
   .panel-right{right:0;transform:translateX(105%);padding-left:18px;padding-right:18px}
   .app[data-drawer=left] .panel-left,.app[data-drawer=right] .panel-right{transform:none}

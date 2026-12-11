@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/topbar.css">
 <link rel="stylesheet" href="css/panels.css">
 <link rel="stylesheet" href="css/note-content.css">
 <link rel="stylesheet" href="css/calendar.css">
@@ -19,12 +20,15 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+<div id="shell" class="shell">
+<div id="topbar" class="topbar"></div>
 <div id="app" class="app">
   <aside id="left" class="panel-left" aria-label="Navigation"></aside>
   <section id="list" class="panel-list" aria-label="Notes"></section>
   <main id="main" class="panel-main"></main>
   <aside id="right" class="panel-right" aria-label="This note"></aside>
   <div id="scrim" class="scrim" hidden></div>
+</div>
 </div>
 <div id="dialogs"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

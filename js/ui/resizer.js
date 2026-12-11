@@ -9,6 +9,9 @@ const COLS = {
   right: ['right', 200, 520, '--right-user', 250, -1],  // line on the panel's left edge
 };
 
+// Screen-size setting (gear in the top bar): measurements on screen are bigger than the CSS pixels we set.
+const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-zoom')) || 1;
+
 export function initResizers() {
   const app = document.getElementById('app');
   const saved = { ...(getSetting('panelWidths') || {}) };
@@ -29,18 +32,18 @@ export function initResizers() {
       const r = panel.getBoundingClientRect(), a = app.getBoundingClientRect();
       const hide = r.width < 60 || getComputedStyle(panel).display === 'none';
       h.style.display = hide ? 'none' : '';
-      h.style.left = `${(dir > 0 ? r.right : r.left) - a.left - 4}px`;
+      h.style.left = `${((dir > 0 ? r.right : r.left) - a.left) / zoom() - 4}px`;
     };
     new ResizeObserver(place).observe(panel); new ResizeObserver(place).observe(app);
     place();
-    const width = () => panel.getBoundingClientRect().width;
+    const width = () => panel.getBoundingClientRect().width / zoom();
     const save = (v) => { saved[k] = v; setSetting('panelWidths', { ...saved }); };
 
     h.addEventListener('pointerdown', (e) => {
       e.preventDefault(); h.setPointerCapture(e.pointerId); h.classList.add('drag');
       document.body.classList.add('resizing');
       const x0 = e.clientX, w0 = width();
-      const move = (ev) => set(k, clamp(k, w0 + (ev.clientX - x0) * dir));
+      const move = (ev) => set(k, clamp(k, w0 + (ev.clientX - x0) / zoom() * dir));
       const up = () => {
         h.classList.remove('drag'); document.body.classList.remove('resizing');
         h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);

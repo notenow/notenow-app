@@ -4,7 +4,7 @@
 // The list below is made by tools/make-precache.js - run it after changing app files.
 
 // BEGIN FILES (made by tools/make-precache.js)
-const VERSION = '37b478fcb3';
+const VERSION = 'ade185b26b';
 const FILES = [
  "./",
  "css/base.css",
@@ -15,6 +15,7 @@ const FILES = [
  "css/panels.css",
  "css/responsive.css",
  "css/tokens.css",
+ "css/topbar.css",
  "fonts/dm-sans-latin-400-normal.woff2",
  "fonts/dm-sans-latin-500-normal.woff2",
  "fonts/dm-sans-latin-700-normal.woff2",
@@ -27,6 +28,7 @@ const FILES = [
  "icons/icon-maskable.svg",
  "icons/icon.svg",
  "index.html",
+ "js/build.js",
  "js/calendar/items.js",
  "js/calendar/pack.js",
  "js/config.js",
@@ -80,6 +82,7 @@ const FILES = [
  "js/ui/task-editor.js",
  "js/ui/tasks-view.js",
  "js/ui/timeline-view.js",
+ "js/ui/topbar.js",
  "js/util/dates.js",
  "js/util/dom.js",
  "js/util/events.js",

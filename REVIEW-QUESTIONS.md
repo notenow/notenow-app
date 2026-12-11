@@ -82,3 +82,4 @@ Each choice is also in `DECISIONS.md`. My suggested answer is in bold.
 - Try the share button on a note and paste into WhatsApp: does it look right?
 - Drag the lines between columns (PC/tablet only). Double-click a line to reset.
 - Switch Month/Week a few times: the Google window should not flash.
+- Top bar: after I publish a change, press the refresh arrow: does the build number change? Does the gear's Screen size slider make everything bigger on your tablet?
