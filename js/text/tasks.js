@@ -1,0 +1,66 @@
+// tasks.js - tasks are checklist lines inside notes:
+//   - [ ] Write ad copy @2026-12-14            (one date)
+//   - [ ] Set the budget @2026-12-14..2026-12-18   (start..due)
+//   - [ ] Review results @2026-12-18 +cal           (also on Google Calendar)
+//   - [ ] Review results @2026-12-18 +cal:abc123    (+cal with the calendar event id)
+import { isYmd } from '../util/dates.js';
+
+const LINE_RE = /^(\s*)([-*+])\s+\[([ xX])\]\s?(.*)$/;
+const DATE_RE = /(?:^|\s)@(\d{4}-\d{2}-\d{2})(?:\.\.(\d{4}-\d{2}-\d{2}))?(?=\s|$)/;
+const CAL_RE = /(?:^|\s)\+cal(?::([A-Za-z0-9_-]+))?(?=\s|$)/;
+
+export function isTaskLine(line) { return LINE_RE.test(line); }
+
+// Turn one line into a task object, or null if it is not a task.
+export function parseTaskLine(line) {
+  const m = LINE_RE.exec(line);
+  if (!m) return null;
+  let rest = m[4];
+  let start = '', due = '', cal = false, eventId = '';
+  const d = DATE_RE.exec(rest);
+  if (d && isYmd(d[1])) {
+    if (d[2] && isYmd(d[2])) { start = d[1]; due = d[2]; if (start > due) [start, due] = [due, start]; }
+    else { start = d[1]; due = d[1]; }
+    rest = rest.replace(DATE_RE, ' ');
+  }
+  const c = CAL_RE.exec(rest);
+  if (c) { cal = true; eventId = c[1] || ''; rest = rest.replace(CAL_RE, ' '); }
+  return { indent: m[1], marker: m[2], done: m[3] !== ' ', text: rest.replace(/\s+/g, ' ').trim(), start, due, cal, eventId };
+}
+
+// Build the line back from a task object.
+export function formatTaskLine(t) {
+  let s = `${t.indent || ''}${t.marker || '-'} [${t.done ? 'x' : ' '}] ${t.text}`;
+  if (t.start) s += t.due && t.due !== t.start ? ` @${t.start}..${t.due}` : ` @${t.start}`;
+  if (t.cal) s += t.eventId ? ` +cal:${t.eventId}` : ' +cal';
+  return s;
+}
+
+// All tasks in a note body. line = line number (0-based).
+export function extractTasks(note) {
+  const out = [];
+  let inFence = false;
+  note.body.split('\n').forEach((line, i) => {
+    if (/^\s*```/.test(line)) { inFence = !inFence; return; }
+    if (inFence) return;
+    const t = parseTaskLine(line);
+    if (t) out.push({ ...t, line: i, noteId: note.id, noteTitle: note.title, folder: note.folder || '' });
+  });
+  return out;
+}
+
+// Replace one line of a note body.
+export function replaceLine(body, lineNo, newLine) {
+  const lines = body.split('\n');
+  if (lineNo < 0 || lineNo >= lines.length) return body;
+  lines[lineNo] = newLine;
+  return lines.join('\n');
+}
+export function toggleTaskInBody(body, lineNo) {
+  const lines = body.split('\n');
+  const t = parseTaskLine(lines[lineNo] || '');
+  if (!t) return body;
+  t.done = !t.done;
+  lines[lineNo] = formatTaskLine(t);
+  return lines.join('\n');
+}

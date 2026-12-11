@@ -1,0 +1,33 @@
+// app.js - builds the screen: connects each panel to its place and shows the right view in the middle.
+import { state } from '../state.js';
+import { on } from '../util/events.js';
+import { initLayout } from './layout.js';
+import { mountLeftPanel } from './left-panel.js';
+import { mountNoteList } from './note-list.js';
+import { mountEditorView, initEditorEvents } from './editor-view.js';
+import { mountRightPanel } from './right-panel.js';
+import { renderPlaceholder } from './placeholder-view.js';
+import { openDrawer } from './layout.js';
+
+const views = {};  // other screens register here: views.calendar = {mount(el), ...}
+export function registerView(name, mountFn) { views[name] = mountFn; }
+
+export function startApp() {
+  const main = document.getElementById('main');
+  mountLeftPanel(document.getElementById('left'));
+  mountNoteList(document.getElementById('list'));
+  mountRightPanel(document.getElementById('right'));
+  initEditorEvents(main);
+  mountEditorView(main);
+  initLayout();
+
+  let shown = 'notes';
+  on('state', () => {
+    if (state.view === shown) return;
+    shown = state.view;
+    if (shown === 'notes') { main.innerHTML = ''; mountEditorView(main); return; }
+    main.innerHTML = '';
+    if (views[shown]) views[shown](main); else renderPlaceholder(main, shown[0].toUpperCase() + shown.slice(1));
+  });
+  main.addEventListener('click', (e) => { if (e.target.closest('[data-act="drawer-left"]')) openDrawer('left'); });
+}

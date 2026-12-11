@@ -1,1 +1,86 @@
-# notenow-app
+# NoteNow
+
+Personal markdown notes and tasks. Installable web app (PWA) for PC, Android tablet and Android phone.
+No server: static files on GitHub Pages. Live at https://notenow.github.io/notenow-app/
+
+- Read `NOTENOW-HANDOFF.md` for every decision, `DECISIONS.md` for choices made while building,
+  `PROGRESS.md` for what is done / next / needs testing.
+- No build step. Open `index.html` through any static web server (for example `python3 -m http.server 8765`).
+- Tests: `node tests/unit.mjs` (text tools) and `node tests/browser.js` (needs the server above and Playwright).
+
+## Rules for the code
+One small file per job. Colours and fonts live only in `css/tokens.css`. Each module is used through a few clear
+functions. The editor is swappable (`js/editor/editor.js`). All Google code is in `js/google/` (+ `js/ui/conflict-dialog.js`).
+
+## Every file
+
+### Top level
+| File | What it does |
+|---|---|
+| `index.html` | The single page: four panel areas and the script that starts the app |
+| `manifest.webmanifest` | Makes the app installable (name, icons, colours) |
+| `sw.js` | Service worker: keeps a copy of the files so the app opens offline |
+| `NOTENOW-HANDOFF.md` | Eric's decisions for the whole project |
+| `DECISIONS.md` | Choices made during the overnight build, with reasons |
+| `PROGRESS.md` | Done / next / needs testing with real Google / known problems |
+| `REVIEW-QUESTIONS.md` | Questions for Eric after the build |
+| `design/` | The design files Eric chose (direction D "Hybrid"), for reference only |
+| `fonts/` | DM Sans and Source Serif 4 (free fonts), bundled so the app works offline |
+| `icons/` | App icons (SVG and PNG) |
+
+### css/
+| File | What it does |
+|---|---|
+| `tokens.css` | THE ONE place for colours, fonts, sizes (dark and light theme) |
+| `base.css` | Page basics: buttons, inputs, chips, toast |
+| `layout.css` | The four-column frame, collapsing panels |
+| `panels.css` | Look of the left panel, list, writing area, right panel |
+| `note-content.css` | Look of rendered markdown (preview) and task lines |
+| `dialogs.css` | Pop-up boxes |
+
+### js/
+| File | What it does |
+|---|---|
+| `main.js` | Starts the app |
+| `config.js` | Public Google values (Client ID, API key, scopes), app version |
+| `state.js` | What the screen shows now (view, selected note, filter, sync status) |
+| `util/events.js` | Tiny "something changed" announcer |
+| `util/dom.js` | Escape text, debounce, toast, download helpers |
+| `util/dates.js` | Date helpers (week starts Monday) |
+| `data/db.js` | IndexedDB storage (only file that touches it) |
+| `data/settings.js` | Small choices in localStorage |
+| `data/notes.js` | The notes: create, change, delete, save locally |
+| `data/sample-notes.js` | Example notes for local-only mode |
+| `data/query.js` | Filter by folder / tag / search, counts, snippets |
+| `text/markdown.js` | Markdown to safe HTML |
+| `text/tasks.js` | Task lines: read, write, tick |
+| `text/links.js` | `[[Wiki links]]` and backlinks |
+| `text/tags.js` | `#tags` |
+| `text/outline.js` | Headings list |
+| `editor/editor.js` | The ONE door to the editor (swap the editor here) |
+| `editor/textarea-editor.js` | The simple editor (plain text box) |
+| `google/auth.js` | Google sign-in |
+| `google/drive.js` | Google Drive calls |
+| `google/sync.js` | Notes <-> Drive folder, conflicts |
+| `google/connect.js` | Sign in / sync buttons and automatic syncing |
+| `ui/app.js` | Builds the screen, shows the right view |
+| `ui/layout.js` | Collapsing panels, drawers, theme class |
+| `ui/left-panel.js` | Left panel / icon rail |
+| `ui/note-list.js` | Note list column |
+| `ui/editor-view.js` | Writing area: toolbar, title, editor / preview |
+| `ui/suggest.js` | Suggestion pop-up for `[[` and `#` |
+| `ui/right-panel.js` | Right panel: outline, backlinks, tasks, details |
+| `ui/day-panel.js` | Right panel in calendar views |
+| `ui/placeholder-view.js` | Shown for screens built later |
+| `ui/settings-dialog.js` | Settings box |
+| `ui/conflict-dialog.js` | "Which version do you want to keep?" |
+| `ui/dialog.js` | Generic pop-ups (confirm, ask for text) |
+| `ui/backup-ui.js` | Zip export / import (later) |
+| `ui/icons.js` | All icons |
+
+### tests/ and tools/
+| File | What it does |
+|---|---|
+| `tests/unit.mjs` | Checks the text modules |
+| `tests/browser.js` | Clicks through the app in a test browser |
+| `tools/make-icons.js` | Makes PNG icons from the SVG ones |

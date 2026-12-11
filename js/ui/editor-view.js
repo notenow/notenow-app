@@ -1,0 +1,122 @@
+// editor-view.js - the writing area: toolbar, title, details line, then the editor or the preview.
+// The text editor itself comes from ../editor/editor.js (swappable).
+import { state, setState } from '../state.js';
+import { on } from '../util/events.js';
+import { esc, debounce } from '../util/dom.js';
+import { editedLabel } from '../util/dates.js';
+import { getNote, updateNote, listNotes, createNote } from '../data/notes.js';
+import { noteTags } from '../data/query.js';
+import { createEditor } from '../editor/editor.js';
+import { renderMarkdown } from '../text/markdown.js';
+import { toggleTaskInBody } from '../text/tasks.js';
+import { findByTitle } from '../text/links.js';
+import { showSuggestions, hideSuggestions } from './suggest.js';
+import { icon } from './icons.js';
+import { openDrawer } from './layout.js';
+
+let el, editor = null, shownId = null, shownPreview = null, bound = false;
+
+export function mountEditorView(root) {
+  el = root; editor = null; shownId = null;
+  if (!bound) { bound = true; ['state', 'notes'].forEach((n) => on(n, onChange)); }
+  onChange({ type: 'loaded' });
+}
+
+function onChange(info) {
+  if (state.view !== 'notes') return;
+  const n = getNote(state.selectedId);
+  if (!n) { shownId = null; return showEmpty(); }
+  const external = info && ['loaded', 'synced', 'deleted'].includes(info.type);
+  if (n.id !== shownId || state.preview !== shownPreview || external && !isTyping()) return build(n);
+  updateMeta(n);
+}
+function isTyping() { return el.contains(document.activeElement) && document.activeElement.matches('textarea,.cm-content,input'); }
+
+function showEmpty() {
+  if (editor) { editor.destroy(); editor = null; }
+  el.innerHTML = `<div class="empty-main"><h2>No note open</h2><p class="muted">Pick a note from the list, or press the orange + to write a new one.</p></div>`;
+}
+
+function build(n) {
+  if (editor) { editor.destroy(); editor = null; }
+  hideSuggestions();
+  shownId = n.id; shownPreview = state.preview;
+  el.innerHTML = `
+    <div class="toolbar">
+      <button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button>
+      <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
+      <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
+      <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
+      <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
+      <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <span style="flex:1"></span>
+      <button class="icon-btn only-small" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
+      <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
+    </div>
+    <div class="write-scroll"><div class="write-col">
+      <input class="note-title" aria-label="Note title" value="${esc(n.title)}">
+      <div class="note-meta" data-meta></div>
+      <div class="write-body" data-body></div>
+    </div></div>`;
+  updateMeta(n);
+  const body = el.querySelector('[data-body]');
+  if (state.preview) {
+    body.innerHTML = `<div class="note-content">${renderMarkdown(n.body, { titles: new Set(listNotes().map((x) => x.title.toLowerCase())) })}</div>`;
+    el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
+  } else {
+    editor = createEditor(body, { onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor) });
+    editor.setValue(n.body);
+  }
+}
+function updateMeta(n) {
+  const m = el.querySelector('[data-meta]');
+  if (!m) return;
+  const tags = noteTags(n).map((t) => `#${esc(t)}`);
+  const parts = [n.folder ? esc(n.folder) : 'No folder', ...(tags.length ? [tags.slice(0, 4).join(' ')] : []), editedLabel(n.updated)];
+  m.innerHTML = parts.join(' &nbsp;·&nbsp; ');
+  const t = el.querySelector('.note-title');
+  if (t && document.activeElement !== t && t.value !== n.title) t.value = n.title;
+}
+
+const saveTitle = debounce((id, v) => { if (v.trim()) updateNote(id, { title: v.trim() }); }, 500);
+
+export function initEditorEvents(root) {
+  root.addEventListener('input', (e) => { if (e.target.matches('.note-title')) saveTitle(state.selectedId, e.target.value); });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act],[data-fmt]');
+    const n = getNote(state.selectedId);
+    if (e.target.closest('a.wikilink')) { e.preventDefault(); return openByTitle(e.target.closest('a.wikilink').dataset.title); }
+    if (e.target.closest('a.tag')) { e.preventDefault(); return setState({ filter: { kind: 'tag', value: e.target.closest('a.tag').dataset.tag } }); }
+    if (!b) return;
+    if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
+    else if (b.dataset.act === 'drawer-left') openDrawer('left');
+    else if (b.dataset.act === 'drawer-right') openDrawer('right');
+    else if (b.dataset.fmt && editor) {
+      const f = b.dataset.fmt;
+      if (f === 'bold') editor.wrapSelection('**'); else if (f === 'italic') editor.wrapSelection('*');
+      else if (f === 'link') editor.wrapSelection('[', '](https://)'); else if (f === 'bullet') editor.toggleLinePrefix('- ');
+      else if (f === 'check') editor.toggleLinePrefix('- [ ] ');
+      editor.focus();
+    }
+  });
+  // tap a checkbox in the preview to tick it
+  root.addEventListener('change', (e) => {
+    const cb = e.target.closest('input[type=checkbox][data-line]');
+    const n = getNote(state.selectedId);
+    if (!cb || !n) return;
+    updateNote(n.id, { body: toggleTaskInBody(n.body, +cb.dataset.line) });
+    build(getNote(n.id));
+  });
+}
+
+// Open the note with this title (make it if it does not exist yet).
+export function openByTitle(title) {
+  const found = findByTitle(listNotes(), title);
+  const n = found || createNote({ title, body: '' });
+  setState({ selectedId: n.id, view: 'notes' });
+}
+// Scroll to a heading (used by the outline in the right panel).
+export function scrollToHeading(line) {
+  if (state.preview) { const h = el.querySelector(`[data-line="${line}"]`); h && h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else editor && editor.scrollToLine(line);
+}

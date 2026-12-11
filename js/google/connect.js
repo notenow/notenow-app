@@ -1,0 +1,61 @@
+// connect.js - the buttons-and-status glue between the screen and Google (sign in, sync, schedule).
+// The screen only calls these functions. Needs testing by Eric with real Google.
+import { getSetting, setSetting } from '../data/settings.js';
+import { listNotes } from '../data/notes.js';
+import { setState, state } from '../state.js';
+import { on } from '../util/events.js';
+import { toast } from '../util/dom.js';
+import { getToken, revoke } from './auth.js';
+import { runSync } from './sync.js';
+import { whoAmI } from './drive.js';
+import { askConflict } from '../ui/conflict-dialog.js';
+
+let running = false, lastRun = 0;
+
+export function googleUserLabel() { return getSetting('googleEmail') || ''; }
+
+function status(s, text) { setState({ sync: { status: s, text, at: s === 'ok' ? Date.now() : state.sync.at } }); }
+
+export async function signInAndSync() {
+  try {
+    status('busy', 'Signing in…');
+    await getToken(true);
+    setSetting('googleWasSignedIn', true);
+    const mail = await whoAmI(); if (mail) setSetting('googleEmail', mail);
+    await syncNow(true);
+  } catch (e) { status('error', 'Sign-in did not finish'); toast(`Google sign-in: ${e.message}`); }
+}
+export function signOutAndForget() {
+  revoke(); setSetting('googleWasSignedIn', false); setSetting('googleEmail', '');
+  status('local', 'Local only'); toast('Signed out. Your notes stay in this browser.');
+}
+
+// manual=true: the user pressed a button, so Google's pop-up may open if needed.
+export async function syncNow(manual = false) {
+  if (!getSetting('googleWasSignedIn') || running) return;
+  if (!navigator.onLine) return status('offline', 'Offline: saved on this device');
+  running = true; status('busy', 'Syncing…');
+  try {
+    await getToken(manual);
+    const r = await runSync({ askConflict });
+    lastRun = Date.now();
+    status('ok', `Synced just now`);
+    if (manual) toast(`Synced: ${r.pushed} sent, ${r.pulled} received${r.conflicts ? `, ${r.conflicts} to check` : ''}`);
+  } catch (e) {
+    if (e.code === 'needs-signin') status('idle', 'Tap to sign in again');
+    else { status('error', 'Sync failed. Will retry.'); if (manual) toast(`Sync problem: ${e.message}`); console.warn('sync failed', e); }
+  } finally { running = false; }
+}
+
+// Start automatic syncing: now, when the window is shown again, after edits, and every 5 minutes.
+export function initGoogle() {
+  if (!getSetting('googleWasSignedIn')) return;
+  status('idle', 'Connecting…');
+  syncNow(false);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastRun > 60000) syncNow(false); });
+  window.addEventListener('online', () => syncNow(false));
+  setInterval(() => { if (!document.hidden) syncNow(false); }, 5 * 60000);
+  let t;
+  on('notes', (i) => { if (i && ['updated', 'created', 'deleted'].includes(i.type)) { clearTimeout(t); t = setTimeout(() => syncNow(false), 8000); } });
+}
+export const hasUnsynced = () => listNotes().some((n) => n.dirty && !n.sample);

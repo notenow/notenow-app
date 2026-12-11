@@ -1,0 +1,86 @@
+// textarea-editor.js - the simple editor (a plain text box). Works everywhere, including Chinese input.
+// It follows the contract described in editor.js.
+export function createTextareaEditor(host, opts = {}) {
+  const ta = document.createElement('textarea');
+  ta.className = 'editor-textarea';
+  ta.spellcheck = true;
+  ta.setAttribute('aria-label', 'Note text');
+  ta.placeholder = 'Start writing…';
+  host.appendChild(ta);
+
+  let composing = false;           // true while typing with an input method (Chinese etc.)
+  ta.addEventListener('compositionstart', () => { composing = true; });
+  ta.addEventListener('compositionend', () => { composing = false; opts.onChange && opts.onChange(ta.value); checkSuggest(); });
+  ta.addEventListener('input', () => { if (!composing) { opts.onChange && opts.onChange(ta.value); checkSuggest(); } });
+  ta.addEventListener('keydown', onKey);
+  ta.addEventListener('click', checkSuggest);
+
+  // Enter inside a list or checklist continues it on the next line.
+  function onKey(e) {
+    if (e.isComposing || e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey) return;
+    const pos = ta.selectionStart;
+    if (pos !== ta.selectionEnd) return;
+    const start = ta.value.lastIndexOf('\n', pos - 1) + 1;
+    const line = ta.value.slice(start, pos);
+    const m = /^(\s*)([-*+]|\d+\.)\s(\[[ xX]\]\s)?(.*)$/.exec(line);
+    if (!m) return;
+    e.preventDefault();
+    if (!m[4]) { replaceRange(start, pos, ''); return; }   // empty item: stop the list
+    const marker = /\d/.test(m[2]) ? `${parseInt(m[2], 10) + 1}.` : m[2];
+    insertText(`\n${m[1]}${marker} ${m[3] ? '[ ] ' : ''}`);
+  }
+  function replaceRange(a, b, text) {
+    ta.focus(); ta.setSelectionRange(a, b);
+    if (!document.execCommand || !document.execCommand('insertText', false, text)) {
+      ta.setRangeText(text, a, b, 'end'); ta.dispatchEvent(new Event('input'));
+    }
+  }
+  function insertText(text) {
+    ta.focus();
+    if (!document.execCommand || !document.execCommand('insertText', false, text)) {
+      ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input'));
+    }
+  }
+  function wrapSelection(before, after = before) {
+    const a = ta.selectionStart, b = ta.selectionEnd;
+    const sel = ta.value.slice(a, b);
+    insertText(before + sel + after);
+    if (!sel) ta.setSelectionRange(a + before.length, a + before.length);
+  }
+  function toggleLinePrefix(prefix) {
+    const a = ta.selectionStart;
+    const start = ta.value.lastIndexOf('\n', a - 1) + 1;
+    let end = ta.value.indexOf('\n', a); if (end < 0) end = ta.value.length;
+    const line = ta.value.slice(start, end);
+    const next = line.startsWith(prefix) ? line.slice(prefix.length) : prefix + line;
+    replaceRange(start, end, next);
+  }
+  function scrollToLine(n) {
+    const lines = ta.value.split('\n');
+    const pos = lines.slice(0, n).join('\n').length + (n ? 1 : 0);
+    ta.focus(); ta.setSelectionRange(pos, pos);
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 24;
+    ta.scrollTop = Math.max(0, (n - 2) * lh);
+  }
+
+  // Suggestions: typing [[ or # offers choices. The screen decides what to show.
+  function checkSuggest() {
+    if (!opts.onSuggest) return;
+    const pos = ta.selectionStart;
+    const before = ta.value.slice(Math.max(0, pos - 60), pos);
+    let m = /\[\[([^\]\n]*)$/.exec(before);
+    if (m) return opts.onSuggest({ kind: 'wiki', query: m[1], apply: (t) => complete(pos - m[1].length, pos, `${t}]]`) });
+    m = /(?:^|\s)#([\p{L}\p{N}_\/-]*)$/u.exec(before);
+    if (m) return opts.onSuggest({ kind: 'tag', query: m[1], apply: (t) => complete(pos - m[1].length, pos, `${t} `) });
+    opts.onSuggest(null);
+  }
+  function complete(a, b, text) { replaceRange(a, b, text); opts.onSuggest && opts.onSuggest(null); }
+
+  return {
+    getValue: () => ta.value,
+    setValue(text) { ta.value = text; },
+    focus: () => ta.focus(),
+    insertText, wrapSelection, toggleLinePrefix, scrollToLine,
+    destroy() { ta.remove(); },
+  };
+}

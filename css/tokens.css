@@ -1,0 +1,98 @@
+/* tokens.css - the ONE place for colours, fonts and sizes.
+   Every other file uses these names (var(--...)). Never type a colour elsewhere. */
+
+@font-face{font-family:"DM Sans";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  /* fonts */
+  --font-ui:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-note:"Source Serif 4",Georgia,"Noto Serif","Songti SC","SimSun",serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* surfaces (dark theme, the default) */
+  --bg-panel:#151310;      /* left and right panels */
+  --bg-list:#171512;       /* note list */
+  --bg-write:#0e0d0c;      /* writing area, darker than panels */
+  --bg-raised:#1d1a16;     /* inputs, chips */
+  --bg-selected:#201c17;   /* selected note card */
+  --bg-active:#2a251f;     /* active menu item */
+  --bg-grid:#12100e;       /* calendar grid */
+  --bg-today:#1a1713;
+  --border:#2a251f;
+  --border-soft:#221e19;
+  --border-strong:#38322a;
+  --border-selected:#4a4036;
+
+  /* text */
+  --text:#ece6dc;
+  --text-strong:#ffffff;
+  --text-soft:#c9c0b2;
+  --text-body:#e6dfd2;
+  --text-muted:#a39a8c;
+  --text-faint:#8a8173;
+
+  /* accent */
+  --accent:#f28c38;
+  --accent-text:#14110e;   /* text on top of accent colour */
+  --link:#f6a561;
+  --link-bg:rgba(242,140,56,0.14);
+  --accent-soft:rgba(242,140,56,0.12);
+  --ok:#8fc98f;
+  --danger:#e48b95;
+  --scrim:rgba(0,0,0,0.55);
+  --shadow:0 10px 30px rgba(0,0,0,0.5);
+
+  /* task bar colours (text on them is always dark) */
+  --bar-gold:#e9b44c;
+  --bar-orange:#f28c38;
+  --bar-blue:#7fb2e5;
+  --bar-green:#8fc98f;
+  --bar-rose:#e48b95;
+  --bar-text:#14110e;
+
+  /* sizes */
+  --left-w:220px;
+  --rail-w:64px;
+  --list-w:280px;
+  --right-w:250px;
+  --strip-w:56px;
+  --tap:40px;
+  --radius:10px;
+  --radius-card:12px;
+}
+
+/* light theme: switched on with <html data-theme="light"> */
+:root[data-theme="light"]{
+  --bg-panel:#f4efe6;
+  --bg-list:#f8f4ec;
+  --bg-write:#fffdf9;
+  --bg-raised:#ffffff;
+  --bg-selected:#ffffff;
+  --bg-active:#e9e1d3;
+  --bg-grid:#fbf8f2;
+  --bg-today:#f3ece0;
+  --border:#e2d9c8;
+  --border-soft:#ebe4d6;
+  --border-strong:#d3c8b3;
+  --border-selected:#c9b99c;
+  --text:#2b251e;
+  --text-strong:#14110e;
+  --text-soft:#4a4036;
+  --text-body:#2b251e;
+  --text-muted:#7a6f60;
+  --text-faint:#948a7b;
+  --accent:#e0761c;
+  --accent-text:#ffffff;
+  --link:#b85a0e;
+  --link-bg:rgba(224,118,28,0.12);
+  --accent-soft:rgba(224,118,28,0.12);
+  --ok:#3f8a47;
+  --danger:#c2434f;
+  --scrim:rgba(40,30,20,0.35);
+  --shadow:0 10px 30px rgba(60,40,20,0.18);
+}

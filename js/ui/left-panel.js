@@ -1,0 +1,133 @@
+// left-panel.js - the left panel: search, main menu, folders, tags, sync status.
+// Full width (220px) or a thin icon rail (64px) with pop-outs for folders and tags.
+import { state, setState } from '../state.js';
+import { on } from '../util/events.js';
+import { esc } from '../util/dom.js';
+import { getSetting, setSetting } from '../data/settings.js';
+import { listNotes, createNote, openDailyNote } from '../data/notes.js';
+import { folderCounts, tagCounts } from '../data/query.js';
+import { icon } from './icons.js';
+import { openSettings } from './settings-dialog.js';
+import { askText } from './dialog.js';
+import { closeDrawers } from './layout.js';
+
+let el, builtMode = null, popout = null;
+
+const NAV = [
+  { id: 'notes', label: 'All notes', icon: 'note' },
+  { id: 'tasks', label: 'Tasks', icon: 'tasks' },
+  { id: 'calendar', label: 'Calendar', icon: 'calendar' },
+  { id: 'timeline', label: 'Timeline', icon: 'timeline' },
+  { id: 'daily', label: 'Daily note', icon: 'sun' },
+];
+
+export function mountLeftPanel(root) {
+  el = root;
+  el.addEventListener('click', onClick);
+  el.addEventListener('input', (e) => {
+    if (e.target.matches('[data-search]')) { setState({ search: e.target.value, view: 'notes' }); }
+  });
+  ['state', 'notes', 'settings'].forEach((n) => on(n, render));
+  render();
+}
+
+function isCollapsed() { return getSetting('leftCollapsed') && !document.body.classList.contains('is-small'); }
+
+function render() {
+  const mode = isCollapsed() ? 'rail' : 'full';
+  if (mode !== builtMode) { builtMode = mode; el.innerHTML = mode === 'rail' ? railShell() : fullShell(); }
+  if (mode === 'full') fillFull(); else fillRail();
+}
+
+function activeNav() {
+  if (state.view !== 'notes') return state.view;
+  return state.filter.kind === 'daily' ? 'daily' : 'notes';
+}
+
+function fullShell() {
+  return `<div class="lp-top"><span class="wordmark"><span class="w1">Note</span><span class="w2">Now</span></span>
+      <button class="icon-btn" data-act="collapse-left" aria-label="Collapse left panel">${icon('panelL')}</button></div>
+    <label class="searchbox">${icon('search', 17)}<input type="search" data-search placeholder="Search notes" aria-label="Search notes"></label>
+    <nav class="lp-nav" data-nav aria-label="Main"></nav>
+    <div class="lp-scroll"><div><div class="label lp-label">Folders<button class="mini" data-act="new-folder" aria-label="New folder">${icon('plus', 14)}</button></div><div data-folders class="lp-folders"></div></div>
+    <div><div class="label lp-label">Tags</div><div data-tags class="lp-tags"></div></div></div>
+    <div class="lp-foot"><span class="dot" data-dot></span><button data-act="sync" data-sync class="lp-sync" title="Sync now"></button>
+      <button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear')}</button></div>`;
+}
+function fillFull() {
+  const active = activeNav();
+  el.querySelector('[data-nav]').innerHTML = NAV.map((n) =>
+    `<button class="nav-item${active === n.id ? ' on' : ''}" data-act="nav" data-id="${n.id}">${icon(n.icon)}${n.label}</button>`).join('');
+  const notes = listNotes();
+  const folders = folderCounts(notes, getSetting('extraFolders'));
+  el.querySelector('[data-folders]').innerHTML = folders.length ? folders.map(([f, c]) =>
+    `<button class="folder-item${state.view === 'notes' && state.filter.kind === 'folder' && state.filter.value === f ? ' on' : ''}" data-act="folder" data-value="${esc(f)}">
+      <span>${icon('folder', 16)}${esc(f)}</span><span class="muted">${c}</span></button>`).join('')
+    : '<div class="muted lp-empty">No folders yet</div>';
+  const tags = tagCounts(notes);
+  el.querySelector('[data-tags]').innerHTML = tags.length ? tags.slice(0, 40).map(([t]) =>
+    `<button class="chip${state.filter.kind === 'tag' && state.filter.value === t ? ' on' : ''}" data-act="tag" data-value="${esc(t)}">#${esc(t)}</button>`).join('')
+    : '<div class="muted lp-empty">Type #tag in a note</div>';
+  const s = el.querySelector('[data-search]'); if (s && s !== document.activeElement && s.value !== state.search) s.value = state.search;
+  el.querySelector('[data-sync]').textContent = state.sync.text;
+  el.querySelector('[data-dot]').className = `dot ${state.sync.status === 'ok' ? '' : state.sync.status === 'busy' ? 'busy' : state.sync.status === 'error' ? 'bad' : 'off'}`;
+}
+
+function railShell() {
+  return `<div class="rail"><button class="icon-btn" data-act="expand-left" aria-label="Expand left panel">${icon('panelL')}</button>
+    <button class="rail-btn" data-act="rail-search" aria-label="Search">${icon('search')}</button>
+    <div data-nav class="rail-group"></div><div class="rail-sep"></div>
+    <button class="rail-btn" data-act="pop-folders" aria-label="Folders">${icon('folder')}</button>
+    <button class="rail-btn" data-act="pop-tags" aria-label="Tags">${icon('tag')}</button>
+    <span class="dot rail-dot" data-dot title="Sync"></span>
+    <button class="rail-btn" data-act="settings" aria-label="Settings">${icon('gear')}</button></div>`;
+}
+function fillRail() {
+  const active = activeNav();
+  el.querySelector('[data-nav]').innerHTML = NAV.map((n) =>
+    `<button class="rail-btn${active === n.id ? ' on' : ''}" data-act="nav" data-id="${n.id}" aria-label="${n.label}" title="${n.label}">${icon(n.icon)}</button>`).join('');
+  el.querySelector('[data-dot]').className = `dot rail-dot ${state.sync.status === 'ok' ? '' : state.sync.status === 'busy' ? 'busy' : state.sync.status === 'error' ? 'bad' : 'off'}`;
+  el.querySelector('[data-dot]').title = state.sync.text;
+}
+
+function closePopout() { if (popout) { popout.remove(); popout = null; } }
+function showPopout(kind, anchor) {
+  closePopout();
+  const notes = listNotes();
+  const items = kind === 'folders'
+    ? folderCounts(notes, getSetting('extraFolders')).map(([f, c]) => `<button class="pop-item" data-act="folder" data-value="${esc(f)}">${icon('folder', 16)}${esc(f)}<span class="muted">${c}</span></button>`)
+    : tagCounts(notes).map(([t, c]) => `<button class="pop-item" data-act="tag" data-value="${esc(t)}">#${esc(t)}<span class="muted">${c}</span></button>`);
+  popout = document.createElement('div');
+  popout.className = 'popout';
+  popout.innerHTML = `<div class="label">${kind === 'folders' ? 'Folders' : 'Tags'}</div>${items.join('') || '<div class="muted">Nothing yet</div>'}`;
+  const r = anchor.getBoundingClientRect();
+  popout.style.left = `${r.right + 8}px`; popout.style.top = `${Math.max(8, r.top)}px`;
+  document.body.appendChild(popout);
+  popout.addEventListener('click', (e) => { onClick(e); closePopout(); });
+  setTimeout(() => document.addEventListener('click', function off(e) { if (!popout || !popout.contains(e.target)) { closePopout(); document.removeEventListener('click', off); } }), 0);
+}
+
+async function onClick(e) {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'collapse-left') setSetting('leftCollapsed', true);
+  else if (act === 'expand-left') setSetting('leftCollapsed', false);
+  else if (act === 'rail-search') { setSetting('leftCollapsed', false); setTimeout(() => { const s = el.querySelector('[data-search]'); s && s.focus(); }, 30); }
+  else if (act === 'pop-folders') showPopout('folders', b);
+  else if (act === 'pop-tags') showPopout('tags', b);
+  else if (act === 'sync') { const g = await import('../google/connect.js'); getSetting('googleWasSignedIn') ? g.syncNow(true) : openSettings(); }
+  else if (act === 'settings') { closeDrawers(); openSettings(); }
+  else if (act === 'nav') {
+    const id = b.dataset.id;
+    if (id === 'daily') { const n = openDailyNote(); setState({ view: 'notes', filter: { kind: 'daily' }, search: '', selectedId: n.id }); }
+    else if (id === 'notes') setState({ view: 'notes', filter: { kind: 'all' }, search: '' });
+    else setState({ view: id });
+    closeDrawers();
+  } else if (act === 'folder') { setState({ view: 'notes', filter: { kind: 'folder', value: b.dataset.value }, search: '' }); closeDrawers(); }
+  else if (act === 'tag') { setState({ view: 'notes', filter: { kind: 'tag', value: b.dataset.value }, search: '' }); closeDrawers(); }
+  else if (act === 'new-folder') {
+    const name = await askText('New folder', 'Folder name');
+    if (name) { const f = getSetting('extraFolders'); if (!f.includes(name)) setSetting('extraFolders', [...f, name]); setState({ view: 'notes', filter: { kind: 'folder', value: name } }); }
+  }
+}

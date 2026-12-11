@@ -1,0 +1,38 @@
+/* base.css - page-wide basics: reset, buttons, inputs, small shared pieces. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg-write);color:var(--text);font-family:var(--font-ui);font-size:14px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--link)}
+[hidden]{display:none!important}
+svg{flex:none}
+
+/* square icon button, at least 40px so it is easy to tap */
+.icon-btn{width:var(--tap);height:var(--tap);border-radius:var(--radius);display:inline-flex;align-items:center;justify-content:center;color:var(--text-muted)}
+.icon-btn:hover{background:var(--bg-active);color:var(--text-strong)}
+.icon-btn.accent{background:var(--accent);color:var(--accent-text)}
+.icon-btn.accent:hover{background:var(--accent);filter:brightness(1.08);color:var(--accent-text)}
+
+/* text button with a border */
+.btn{height:var(--tap);padding:0 14px;border-radius:var(--radius);border:1px solid var(--border-strong);color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{background:var(--bg-active)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.btn.danger{color:var(--danger)}
+
+/* two or three buttons side by side where one is chosen */
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
+.seg button{height:var(--tap);padding:0 14px;color:var(--text-soft)}
+.seg button.on{background:var(--bg-active);color:var(--text-strong);font-weight:500}
+
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--bg-raised);border:1px solid var(--border-strong);color:var(--text-soft);font-size:13px}
+button.chip:hover{border-color:var(--accent)}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.muted{color:var(--text-muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.dot.off{background:var(--text-faint)}
+.dot.busy{background:var(--bar-gold)}
+.dot.bad{background:var(--danger)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bg-active);color:var(--text-strong);border:1px solid var(--border-strong);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow);z-index:100;max-width:90vw}
