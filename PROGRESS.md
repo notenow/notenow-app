@@ -1,6 +1,6 @@
 # Progress
 
-**Scheduling:** an hourly continuation task was created (it reads this file and carries on). If it ever stops, start a new session and say: "Read PROGRESS.md in notenow/notenow-app and continue."
+**Status: ALL FOUR STAGES ARE BUILT. REVIEW-QUESTIONS.md is written. Nothing more is scheduled.** (The hourly continuation task was switched off when the work finished.) To continue later, start a session and say: "Read PROGRESS.md in notenow/notenow-app and continue."
 
 Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch main).
 
@@ -11,7 +11,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Stage 1 build: PWA shell, local notes (IndexedDB), note list, search, editor + preview toggle, collapsible panels, Google sign-in / Drive sync code (untested with real Google), settings, README.
 
 ## Next
-- Write REVIEW-QUESTIONS.md, final check of all tests, push. (All four stages are built.)
+- Eric answers REVIEW-QUESTIONS.md, then fix whatever his real-Google / phone testing finds.
 
 ## Needs testing by Eric with real Google
 (The sync, conflict and calendar logic IS tested against a pretend Google in `tests/browser6.js` and passes. What the pretend Google cannot prove: the real sign-in pop-up and consent screens, real permissions, real network behaviour.)
