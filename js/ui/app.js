@@ -11,6 +11,7 @@ import { openDrawer } from './layout.js';
 import { mountCalendarView } from './calendar-view.js';
 import { mountTasksView } from './tasks-view.js';
 import { mountTimelineView } from './timeline-view.js';
+import { initResizers } from './resizer.js';
 
 const views = { calendar: mountCalendarView, tasks: mountTasksView, timeline: mountTimelineView };  // screens other than the notes view
 
@@ -22,6 +23,7 @@ export function startApp() {
   initEditorEvents(main);
   mountEditorView(main);
   initLayout();
+  initResizers();
 
   // phone: choosing a note opens the editor; choosing a folder/search/menu item shows the list
   on('state', (p) => {

@@ -2,6 +2,8 @@
    Under 1024px the left and right panels become slide-in drawers.
    Under 700px (phone) the list and the editor take turns filling the screen. */
 @media (max-width:1023px){
+  .resizer{display:none}
+  .panel-left,.panel-right{position:fixed}
   .app{grid-template-columns:var(--list-w) minmax(0,1fr)}
   .app.view-wide{grid-template-columns:minmax(0,1fr)}
   .panel-list{grid-column:1}

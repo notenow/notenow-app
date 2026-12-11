@@ -1,5 +1,5 @@
 /* layout.css - the four-column frame and how panels collapse. */
-.app{display:grid;height:100vh;height:100dvh;grid-template-columns:var(--left-w) var(--list-w) minmax(0,1fr) var(--right-w);background:var(--bg-write)}
+.app{--left-w:var(--left-user,220px);--list-w:var(--list-user,280px);--right-w:var(--right-user,250px);display:grid;height:100vh;height:100dvh;grid-template-columns:var(--left-w) var(--list-w) minmax(0,1fr) var(--right-w);background:var(--bg-write)}
 .app.left-collapsed{--left-w:var(--rail-w)}
 .app.right-collapsed{--right-w:var(--strip-w)}
 .app.view-wide{--list-w:0px}              /* calendar and tasks use the wide middle */
@@ -11,3 +11,12 @@
 .panel-main{background:var(--bg-write);display:flex;flex-direction:column}
 .panel-right{background:var(--bg-panel);border-left:1px solid var(--border);display:flex;flex-direction:column}
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+
+/* draggable lines between columns (see js/ui/resizer.js) */
+.panel-left,.panel-list,.panel-right{position:relative}
+.resizer{position:absolute;top:0;bottom:0;left:0;width:9px;cursor:col-resize;z-index:30;touch-action:none;outline:none}
+.resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:3px;background:transparent;transition:background .12s}
+.resizer:hover::after,.resizer:focus-visible::after,.resizer.drag::after{background:var(--accent)}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing iframe,body.resizing *{pointer-events:none}
+body.resizing .resizer{pointer-events:auto}

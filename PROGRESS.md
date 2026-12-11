@@ -33,3 +33,10 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 ## Known problems
 - Git tags cannot be pushed from the build machine; see STAGES.md.
 - GitHub Pages must be switched on by Eric (done); this build machine cannot open the live site to check it.
+
+## Latest changes
+- Accent colour is now burnt orange (#d2581c) with dark text.
+- Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
+- All column lines can be dragged to resize (double-click resets; widths remembered).
+- Fix: Month/Week/Timeline no longer ask Google quietly for access (that made Google's window flash). Google events show once you are signed in and the sign-in is fresh.
+- Needs testing by Eric with real Google: the Google window no longer flashes when switching Month/Week; Google events appear after Sync.

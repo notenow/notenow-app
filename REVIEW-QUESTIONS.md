@@ -77,3 +77,8 @@ Each choice is also in `DECISIONS.md`. My suggested answer is in bold.
 8. **Timed events** and a real hour-by-hour week view.
 9. **Note history:** go back to an earlier version using Drive's saved versions.
 10. **A "graph" picture** of how notes link to each other.
+
+## Added later
+- Try the share button on a note and paste into WhatsApp: does it look right?
+- Drag the lines between columns (PC/tablet only). Double-click a line to reset.
+- Switch Month/Week a few times: the Google window should not flash.
