@@ -18,11 +18,11 @@ export async function runSync({ askConflict }) {
   const files = await listFiles(folderId);
   const indexFile = files.find((f) => f.name === INDEX);
   const remote = new Map(files.filter((f) => f.name !== INDEX && f.mimeType !== 'application/vnd.google-apps.folder').map((f) => [f.id, f]));
-  const stats = { pushed: 0, pulled: 0, conflicts: 0 };
+  const stats = { pushed: 0, pulled: 0, conflicts: 0, removed: 0 };
 
   for (const t of [...getTombstones()]) {                // notes deleted here -> Drive trash
     if (remote.has(t.driveId)) await trashFile(t.driveId).catch(() => {});
-    remote.delete(t.driveId); clearTombstone(t.driveId);
+    remote.delete(t.driveId); clearTombstone(t.driveId); stats.removed++;
   }
 
   async function push(n) {
@@ -35,7 +35,8 @@ export async function runSync({ askConflict }) {
     const text = await downloadText(f.id);
     const local = localId ? getNote(localId) : null;
     const title = local && fileName(local.title) === f.name ? local.title : titleOf(f.name);
-    applySynced({ id: localId || (f.appProperties && f.appProperties.noteId) || undefined, title, folder: (f.appProperties && f.appProperties.folder) || '',
+    const remoteId = f.appProperties && f.appProperties.noteId;
+    applySynced({ id: localId || (remoteId && !getNote(remoteId) ? remoteId : undefined), title, folder: (f.appProperties && f.appProperties.folder) || '',
       body: text, driveId: f.id, remoteModified: f.modifiedTime, updated: Date.parse(f.modifiedTime) || Date.now() });
     stats.pulled++;
   }
@@ -65,7 +66,7 @@ export async function runSync({ askConflict }) {
   for (const f of remote.values()) await pull(f, null);   // notes made on another device
   for (const n of [...listNotes()]) if (!n.sample && !n.driveId) await push(n);   // copies made above
 
-  await writeIndex(folderId, indexFile);
+  if (stats.pushed || stats.pulled || stats.removed || !indexFile) await writeIndex(folderId, indexFile);   // only when something changed
   return stats;
 }
 

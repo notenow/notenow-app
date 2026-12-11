@@ -109,4 +109,6 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tools/make-precache.js` | Refreshes the file list in `sw.js`. RUN IT after adding or changing app files |
 | `tests/browser4.js` | Phone, tablet, light theme, Ctrl+K |
 | `tests/browser5.js` | Opens the app offline |
+| `tests/browser6.js` | Google sign-in, Drive sync, conflicts, Calendar, checked against a pretend Google |
+| `tests/fake-google.js` | The pretend Google used by `browser6.js` (never used by the app) |
 | `tests/run-all.sh` | Runs every test (starts its own test server) |

@@ -39,7 +39,11 @@ export async function requestToken(interactive) {
   });
 }
 
-// Returns a usable token, or throws {code:'needs-signin'}.
+// The first sign-in: Google's pop-up opens straight away (it must come from a tap or click).
+export const signInInteractive = () => requestToken(true);
+
+// Returns a usable token. interactive=false: only quietly, else throws {code:'needs-signin'}.
+// interactive=true: tries quietly first, then shows Google's pop-up.
 export async function getToken(interactive = false) {
   if (hasValidToken()) return accessToken;
   try { return await requestToken(false); }

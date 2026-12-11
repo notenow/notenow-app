@@ -14,6 +14,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Write REVIEW-QUESTIONS.md, final check of all tests, push. (All four stages are built.)
 
 ## Needs testing by Eric with real Google
+(The sync, conflict and calendar logic IS tested against a pretend Google in `tests/browser6.js` and passes. What the pretend Google cannot prove: the real sign-in pop-up and consent screens, real permissions, real network behaviour.)
 - Sign in (Settings > Sign in with Google), the unverified-app warning, consent screen
 - Notes appear in a Drive folder called "NoteNow" as .md files + `_index.json`
 - Edit on phone, see it on PC (sync), conflict dialog when both change

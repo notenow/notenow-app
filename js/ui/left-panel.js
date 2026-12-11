@@ -3,6 +3,7 @@
 import { state, setState } from '../state.js';
 import { on } from '../util/events.js';
 import { esc } from '../util/dom.js';
+import { agoLabel } from '../util/dates.js';
 import { getSetting, setSetting } from '../data/settings.js';
 import { listNotes, createNote, openDailyNote } from '../data/notes.js';
 import { folderCounts, tagCounts } from '../data/query.js';
@@ -28,6 +29,7 @@ export function mountLeftPanel(root) {
     if (e.target.matches('[data-search]')) { setState({ search: e.target.value, view: 'notes' }); }
   });
   ['state', 'notes', 'settings'].forEach((n) => on(n, render));
+  setInterval(render, 60000);          // keeps "Synced 3 min ago" fresh
   render();
 }
 
@@ -69,7 +71,7 @@ function fillFull() {
     `<button class="chip${state.filter.kind === 'tag' && state.filter.value === t ? ' on' : ''}" data-act="tag" data-value="${esc(t)}">#${esc(t)}</button>`).join('')
     : '<div class="muted lp-empty">Type #tag in a note</div>';
   const s = el.querySelector('[data-search]'); if (s && s !== document.activeElement && s.value !== state.search) s.value = state.search;
-  el.querySelector('[data-sync]').textContent = state.sync.text;
+  el.querySelector('[data-sync]').textContent = state.sync.status === 'ok' ? `Synced ${agoLabel(state.sync.at)}` : state.sync.text;
   el.querySelector('[data-dot]').className = `dot ${state.sync.status === 'ok' ? '' : state.sync.status === 'busy' ? 'busy' : state.sync.status === 'error' ? 'bad' : 'off'}`;
 }
 

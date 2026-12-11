@@ -5,7 +5,7 @@ import { listNotes } from '../data/notes.js';
 import { setState, state } from '../state.js';
 import { on } from '../util/events.js';
 import { toast } from '../util/dom.js';
-import { getToken, revoke } from './auth.js';
+import { getToken, revoke, signInInteractive } from './auth.js';
 import { runSync } from './sync.js';
 import { whoAmI } from './drive.js';
 import { askConflict } from '../ui/conflict-dialog.js';
@@ -21,7 +21,7 @@ function status(s, text) { setState({ sync: { status: s, text, at: s === 'ok' ? 
 export async function signInAndSync() {
   try {
     status('busy', 'Signing in…');
-    await getToken(true);
+    await signInInteractive();
     setSetting('googleWasSignedIn', true);
     const mail = await whoAmI(); if (mail) setSetting('googleEmail', mail);
     await syncNow(true);
