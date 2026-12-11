@@ -45,12 +45,13 @@ export function initResizers() {
       const x0 = e.clientX, w0 = width();
       const move = (ev) => set(k, clamp(k, w0 + (ev.clientX - x0) / zoom() * dir));
       const up = () => {
-        h.classList.remove('drag'); document.body.classList.remove('resizing');
+        h.classList.remove('drag'); h.classList.add('rest'); h.blur(); document.body.classList.remove('resizing');
         h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
         save(clamp(k, width()));
       };
       h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
     });
+    h.addEventListener('pointerleave', () => h.classList.remove('rest'));
     h.addEventListener('dblclick', () => { app.style.removeProperty(COLS[k][3]); delete saved[k]; setSetting('panelWidths', { ...saved }); });
     h.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
