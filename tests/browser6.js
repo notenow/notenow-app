@@ -88,6 +88,9 @@ const sleep = (p, ms) => p.waitForTimeout(ms);
   // Google events shown (outlined) in calendar view
   await p.click('[data-act=nav][data-id=calendar]'); await p.waitForSelector('.cal-grid'); await p.click('[data-density=fit]'); await sleep(p, 1200);
   ok(await p.locator('.bar.ev', { hasText: 'Dentist' }).count() === 1, 'Google Calendar events show outlined in the calendar');
+  // the calendar must settle: it used to redraw forever when Google events were loaded
+  const redraws = await p.evaluate(() => new Promise((res) => { let n = 0; const o = new MutationObserver((r) => { n += r.length; }); o.observe(document.getElementById('main'), { childList: true, subtree: true }); document.querySelector('[data-act=nav][data-id=timeline]').click(); setTimeout(() => { o.disconnect(); res(n); }, 1500); }));
+  ok(redraws < 400, 'switching to the timeline does not keep redrawing (' + redraws + ' changes in 1.5s)');
 
   // sign out keeps notes
   await p.click('[data-act=settings]'); await p.waitForSelector('.dlg');

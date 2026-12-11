@@ -42,3 +42,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Needs testing by Eric with real Google: the Google window no longer flashes when switching Month/Week; Google events appear after Sync.
 - Top bar: build number, refresh button (gets the newest version, keeps your notes) and a gear with a Screen size slider (75-175%). Like ZEditor.
 - Fix 2: background sync no longer asks Google quietly (the flashing window). It does that once when the app opens; after that it waits for you to press Sync if the sign-in has expired (status shows 'Tap to sync').
+- Fix 3: Month/Week/Timeline froze when signed in to Google (the screen redrew itself endlessly after loading Google events). Now it only redraws when events actually changed. Test added in browser6.
