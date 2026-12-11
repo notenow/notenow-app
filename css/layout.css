@@ -4,7 +4,8 @@
 .app.right-collapsed{--right-w:var(--strip-w)}
 .app.view-wide{--list-w:0px}              /* calendar and tasks use the wide middle */
 .app.view-wide .panel-list{display:none}
-.panel-left,.panel-list,.panel-main,.panel-right{min-width:0;min-height:0;overflow:hidden}
+.panel-left{grid-column:1}.panel-list{grid-column:2}.panel-main{grid-column:3}.panel-right{grid-column:4}
+.panel-left,.panel-list,.panel-main,.panel-right{grid-row:1;min-width:0;min-height:0;overflow:hidden}
 .panel-left{background:var(--bg-panel);border-right:1px solid var(--border);display:flex;flex-direction:column}
 .panel-list{background:var(--bg-list);border-right:1px solid var(--border);display:flex;flex-direction:column}
 .panel-main{background:var(--bg-write);display:flex;flex-direction:column}

@@ -29,3 +29,16 @@ const notes = [{ id: 1, title: 'A', body: '' }, { id: 2, title: 'B', body: 'x\n-
 assert.equal(backlinksFor(notes, notes[0])[0].snippet, 'see a now');
 assert.deepEqual(extractOutline('# T\ntext\n## S').map((o) => o.text), ['T', 'S']);
 console.log('unit tests passed');
+
+// calendar packing
+import { packWeek } from '../js/calendar/pack.js';
+const wk = '2026-12-07'; // a Monday
+const it = (id, s, d) => ({ id, title: id, start: s, due: d });
+let r = packWeek([it('a', '2026-12-07', '2026-12-11'), it('b', '2026-12-09', '2026-12-13'), it('c', '2026-12-08', '2026-12-10'), it('d', '2026-12-10', '2026-12-10')], wk, 3);
+assert.deepEqual(r.segs.map((s) => [s.item.id, s.lane]), [['a', 0], ['c', 1], ['b', 2]]);
+assert.deepEqual(r.hidden, [0, 0, 0, 1, 0, 0, 0]);          // d is hidden on Thursday -> "+1 more"
+assert.equal(r.lanes, 3);
+r = packWeek([it('x', '2026-11-30', '2026-12-08')], wk);
+assert.deepEqual([r.segs[0].col0, r.segs[0].col1, r.segs[0].clipL, r.segs[0].clipR], [0, 1, true, false]);
+assert.equal(packWeek([it('y', '2026-12-20', '2026-12-21')], wk).segs.length, 0);
+console.log('calendar tests passed');

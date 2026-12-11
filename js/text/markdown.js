@@ -73,8 +73,8 @@ function renderList(items, opts) {
       const task = parseTaskLine(it.raw);
       let body;
       if (task) {
-        const chips = (task.start ? `<span class="task-date">${esc(rangeLabel(task.start, task.due))}</span>` : '') +
-          (task.cal ? '<span class="task-cal">On calendar</span>' : '');
+        const chips = `<button type="button" class="task-date${task.start ? '' : ' faint'}" data-edit-line="${it.line}">${task.start ? esc(rangeLabel(task.start, task.due)) : '+ date'}</button>` +
+          (task.cal ? `<span class="task-cal">${task.eventId ? 'On calendar' : 'Waiting for calendar'}</span>` : '');
         body = `<label class="task${task.done ? ' done' : ''}"><input type="checkbox" data-line="${it.line}"${task.done ? ' checked' : ''}> <span class="task-text">${inline(task.text, opts)}</span>${chips}</label>`;
       } else body = inline(it.text, opts);
       let sub = '';

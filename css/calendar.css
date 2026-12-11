@@ -1,0 +1,68 @@
+/* calendar.css - calendar (month / week), tasks list, day panel, task editor box. */
+.cal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 28px 0}
+.cal-head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em;color:var(--text-strong)}
+.icon-btn.bordered{border:1px solid var(--border-strong)}
+.btn.small{height:32px;padding:0 12px;border-radius:8px;font-weight:400}
+.cal-legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--text-soft);font-size:13px;padding:12px 28px 0}
+.cal-legend span{display:flex;align-items:center;gap:8px}
+.legend-right{margin-left:auto}
+.lg{display:inline-block}
+.bar-sample{width:26px;height:12px;border-radius:4px;background:var(--bar-orange)}
+.one-sample{width:12px;height:12px;border-radius:4px;background:var(--bg-active);border:1px solid var(--border-strong)}
+.ev-sample{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--text-faint)}
+.cal-grid{margin:14px 28px 24px;border:1px solid var(--border);border-radius:var(--radius-card);overflow:auto;background:var(--bg-grid);flex:1;min-height:0}
+.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--bg-list);border-bottom:1px solid var(--border);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);position:sticky;top:0;z-index:2}
+.cal-dow div{padding:10px}
+.wk{position:relative;border-bottom:1px solid var(--border)}
+.wk:last-child{border-bottom:0}
+.wk-days{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{border-right:1px solid var(--border-soft);padding:8px 10px;text-align:left;color:var(--text-soft);display:flex;align-items:flex-start;justify-content:flex-start;height:100%}
+.day:last-child{border-right:0}
+.day:hover{background:var(--bg-today)}
+.day.dim{color:var(--text-faint)}
+.day.sel{background:var(--bg-today);box-shadow:inset 0 0 0 2px var(--accent)}
+.dnum{display:inline-block;height:26px;line-height:26px}
+.today-dot{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-weight:700;align-items:center;justify-content:center}
+.wk-bars{position:relative;padding:40px 4px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;pointer-events:none}
+.bar,.more{pointer-events:auto}
+.bar{border-radius:6px;font-size:12px;font-weight:700;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--bar-text);text-align:left;justify-content:flex-start}
+.bar.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-4px}
+.bar.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:-4px}
+.bar.c-gold{background:var(--bar-gold)} .bar.c-orange{background:var(--bar-orange)} .bar.c-blue{background:var(--bar-blue)} .bar.c-green{background:var(--bar-green)} .bar.c-rose{background:var(--bar-rose)}
+.bar.one{background:var(--bg-active);color:var(--text);font-weight:500;border:1px solid var(--border-strong)}
+.bar.one.c-gold{border-left:4px solid var(--bar-gold)} .bar.one.c-orange{border-left:4px solid var(--bar-orange)} .bar.one.c-blue{border-left:4px solid var(--bar-blue)} .bar.one.c-green{border-left:4px solid var(--bar-green)} .bar.one.c-rose{border-left:4px solid var(--bar-rose)}
+.bar.ev{background:transparent;border:1.5px solid var(--text-faint);color:var(--text-soft);font-weight:500}
+.bar.done{opacity:.55;text-decoration:line-through}
+.more{text-align:left;border-radius:6px;padding:0 8px;font-size:12px;color:var(--link);font-weight:700;background:var(--accent-soft);display:flex;align-items:center;margin-right:4px}
+
+/* tasks list */
+.tv{padding:16px 28px 28px;overflow:auto;display:flex;flex-direction:column;gap:22px;flex:1;min-height:0}
+.tv section{display:flex;flex-direction:column}
+.tv .label{margin-bottom:6px}
+.linkish{text-align:left;padding:8px 0;cursor:pointer}
+.tv-row{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--border-soft)}
+.tv-row input,.dp-row input{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none}
+.tv-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.dp-title{text-align:left;color:var(--text);font-weight:500;line-height:1.35}
+.dp-title:hover{color:var(--link)}
+.dp-title.done{text-decoration:line-through;color:var(--text-muted)}
+.small-chip{font-size:12px;padding:2px 9px;white-space:nowrap}
+
+/* right panel, selected day */
+.dp-date{font-size:20px;font-weight:700;color:var(--text-strong);margin-bottom:2px}
+.dp-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.dp-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dp-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--text-muted)}
+.dp-add{margin-top:8px;width:100%;justify-content:center}
+.dp-event{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:6px;border:1.5px solid var(--text-faint);border-radius:8px;color:var(--text-soft)}
+.dp-event small{color:var(--text-muted)}
+
+/* task editor box + small inputs */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dlg .field{margin-top:12px}
+.dlg .field:first-child,.row2 .field{margin-top:0}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:var(--tap)}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.task-date{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg-raised);border:1px solid var(--border-strong);color:var(--text-soft);font-family:var(--font-ui)}
+.task-date.faint{color:var(--text-faint);border-style:dashed}
+.task-date:hover{border-color:var(--accent)}

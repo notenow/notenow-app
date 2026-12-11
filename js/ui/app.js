@@ -8,9 +8,10 @@ import { mountEditorView, initEditorEvents } from './editor-view.js';
 import { mountRightPanel } from './right-panel.js';
 import { renderPlaceholder } from './placeholder-view.js';
 import { openDrawer } from './layout.js';
+import { mountCalendarView } from './calendar-view.js';
+import { mountTasksView } from './tasks-view.js';
 
-const views = {};  // other screens register here: views.calendar = {mount(el), ...}
-export function registerView(name, mountFn) { views[name] = mountFn; }
+const views = { calendar: mountCalendarView, tasks: mountTasksView };  // screens other than the notes view
 
 export function startApp() {
   const main = document.getElementById('main');

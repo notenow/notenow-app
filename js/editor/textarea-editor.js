@@ -78,7 +78,9 @@ export function createTextareaEditor(host, opts = {}) {
 
   return {
     getValue: () => ta.value,
-    setValue(text) { ta.value = text; },
+    // keeps the cursor where it was when text is replaced from outside (for example a calendar id is added)
+    setValue(text) { const a = ta.selectionStart, b = ta.selectionEnd; ta.value = text; if (document.activeElement === ta) ta.setSelectionRange(Math.min(a, text.length), Math.min(b, text.length)); },
+    getCursorLine: () => ta.value.slice(0, ta.selectionStart).split('\n').length - 1,
     focus: () => ta.focus(),
     insertText, wrapSelection, toggleLinePrefix, scrollToLine,
     destroy() { ta.remove(); },

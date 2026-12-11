@@ -36,6 +36,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `layout.css` | The four-column frame, collapsing panels |
 | `panels.css` | Look of the left panel, list, writing area, right panel |
 | `note-content.css` | Look of rendered markdown (preview) and task lines |
+| `calendar.css` | Calendar, tasks list, selected-day panel, task box |
 | `dialogs.css` | Pop-up boxes |
 
 ### js/
@@ -57,11 +58,16 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |
 | `text/outline.js` | Headings list |
+| `calendar/pack.js` | Places task bars in a week row, counts "+N more" |
+| `calendar/items.js` | Turns tasks into calendar items, picks bar colours |
 | `editor/editor.js` | The ONE door to the editor (swap the editor here) |
 | `editor/textarea-editor.js` | The simple editor (plain text box) |
 | `google/auth.js` | Google sign-in |
 | `google/drive.js` | Google Drive calls |
 | `google/sync.js` | Notes <-> Drive folder, conflicts |
+| `google/calendar.js` | Google Calendar calls (create / change / delete / list events) |
+| `google/calendar-sync.js` | Makes Calendar match tasks marked "Add to calendar" |
+| `google/calendar-events.js` | Short-term copy of your Google events for the calendar screen |
 | `google/connect.js` | Sign in / sync buttons and automatic syncing |
 | `ui/app.js` | Builds the screen, shows the right view |
 | `ui/layout.js` | Collapsing panels, drawers, theme class |
@@ -70,7 +76,10 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/editor-view.js` | Writing area: toolbar, title, editor / preview |
 | `ui/suggest.js` | Suggestion pop-up for `[[` and `#` |
 | `ui/right-panel.js` | Right panel: outline, backlinks, tasks, details |
-| `ui/day-panel.js` | Right panel in calendar views |
+| `ui/day-panel.js` | Right panel in calendar views: the selected day |
+| `ui/calendar-view.js` | Month and Week calendar |
+| `ui/tasks-view.js` | All tasks, grouped by due date |
+| `ui/task-editor.js` | Box for a task's dates and "Add to calendar" |
 | `ui/placeholder-view.js` | Shown for screens built later |
 | `ui/settings-dialog.js` | Settings box |
 | `ui/conflict-dialog.js` | "Which version do you want to keep?" |
@@ -82,5 +91,6 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | File | What it does |
 |---|---|
 | `tests/unit.mjs` | Checks the text modules |
-| `tests/browser.js` | Clicks through the app in a test browser |
+| `tests/browser.js` | Clicks through Stage 1 in a test browser |
+| `tests/browser2.js` | Clicks through Stage 2 (links, tasks, calendar) |
 | `tools/make-icons.js` | Makes PNG icons from the SVG ones |

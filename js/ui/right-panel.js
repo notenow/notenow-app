@@ -20,7 +20,7 @@ export function mountRightPanel(root) {
   el = root;
   el.addEventListener('click', onClick);
   el.addEventListener('change', onChange);
-  ['state', 'notes', 'settings'].forEach((n) => on(n, () => schedule()));
+  ['state', 'notes', 'settings', 'gcal'].forEach((n) => on(n, () => schedule()));
   render();
 }
 let timer;

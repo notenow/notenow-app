@@ -13,6 +13,9 @@ import { findByTitle } from '../text/links.js';
 import { showSuggestions, hideSuggestions } from './suggest.js';
 import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
+import { openTaskEditor } from './task-editor.js';
+import { parseTaskLine } from '../text/tasks.js';
+import { toast } from '../util/dom.js';
 
 let el, editor = null, shownId = null, shownPreview = null, bound = false;
 
@@ -26,7 +29,8 @@ function onChange(info) {
   if (state.view !== 'notes') return;
   const n = getNote(state.selectedId);
   if (!n) { shownId = null; return showEmpty(); }
-  const external = info && ['loaded', 'synced', 'deleted'].includes(info.type);
+  if (info && info.type === 'bodyfix' && info.id === shownId && !state.preview) { if (editor.getValue() !== n.body) editor.setValue(n.body); return updateMeta(n); }
+  const external = info && ['loaded', 'synced', 'deleted', 'bodyfix'].includes(info.type);
   if (n.id !== shownId || state.preview !== shownPreview || external && !isTyping()) return build(n);
   updateMeta(n);
 }
@@ -49,6 +53,7 @@ function build(n) {
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
       <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
       <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
       <span style="flex:1"></span>
       <button class="icon-btn only-small" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
       <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
@@ -87,6 +92,8 @@ export function initEditorEvents(root) {
     const n = getNote(state.selectedId);
     if (e.target.closest('a.wikilink')) { e.preventDefault(); return openByTitle(e.target.closest('a.wikilink').dataset.title); }
     if (e.target.closest('a.tag')) { e.preventDefault(); return setState({ filter: { kind: 'tag', value: e.target.closest('a.tag').dataset.tag } }); }
+    const ed = e.target.closest('[data-edit-line]');
+    if (ed && n) return openTaskEditor({ noteId: n.id, line: +ed.dataset.editLine });
     if (!b) return;
     if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
@@ -96,6 +103,11 @@ export function initEditorEvents(root) {
       if (f === 'bold') editor.wrapSelection('**'); else if (f === 'italic') editor.wrapSelection('*');
       else if (f === 'link') editor.wrapSelection('[', '](https://)'); else if (f === 'bullet') editor.toggleLinePrefix('- ');
       else if (f === 'check') editor.toggleLinePrefix('- [ ] ');
+      else if (f === 'taskdate') {
+        const line = editor.getCursorLine();
+        if (parseTaskLine(getNote(n.id).body.split('\n')[line] || '')) return openTaskEditor({ noteId: n.id, line });
+        return toast('Put the cursor on a task line (a line starting with - [ ]) first.');
+      }
       editor.focus();
     }
   });

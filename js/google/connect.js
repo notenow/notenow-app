@@ -9,6 +9,8 @@ import { getToken, revoke } from './auth.js';
 import { runSync } from './sync.js';
 import { whoAmI } from './drive.js';
 import { askConflict } from '../ui/conflict-dialog.js';
+import { reconcileCalendar } from './calendar-sync.js';
+import { forgetEvents } from './calendar-events.js';
 
 let running = false, lastRun = 0;
 
@@ -26,7 +28,7 @@ export async function signInAndSync() {
   } catch (e) { status('error', 'Sign-in did not finish'); toast(`Google sign-in: ${e.message}`); }
 }
 export function signOutAndForget() {
-  revoke(); setSetting('googleWasSignedIn', false); setSetting('googleEmail', '');
+  revoke(); forgetEvents(); setSetting('googleWasSignedIn', false); setSetting('googleEmail', '');
   status('local', 'Local only'); toast('Signed out. Your notes stay in this browser.');
 }
 
@@ -38,6 +40,8 @@ export async function syncNow(manual = false) {
   try {
     await getToken(manual);
     const r = await runSync({ askConflict });
+    const calChanges = await reconcileCalendar().catch((e) => { console.warn('calendar sync failed', e); return 0; });   // tasks -> Google Calendar
+    if (calChanges) await runSync({ askConflict }).catch(() => {});                                                     // upload the +cal:ID changes
     lastRun = Date.now();
     status('ok', `Synced just now`);
     if (manual) toast(`Synced: ${r.pushed} sent, ${r.pulled} received${r.conflicts ? `, ${r.conflicts} to check` : ''}`);
@@ -46,6 +50,10 @@ export async function syncNow(manual = false) {
     else { status('error', 'Sync failed. Will retry.'); if (manual) toast(`Sync problem: ${e.message}`); console.warn('sync failed', e); }
   } finally { running = false; }
 }
+
+let soon;
+// Sync in a moment (used after a task date or the calendar checkbox changes).
+export function syncSoon() { clearTimeout(soon); soon = setTimeout(() => syncNow(false), 1500); }
 
 // Start automatic syncing: now, when the window is shown again, after edits, and every 5 minutes.
 export function initGoogle() {

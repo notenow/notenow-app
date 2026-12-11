@@ -7,6 +7,7 @@ export const state = {
   selectedId: null,
   preview: false,           // editor shows rendered preview instead of the text
   selectedDay: null,        // calendar: the day shown in the right panel
+  calDate: null,            // calendar: any day inside the month/week on screen
   sync: { status: 'local', text: 'Local only', at: 0 },
   drawer: null,             // phone/tablet: 'left' | 'right' | null
 };
