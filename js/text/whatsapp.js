@@ -1,6 +1,8 @@
 // whatsapp.js - turns a markdown note into WhatsApp's own text style, ready to paste into a chat.
 // WhatsApp understands: *bold*  _italic_  ~strike~  `code`  ```code block```  "> quote"  "- list"
-// It does NOT understand headings, [links](url), tables or checkboxes, so those are rewritten.
+// It does NOT understand headings, [links](url), tables or checkboxes, so those are rewritten:
+//   # title -> *BOLD CAPITALS*, ## -> *bold*, ### and smaller -> Each Word Capitalised,
+//   [x] -> ✅, [ ] -> ⌛, table rows -> `cell` | `cell`
 import { parseTaskLine } from './tasks.js';
 import { rangeLabel } from '../util/dates.js';
 
@@ -15,14 +17,14 @@ export function toWhatsApp(md, opts = {}) {
     if (inFence) { out.push(line); continue; }
     let m;
     if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) out.push('———');
-    else if ((m = /^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$/.exec(line))) out.push(bold(plain(m[1])));
+    else if ((m = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line))) out.push(heading(m[1].length, plain(m[2])));
     else if (/^\s*>/.test(line)) out.push('> ' + inline(line.replace(/^\s*>+\s?/, '')));
     else if (parseTaskLine(line)) out.push(taskLine(line, opts.dates !== false));
     else if ((m = /^(\s*)[-*+]\s+(.*)$/.exec(line))) out.push(`${indent(m[1])}• ${inline(m[2])}`);
     else if ((m = /^(\s*)(\d+)[.)]\s+(.*)$/.exec(line))) out.push(`${indent(m[1])}${m[2]}. ${inline(m[3])}`);
     else if (line.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
-      out.push(cells(line).map(inline).map((c, k) => (k === 0 ? c : c)).join(' | ')); i++;      // header row; skip the --- row
-    } else if (line.includes('|') && /^\s*\|.*\|\s*$/.test(line)) out.push(cells(line).map(inline).join(' | '));
+      out.push(cells(line).map(cell).join(' | ')); i++;      // header row; skip the --- row
+    } else if (line.includes('|') && /^\s*\|.*\|\s*$/.test(line)) out.push(cells(line).map(cell).join(' | '));
     else out.push(inline(line));
   }
   let text = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
@@ -30,6 +32,14 @@ export function toWhatsApp(md, opts = {}) {
   return text;
 }
 
+// Headings: # = BOLD CAPITALS, ## = bold, ### and smaller = Each Word Capitalised (no bold).
+function heading(level, t) {
+  if (level === 1) return bold(t.toUpperCase());
+  if (level === 2) return bold(t);
+  return t.replace(/(^|[\s(\-/])(\p{L})/gu, (_, a, c) => a + c.toUpperCase());
+}
+// A table cell is shown in code marks: `subject` | `subject`
+const cell = (c) => { const t = inline(c).replace(/`/g, '').trim(); return t ? `\`${t}\`` : ''; };
 const indent = (s) => '  '.repeat(Math.floor(s.replace(/\t/g, '    ').length / 2));
 const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 // *text*, without spaces just inside the stars (WhatsApp ignores bold with spaces there)
@@ -40,7 +50,7 @@ function plain(t) { return inline(t).replace(/[*_~]/g, ''); }
 function taskLine(line, withDates) {
   const t = parseTaskLine(line);
   const when = withDates && t.start ? ` (${rangeLabel(t.start, t.due)})` : '';
-  return `${indent(t.indent)}${t.done ? '☑' : '☐'} ${inline(t.text)}${when}`;
+  return `${indent(t.indent)}${t.done ? '✅' : '⌛'} ${inline(t.text)}${when}`;
 }
 
 function inline(text) {

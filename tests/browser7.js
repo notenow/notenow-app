@@ -12,13 +12,13 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   await p.click('[data-act=share]'); await p.waitForSelector('.share-text');
   const text = await p.inputValue('.share-text');
   ok(text.startsWith('*Shopee campaign plan*'), 'title is on top in bold');
-  ok(text.includes('☐ Write ad copy') && text.includes('☑ Pick products to promote'), 'checklist becomes ☐ and ☑');
+  ok(text.includes('⌛ Write ad copy') && text.includes('✅ Pick products to promote'), 'checklist becomes ⌛ and ✅');
   ok(!text.includes('[[') && !text.includes('## ') && !text.includes('+cal'), 'wiki links, headings and +cal are gone');
   await p.screenshot({ path: (process.env.SHOTS || '/tmp/claude-0/s/080213823241/scratchpad/shots') + '/s5-share.png' });
   await p.uncheck('[data-o=title]');
   ok(!(await p.inputValue('.share-text')).startsWith('*Shopee'), 'title option works');
   await p.click('[data-a=copy]');
-  ok((await p.evaluate(() => navigator.clipboard.readText())).includes('☐ Write ad copy'), 'Copy puts the text on the clipboard');
+  ok((await p.evaluate(() => navigator.clipboard.readText())).includes('⌛ Write ad copy'), 'Copy puts the text on the clipboard');
   const [popup] = await Promise.all([ctx.waitForEvent('page'), p.click('[data-a=wa]')]); await popup.waitForLoadState();
   ok(popup.url().startsWith('https://wa.me/?text='), 'Open WhatsApp uses a wa.me link');
   ok(errors.length === 0, 'no page errors ' + errors.join('|'));

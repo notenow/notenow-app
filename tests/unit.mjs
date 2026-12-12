@@ -63,7 +63,8 @@ console.log('zip tests passed');
 // WhatsApp format
 import { toWhatsApp } from '../js/text/whatsapp.js';
 const wa = toWhatsApp('# Plan\nSome **bold** and *italic* and ~~gone~~ and `code`.\nSee [[Other|the other note]] and [site](https://a.b).\n\n- one\n  - nested\n1. first\n> quote\n- [ ] Call @2026-12-14..2026-12-18 +cal\n- [x] Done thing\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n```\n**not changed**\n```', { title: 'My note' });
-assert.equal(wa, '*My note*\n\n*Plan*\nSome *bold* and _italic_ and ~gone~ and `code`.\nSee the other note and site (https://a.b).\n\n• one\n  • nested\n1. first\n> quote\n☐ Call (14 to 18 Dec)\n☑ Done thing\n\nA | B\n1 | 2\n\n```\n**not changed**\n```');
-assert.equal(toWhatsApp('- [ ] x @2026-12-14', { dates: false }), '☐ x');
+assert.equal(wa, '*My note*\n\n*PLAN*\nSome *bold* and _italic_ and ~gone~ and `code`.\nSee the other note and site (https://a.b).\n\n• one\n  • nested\n1. first\n> quote\n⌛ Call (14 to 18 Dec)\n✅ Done thing\n\n`A` | `B`\n`1` | `2`\n\n```\n**not changed**\n```');
+assert.equal(toWhatsApp('- [ ] x @2026-12-14', { dates: false }), '⌛ x');
 assert.equal(toWhatsApp('**  spaced  **'), '*spaced*');
+assert.equal(toWhatsApp('# big title\n## middle one\n### small title here\n#### deeper (note) of-it'), '*BIG TITLE*\n*middle one*\nSmall Title Here\nDeeper (Note) Of-It');
 console.log('whatsapp tests passed');
