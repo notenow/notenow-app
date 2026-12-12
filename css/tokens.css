@@ -37,11 +37,12 @@
   --text-faint:#8a8173;
 
   /* accent */
-  --accent:#d2581c;   /* burnt orange, close to ZineNow's #dd531a */
+  --accent:#ff6f28;   /* bright orange (#ff6f28, chosen by Eric) */
   --accent-text:#14110e;   /* text on top of accent colour */
-  --link:#f4814a;
-  --link-bg:rgba(210,88,28,0.18);
-  --accent-soft:rgba(210,88,28,0.16);
+  --accent-ink:#ff6f28;    /* orange for text and outlines on hollow buttons */
+  --link:#ff8a4d;
+  --link-bg:rgba(255,111,40,0.18);
+  --accent-soft:rgba(255,111,40,0.16);
   --ok:#8fc98f;
   --danger:#e48b95;
   --scrim:rgba(0,0,0,0.55);
@@ -49,7 +50,7 @@
 
   /* task bar colours (text on them is always dark) */
   --bar-gold:#e9b44c;
-  --bar-orange:#d2581c;
+  --bar-orange:#ff6f28;
   --bar-blue:#7fb2e5;
   --bar-green:#8fc98f;
   --bar-rose:#e48b95;
@@ -86,11 +87,12 @@
   --text-body:#2b251e;
   --text-muted:#7a6f60;
   --text-faint:#948a7b;
-  --accent:#d2581c;
+  --accent-ink:#c9480c;
+  --accent:#ff6f28;
   --accent-text:#14110e;
   --link:#b4480f;
-  --link-bg:rgba(210,88,28,0.12);
-  --accent-soft:rgba(210,88,28,0.12);
+  --link-bg:rgba(255,111,40,0.12);
+  --accent-soft:rgba(255,111,40,0.12);
   --ok:#3f8a47;
   --danger:#c2434f;
   --scrim:rgba(40,30,20,0.35);

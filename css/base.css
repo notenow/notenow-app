@@ -12,13 +12,14 @@ svg{flex:none}
 /* square icon button, at least 40px so it is easy to tap */
 .icon-btn{width:var(--tap);height:var(--tap);border-radius:var(--radius);display:inline-flex;align-items:center;justify-content:center;color:var(--text-muted)}
 .icon-btn:hover{background:var(--bg-active);color:var(--text-strong)}
-.icon-btn.accent{background:var(--accent);color:var(--accent-text)}
-.icon-btn.accent:hover{background:var(--accent);filter:brightness(1.08);color:var(--accent-text)}
+.icon-btn.accent{background:transparent;border:1.5px solid var(--accent);color:var(--accent-ink)}   /* hollow orange */
+.icon-btn.accent:hover{background:var(--accent-soft);color:var(--accent-ink)}
 
 /* text button with a border */
 .btn{height:var(--tap);padding:0 14px;border-radius:var(--radius);border:1px solid var(--border-strong);color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn:hover{background:var(--bg-active)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.btn.primary{background:transparent;border:1.5px solid var(--accent);color:var(--accent-ink)}   /* hollow orange */
+.btn.primary:hover{background:var(--accent-soft)}
 .btn.danger{color:var(--danger)}
 
 /* two or three buttons side by side where one is chosen */

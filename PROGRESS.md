@@ -35,7 +35,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - GitHub Pages must be switched on by Eric (done); this build machine cannot open the live site to check it.
 
 ## Latest changes
-- Accent colour is now burnt orange (#d2581c) with dark text.
+- Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
 - Fix: Month/Week/Timeline no longer ask Google quietly for access (that made Google's window flash). Google events show once you are signed in and the sign-in is fresh.
@@ -46,3 +46,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Fix 4: freeze right after Google sign-in (calendar/timeline open) reproduced and fixed; also, while a sync runs the screens no longer redraw for every single note saved. Test: browser10.
 - Please-wait cover while signing in or pressing Sync (background syncs only show the small status). Test in browser10.
 - Cover now stays at least 0.8s and also shows if you press Sync while a sync is already running.
+- Accent is now #ff6f28; orange buttons are hollow (orange outline and text, soft fill on hover).
