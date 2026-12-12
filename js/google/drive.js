@@ -43,6 +43,15 @@ export async function saveFile({ id, folderId, name, content, mime = 'text/markd
   const res = await call(url, { method: id ? 'PATCH' : 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body });
   return res.json();
 }
+// A picture (binary). blob is a Blob.
+export async function saveBinary({ id, folderId, name, blob, mime, appProperties }) {
+  const meta = { name, ...(id ? {} : { parents: [folderId] }), ...(appProperties ? { appProperties } : {}) };
+  const boundary = 'nn' + Math.random().toString(36).slice(2);
+  const body = new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`, blob, `\r\n--${boundary}--`]);
+  const url = `${UPLOAD}/files${id ? '/' + id : ''}?uploadType=multipart&fields=id,name,modifiedTime`;
+  return (await call(url, { method: id ? 'PATCH' : 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body })).json();
+}
+export async function downloadBlob(id) { return (await call(`${API}/files/${id}?alt=media`)).blob(); }
 export async function trashFile(id) {
   await call(`${API}/files/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
 }

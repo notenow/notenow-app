@@ -5,7 +5,8 @@ import { makeZip, readZip, textOf } from './zip.js';
 const META = '_notenow.json';
 const safe = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim() || 'Untitled';
 
-export async function exportZip(notes) {
+// images: [{ id, ext, bytes }] - the photos the notes use, saved as _images/ID.ext
+export async function exportZip(notes, images = []) {
   const used = new Set(), files = [], meta = [];
   for (const n of notes) {
     const dir = (n.folder || '').split('/').filter((x) => x.trim()).map(safe).join('/');
@@ -15,8 +16,15 @@ export async function exportZip(notes) {
     files.push({ name: path, data: n.body, date: new Date(n.updated) });
     meta.push({ path, id: n.id, title: n.title, folder: n.folder || '', created: n.created, updated: n.updated });
   }
+  for (const im of images) files.push({ name: `_images/${im.id}.${im.ext}`, data: im.bytes });
   files.push({ name: META, data: JSON.stringify({ app: 'NoteNow', version: 1, exported: new Date().toISOString(), notes: meta }, null, 1) });
   return makeZip(files);
+}
+
+// Photos inside a zip: [{ id, type, bytes() }]
+export async function readImagesFromZip(buffer) {
+  const types = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' };
+  return (await readZip(buffer)).flatMap((e) => { const m = /^_images\/([\w-]+)\.(\w+)$/.exec(e.name); return m && types[m[2].toLowerCase()] ? [{ id: m[1], type: types[m[2].toLowerCase()], bytes: () => e.bytes() }] : []; });
 }
 
 // Returns [{title, folder, body, id?, created?, updated?}]

@@ -15,6 +15,8 @@ import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
+import { openAttachMenu, closeAttachMenu, insertPhotos } from './attach.js';
+import { fillImages } from '../data/images.js';
 import { inTable, tableAction, tableKey, insertTable, pasteText, openPicker, closePicker } from './table-tools.js';
 import { parseTaskLine } from '../text/tasks.js';
 import { toast } from '../util/dom.js';
@@ -47,7 +49,7 @@ function showEmpty() {
 function build(n) {
   if (editor) { editor.destroy(); editor = null; }
   buildToken++;
-  hideSuggestions(); closePicker();
+  hideSuggestions(); closePicker(); closeAttachMenu();
   shownId = n.id; shownPreview = state.preview;
   el.innerHTML = `
     <div class="toolbar">
@@ -59,6 +61,7 @@ function build(n) {
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
       <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
       <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <button class="icon-btn tb" data-act="attach" aria-label="Add a photo or a .md document" title="Add a photo or a .md document">${icon('clip')}</button>
       <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
       <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
       <span style="flex:1"></span>
@@ -77,11 +80,13 @@ function build(n) {
   const body = el.querySelector('[data-body]');
   if (state.preview) {
     body.innerHTML = `<div class="note-content">${renderMarkdown(n.body, { titles: new Set(listNotes().map((x) => x.title.toLowerCase())) })}</div>`;
+    fillImages(body);
     el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
   } else {
     const token = ++buildToken;
     createEditor(body, { live: getSetting('editorLive'), onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor), onCursor: updateTableBar,
-      onTableKey: (k) => !!editor && tableKey(editor, k), onPasteText: (t) => pasteText(editor, t) }).then((ed) => {
+      onTableKey: (k) => !!editor && tableKey(editor, k), onPasteText: (t) => pasteText(editor, t),
+      onPasteFiles: (files) => editor && insertPhotos(editor, files) }).then((ed) => {
       if (token !== buildToken) return ed.destroy();               // the screen changed while loading
       editor = ed; ed.setValue(getNote(n.id).body);
       const bar = el.querySelector('[data-tablebar]');
@@ -106,13 +111,14 @@ function updateMeta(n) {
   const parts = [n.folder ? esc(n.folder) : 'No folder', ...(tags.length ? [tags.slice(0, 4).join(' ')] : []), editedLabel(n.updated)];
   m.innerHTML = parts.join(' &nbsp;·&nbsp; ');
   const t = el.querySelector('.note-title');
-  if (t && document.activeElement !== t && t.value !== n.title) t.value = n.title;
+  if (t && document.activeElement !== t && !titleDirty && t.value !== n.title) t.value = n.title;
 }
 
-const saveTitle = debounce((id, v) => { if (v.trim()) updateNote(id, { title: v.trim() }); }, 500);
+let titleDirty = false;      // a title typed a moment ago is not saved yet: do not put the old one back
+const saveTitle = debounce((id, v) => { titleDirty = false; if (v.trim()) updateNote(id, { title: v.trim() }); }, 500);
 
 export function initEditorEvents(root) {
-  root.addEventListener('input', (e) => { if (e.target.matches('.note-title')) saveTitle(state.selectedId, e.target.value); });
+  root.addEventListener('input', (e) => { if (e.target.matches('.note-title')) { titleDirty = true; saveTitle(state.selectedId, e.target.value); } });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act],[data-fmt]');
     const n = getNote(state.selectedId);
@@ -124,6 +130,7 @@ export function initEditorEvents(root) {
     if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
     else if (b.dataset.act === 'share') openShare(getNote(state.selectedId));
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
+    else if (b.dataset.act === 'attach') { if (editor) openAttachMenu(b, editor); }
     else if (b.dataset.act === 'table') { if (editor) openPicker(b, (c, r) => { insertTable(editor, c, r); updateTableBar(); }); }
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');

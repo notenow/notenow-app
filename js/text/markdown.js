@@ -97,6 +97,7 @@ function inline(text, opts) {
     keep.push(`<a href="#" class="wikilink${missing ? ' missing' : ''}" data-title="${esc(title)}">[[${alias ? alias : t}]]</a>`);
     return `\u0000${keep.length - 1}\u0000`;
   });
+  s = s.replace(/!\[([^\]]*)\]\(img:([\w-]+)\)/g, (_, alt, id) => { keep.push(`<img class="note-img" data-img="${id}" alt="${alt}">`); return `\u0000${keep.length - 1}\u0000`; });   // attached photos (see data/images.js)
   s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
   s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, a, u) => `${a}<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')

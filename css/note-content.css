@@ -24,3 +24,6 @@
 .task.done .task-text{text-decoration:line-through;color:var(--text-muted)}
 .task-date{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg-raised);border:1px solid var(--border-strong);color:var(--text-soft)}
 .task-cal{font-size:12px;color:var(--ok)}
+
+.note-img{display:block;max-width:100%;height:auto;border-radius:8px;margin:6px 0}
+.img-missing{display:inline-block;color:var(--text-muted);font-size:13px;border:1px dashed var(--border-strong);border-radius:8px;padding:6px 10px;margin:4px 0}

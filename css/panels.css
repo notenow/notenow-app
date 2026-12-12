@@ -119,3 +119,7 @@
 
 /* short windows: the top parts of the left menu keep their size, only the Folders/Tags part scrolls */
 .panel-left>.lp-top,.panel-left>.searchbox,.panel-left>.lp-nav,.panel-left>.lp-pages,.panel-left>.lp-foot{flex:none}
+
+.attach-menu{position:fixed;z-index:90;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:230px;display:flex;flex-direction:column}
+.attach-menu .pop-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;text-align:left;color:var(--text);font-size:14px}
+.attach-menu .pop-item:hover{background:var(--bg-active)}

@@ -54,6 +54,7 @@ function inline(text) {
   const hold = (s) => { keep.push(s); return `\u0000${keep.length - 1}\u0000`; };
   let s = text.replace(/`([^`]+)`/g, (_, c) => hold('`' + c + '`'));
   s = s.replace(/\[\[([^\]\n|]+)(?:\|([^\]\n]*))?\]\]/g, (_, t, a) => (a || t).trim());          // [[wiki links]] -> plain words
+  s = s.replace(/!\[([^\]]*)\]\(img:[\w-]+\)/g, (_, a) => hold(`📷 ${a || 'Photo'}`));                              // attached photos cannot travel as text
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => hold(a ? `${a} ${u}` : u));            // pictures -> their address
   s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_, t, u) => hold(t.trim() === u ? u : `${t} (${u})`));
   s = s.replace(/\*\*\*([^*]+)\*\*\*/g, (_, t) => hold(`*_${t.trim()}_*`));

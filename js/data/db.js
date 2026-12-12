@@ -1,6 +1,6 @@
 // db.js - the browser's own storage (IndexedDB). Only this file talks to IndexedDB.
-// Two shelves: "notes" (one record per note) and "meta" (small settings-like values).
-const NAME = 'notenow', VERSION = 1;
+// Three shelves: "notes" (one record per note), "meta" (small settings-like values) and "images" (attached photos).
+const NAME = 'notenow', VERSION = 2;
 let dbPromise;
 
 function open() {
@@ -9,8 +9,9 @@ function open() {
       const req = indexedDB.open(NAME, VERSION);
       req.onupgradeneeded = () => {
         const db = req.result;
-        db.createObjectStore('notes', { keyPath: 'id' });
-        db.createObjectStore('meta');
+        if (!db.objectStoreNames.contains('notes')) db.createObjectStore('notes', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+        if (!db.objectStoreNames.contains('images')) db.createObjectStore('images', { keyPath: 'id' });
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -31,6 +32,9 @@ export const allNotes = () => run('notes', 'readonly', (s) => s.getAll());
 export const putNote = (n) => run('notes', 'readwrite', (s) => s.put(n));
 export const deleteNote = (id) => run('notes', 'readwrite', (s) => s.delete(id));
 export const clearNotes = () => run('notes', 'readwrite', (s) => s.clear());
+export const putImage = (r) => run('images', 'readwrite', (s) => s.put(r));
+export const getImage = (id) => run('images', 'readonly', (s) => s.get(id));
+export const allImageIds = () => run('images', 'readonly', (s) => s.getAllKeys());
 export const metaGet = (k) => run('meta', 'readonly', (s) => s.get(k));
 export const metaSet = (k, v) => run('meta', 'readwrite', (s) => s.put(v, k));
 

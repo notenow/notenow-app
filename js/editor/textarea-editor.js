@@ -18,6 +18,8 @@ export function createTextareaEditor(host, opts = {}) {
   ['keyup', 'click', 'input', 'focus'].forEach((n) => ta.addEventListener(n, cursorMoved));
   document.addEventListener('selectionchange', cursorMoved);       // tablets: moving the cursor by touch
   ta.addEventListener('paste', (e) => {
+    const pics = [...((e.clipboardData && e.clipboardData.files) || [])].filter((f) => /^image\//.test(f.type));
+    if (pics.length && opts.onPasteFiles) { e.preventDefault(); return opts.onPasteFiles(pics); }
     const r = opts.onPasteText && opts.onPasteText((e.clipboardData && e.clipboardData.getData('text/plain')) || '');
     if (r != null) { e.preventDefault(); insertText(r); }
   });

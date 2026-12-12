@@ -25,15 +25,18 @@ exports.install = async function install(context) {
     }
     if (p === '/drive/v3/files' && m === 'POST') { drive.folderId = 'folder1'; return json(route, { id: 'folder1' }); }
     let mm = /^\/drive\/v3\/files\/([^/]+)$/.exec(p);
-    if (mm && m === 'GET') { const f = drive.files.get(mm[1]); return f ? route.fulfill({ status: 200, contentType: 'text/plain; charset=utf-8', body: f.content }) : json(route, {}, 404); }
+    if (mm && m === 'GET') { const f = drive.files.get(mm[1]); return f ? route.fulfill({ status: 200, contentType: /^image\//.test(f.mime) ? f.mime : 'text/plain; charset=utf-8', body: f.content }) : json(route, {}, 404); }
     if (mm && m === 'PATCH') { const f = drive.files.get(mm[1]); const b = JSON.parse(req.postData()); if (f && b.trashed) { f.trashed = true; drive.calls.push('trash'); } return json(route, { id: mm[1] }); }
     if (p.startsWith('/upload/drive/v3/files')) {
       const id = (/files\/([^/]+)$/.exec(p) || [])[1];
       const ct = req.headers()['content-type'], boundary = /boundary=(.+)$/.exec(ct)[1];
-      const parts = req.postData().split(`--${boundary}`).filter((x) => x.trim() && x.trim() !== '--');
+      const raw = req.postDataBuffer().toString('latin1');                  // latin1 keeps every byte (pictures)
+      const parts = raw.split(`--${boundary}`).filter((x) => x.trim() && x.trim() !== '--');
       const body = (s) => s.replace(/^\r\n/, '').split('\r\n\r\n').slice(1).join('\r\n\r\n').replace(/\r\n$/, '');
-      const meta = JSON.parse(body(parts[0])), content = body(parts[1]);
+      const meta = JSON.parse(Buffer.from(body(parts[0]), 'latin1').toString('utf8'));
       const mime = /Content-Type: ([^;\r\n]+)/.exec(parts[1])[1];
+      const isBin = /^image\//.test(mime);
+      const content = isBin ? Buffer.from(body(parts[1]), 'latin1') : Buffer.from(body(parts[1]), 'latin1').toString('utf8');
       if (id) { const f = drive.files.get(id); Object.assign(f, { name: meta.name || f.name, content, modifiedTime: now() }); if (meta.appProperties) f.appProperties = meta.appProperties; drive.calls.push('update'); return json(route, { id, name: f.name, modifiedTime: f.modifiedTime }); }
       const nid = `file${++n}`;
       drive.files.set(nid, { id: nid, name: meta.name, mime, content, appProperties: meta.appProperties, modifiedTime: now(), parents: meta.parents });

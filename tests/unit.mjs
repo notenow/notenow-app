@@ -104,3 +104,15 @@ assert.equal(tc.lines[0], '| 名字 | x   |'); assert.equal(tc.lines[2], '| 王 
 assert.deepEqual(cellRange(T, 1, 1), ['| A   | B   |\n| --- | :-: |\n| 1   |  '.length, '| A   | B   |\n| --- | :-: |\n| 1   |  2'.length]);   // centred text starts after its padding
 assert.deepEqual(cellRange(T, 0, 0), [2, 3]);
 console.log('table tests passed');
+
+// photos in notes: text side
+import { imageIdsIn, imageMarkdown } from '../js/data/images.js';
+import { readImagesFromZip } from '../js/data/backup.js';
+assert.deepEqual(imageIdsIn('a ![x](img:p1) b\n![y z](img:p-2_a) ![w](https://a.b/c.png)'), ['p1', 'p-2_a']);
+assert.equal(imageMarkdown('p1', 'My [pic]'), '![My pic](img:p1)');
+assert.equal(toWhatsApp('![cat](img:p1)\n![](img:p2)'), '📷 cat\n📷 Photo');
+const zipBytes = await exportZip([{ title: 'N', folder: '', body: '![c](img:p1)', updated: 1, created: 1, id: 'n1' }], [{ id: 'p1', ext: 'jpg', bytes: new Uint8Array([255, 216, 1, 2, 3, 255, 217]) }]);
+const imgs = await readImagesFromZip(zipBytes);
+assert.equal(imgs.length, 1); assert.equal(imgs[0].id, 'p1'); assert.equal(imgs[0].type, 'image/jpeg');
+assert.deepEqual([...await imgs[0].bytes()], [255, 216, 1, 2, 3, 255, 217]);
+console.log('photo text tests passed');

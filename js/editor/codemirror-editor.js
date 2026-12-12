@@ -31,6 +31,8 @@ export function createCodeMirrorEditor(host, opts = {}) {
         }),
         EditorView.domEventHandlers({
           paste(e, v) {
+            const pics = [...((e.clipboardData && e.clipboardData.files) || [])].filter((f) => /^image\//.test(f.type));
+            if (pics.length && opts.onPasteFiles) { e.preventDefault(); opts.onPasteFiles(pics); return true; }
             const r = opts.onPasteText && opts.onPasteText((e.clipboardData && e.clipboardData.getData('text/plain')) || '');
             if (r == null) return false;
             e.preventDefault(); v.dispatch(v.state.replaceSelection(r)); return true;
