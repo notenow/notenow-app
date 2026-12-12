@@ -99,3 +99,9 @@
 .field span{font-size:12px;color:var(--text-muted)}
 .field input,.field select{height:var(--tap);padding:0 12px;border-radius:var(--radius);background:var(--bg-raised);border:1px solid var(--border-strong);color:var(--text)}
 .field.small{margin-bottom:6px}
+
+/* "Pages" list in the left menu (your own web pages / dashboards) */
+.lp-pages{padding:14px 0 0}
+.lp-pages [data-pages]{display:flex;flex-direction:column;gap:4px}
+.np{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rail-letter{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:700;font-size:12px;text-transform:uppercase}

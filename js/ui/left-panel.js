@@ -2,6 +2,7 @@
 // Full width (220px) or a thin icon rail (64px) with pop-outs for folders and tags.
 import { state, setState } from '../state.js';
 import { on, onBusy } from '../util/events.js';
+import { addPage, openPage, editPage } from './dashboard-view.js';
 import { esc } from '../util/dom.js';
 import { agoLabel } from '../util/dates.js';
 import { getSetting, setSetting } from '../data/settings.js';
@@ -12,14 +13,13 @@ import { openSettings } from './settings-dialog.js';
 import { askText } from './dialog.js';
 import { closeDrawers } from './layout.js';
 
-let el, builtMode = null, popout = null;
+let el, builtMode = null, popout = null, lastPage = { id: '', at: 0 };
 
 const NAV = [
   { id: 'notes', label: 'All notes', icon: 'note' },
   { id: 'tasks', label: 'Tasks', icon: 'tasks' },
   { id: 'calendar', label: 'Calendar', icon: 'calendar' },
   { id: 'timeline', label: 'Timeline', icon: 'timeline' },
-  { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
   { id: 'daily', label: 'Daily note', icon: 'sun' },
 ];
 
@@ -42,6 +42,9 @@ function render() {
   if (mode === 'full') fillFull(); else fillRail();
 }
 
+const pageList = () => getSetting('dashTabs') || [];
+const pageOn = (p) => state.view === 'dashboard' && (getSetting('dashActive') || (pageList()[0] || {}).id) === p.id;
+
 function activeNav() {
   if (state.view !== 'notes') return state.view;
   return state.filter.kind === 'daily' ? 'daily' : 'notes';
@@ -52,6 +55,7 @@ function fullShell() {
       <button class="icon-btn" data-act="collapse-left" aria-label="Collapse left panel">${icon('panelL')}</button></div>
     <label class="searchbox">${icon('search', 17)}<input type="search" data-search placeholder="Search notes" aria-label="Search notes"></label>
     <nav class="lp-nav" data-nav aria-label="Main"></nav>
+    <div class="lp-pages"><div class="label lp-label">Pages<button class="mini" data-act="add-page" aria-label="Add a page">${icon('plus', 14)}</button></div><div data-pages></div></div>
     <div class="lp-scroll"><div><div class="label lp-label">Folders<button class="mini" data-act="new-folder" aria-label="New folder">${icon('plus', 14)}</button></div><div data-folders class="lp-folders"></div></div>
     <div><div class="label lp-label">Tags</div><div data-tags class="lp-tags"></div></div></div>
     <div class="lp-foot"><span class="dot" data-dot></span><button data-act="sync" data-sync class="lp-sync" title="Sync now"></button>
@@ -61,6 +65,9 @@ function fillFull() {
   const active = activeNav();
   el.querySelector('[data-nav]').innerHTML = NAV.map((n) =>
     `<button class="nav-item${active === n.id ? ' on' : ''}" data-act="nav" data-id="${n.id}">${icon(n.icon)}${n.label}</button>`).join('');
+  el.querySelector('[data-pages]').innerHTML = pageList().map((p) =>
+    `<button class="nav-item${pageOn(p) ? ' on' : ''}" data-act="page" data-id="${p.id}" title="${esc(p.name)} (double-click to rename)">${icon('chart')}<span class="np">${esc(p.name)}</span></button>`).join('')
+    || '<div class="muted lp-empty">Add a web page or report</div>';
   const notes = listNotes();
   const folders = folderCounts(notes, getSetting('extraFolders'));
   el.querySelector('[data-folders]').innerHTML = folders.length ? folders.map(([f, c]) =>
@@ -80,6 +87,7 @@ function railShell() {
   return `<div class="rail"><button class="icon-btn" data-act="expand-left" aria-label="Expand left panel">${icon('panelL')}</button>
     <button class="rail-btn" data-act="rail-search" aria-label="Search">${icon('search')}</button>
     <div data-nav class="rail-group"></div><div class="rail-sep"></div>
+    <div data-pages class="rail-group"></div>
     <button class="rail-btn" data-act="pop-folders" aria-label="Folders">${icon('folder')}</button>
     <button class="rail-btn" data-act="pop-tags" aria-label="Tags">${icon('tag')}</button>
     <span class="dot rail-dot" data-dot title="Sync"></span>
@@ -89,6 +97,9 @@ function fillRail() {
   const active = activeNav();
   el.querySelector('[data-nav]').innerHTML = NAV.map((n) =>
     `<button class="rail-btn${active === n.id ? ' on' : ''}" data-act="nav" data-id="${n.id}" aria-label="${n.label}" title="${n.label}">${icon(n.icon)}</button>`).join('');
+  el.querySelector('[data-pages]').innerHTML = pageList().map((p) =>
+    `<button class="rail-btn${pageOn(p) ? ' on' : ''}" data-act="page" data-id="${p.id}" aria-label="${esc(p.name)}" title="${esc(p.name)}"><span class="rail-letter">${esc([...p.name][0] || '?')}</span></button>`).join('')
+    + `<button class="rail-btn" data-act="add-page" aria-label="Add a page" title="Add a page">${icon('plus')}</button>`;
   el.querySelector('[data-dot]').className = `dot rail-dot ${state.sync.status === 'ok' ? '' : state.sync.status === 'busy' ? 'busy' : state.sync.status === 'error' ? 'bad' : 'off'}`;
   el.querySelector('[data-dot]').title = state.sync.text;
 }
@@ -114,6 +125,7 @@ async function onClick(e) {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act;
+  if (act !== 'page') lastPage = { id: '', at: 0 };
   if (act === 'collapse-left') setSetting('leftCollapsed', true);
   else if (act === 'expand-left') setSetting('leftCollapsed', false);
   else if (act === 'rail-search') { setSetting('leftCollapsed', false); setTimeout(() => { const s = el.querySelector('[data-search]'); s && s.focus(); }, 30); }
@@ -127,7 +139,15 @@ async function onClick(e) {
     else if (id === 'notes') setState({ view: 'notes', filter: { kind: 'all' }, search: '' });
     else setState({ view: id });
     closeDrawers();
-  } else if (act === 'folder') { setState({ view: 'notes', filter: { kind: 'folder', value: b.dataset.value }, search: '' }); closeDrawers(); }
+  } else if (act === 'add-page') { addPage(); }
+  else if (act === 'page') {
+    // a quick second tap on the same page = rename (the menu redraws on the first tap, so a plain double-click event would be lost)
+    const again = lastPage.id === b.dataset.id && Date.now() - lastPage.at < 450;
+    lastPage = { id: b.dataset.id, at: again ? 0 : Date.now() };
+    if (again) return editPage(b.dataset.id);
+    openPage(b.dataset.id); closeDrawers();
+  }
+  else if (act === 'folder') { setState({ view: 'notes', filter: { kind: 'folder', value: b.dataset.value }, search: '' }); closeDrawers(); }
   else if (act === 'tag') { setState({ view: 'notes', filter: { kind: 'tag', value: b.dataset.value }, search: '' }); closeDrawers(); }
   else if (act === 'new-folder') {
     const name = await askText('New folder', 'Folder name');
