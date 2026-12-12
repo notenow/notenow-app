@@ -56,7 +56,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   ok((await p.locator('.bar').count()) > 3, 'calendar shows bars');
   ok((await p.locator('.more').count()) >= 1, 'busy days show "+N more"');
   await p.screenshot({ path: `${OUT}/s2-month.png` });
-  await p.click('.more:has-text("+9 more")'); await p.waitForTimeout(300);
+  await p.locator(`.more[data-day="${today}"]`).click(); await p.waitForTimeout(300);
   ok((await p.locator('.dp-row').count()) >= 7, 'clicking +N more shows that day in the right panel');
   await p.screenshot({ path: `${OUT}/s2-daypanel.png` });
   await p.click('[data-density=fit]'); await p.waitForTimeout(100);
