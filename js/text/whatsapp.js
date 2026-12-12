@@ -1,7 +1,7 @@
 // whatsapp.js - turns a markdown note into WhatsApp's own text style, ready to paste into a chat.
 // WhatsApp understands: *bold*  _italic_  ~strike~  `code`  ```code block```  "> quote"  "- list"
 // It does NOT understand headings, [links](url), tables or checkboxes, so those are rewritten:
-//   # title -> *BOLD CAPITALS*, ## -> *bold*, ### and smaller -> Each Word Capitalised,
+//   # title -> *BOLD CAPITALS*, ## and smaller -> *bold*,
 //   [x] -> ✅, [ ] -> ⌛, table rows -> `cell` | `cell`
 import { parseTaskLine } from './tasks.js';
 import { rangeLabel } from '../util/dates.js';
@@ -32,12 +32,8 @@ export function toWhatsApp(md, opts = {}) {
   return text;
 }
 
-// Headings: # = BOLD CAPITALS, ## = bold, ### and smaller = Each Word Capitalised (no bold).
-function heading(level, t) {
-  if (level === 1) return bold(t.toUpperCase());
-  if (level === 2) return bold(t);
-  return t.replace(/(^|[\s(\-/])(\p{L})/gu, (_, a, c) => a + c.toUpperCase());
-}
+// Headings: # = *BOLD CAPITALS*, ## and smaller = *bold*.
+function heading(level, t) { return bold(level === 1 ? t.toUpperCase() : t); }
 // A table cell is shown in code marks: `subject` | `subject`
 const cell = (c) => { const t = inline(c).replace(/`/g, '').trim(); return t ? `\`${t}\`` : ''; };
 const indent = (s) => '  '.repeat(Math.floor(s.replace(/\t/g, '    ').length / 2));

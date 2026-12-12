@@ -66,5 +66,5 @@ const wa = toWhatsApp('# Plan\nSome **bold** and *italic* and ~~gone~~ and `code
 assert.equal(wa, '*My note*\n\n*PLAN*\nSome *bold* and _italic_ and ~gone~ and `code`.\nSee the other note and site (https://a.b).\n\n• one\n  • nested\n1. first\n> quote\n⌛ Call (14 to 18 Dec)\n✅ Done thing\n\n`A` | `B`\n`1` | `2`\n\n```\n**not changed**\n```');
 assert.equal(toWhatsApp('- [ ] x @2026-12-14', { dates: false }), '⌛ x');
 assert.equal(toWhatsApp('**  spaced  **'), '*spaced*');
-assert.equal(toWhatsApp('# big title\n## middle one\n### small title here\n#### deeper (note) of-it'), '*BIG TITLE*\n*middle one*\nSmall Title Here\nDeeper (Note) Of-It');
+assert.equal(toWhatsApp('# big title\n## middle one\n### small title here\n#### deeper (note) of-it'), '*BIG TITLE*\n*middle one*\n*small title here*\n*deeper (note) of-it*');
 console.log('whatsapp tests passed');

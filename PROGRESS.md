@@ -47,4 +47,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Please-wait cover while signing in or pressing Sync (background syncs only show the small status). Test in browser10.
 - Cover now stays at least 0.8s and also shows if you press Sync while a sync is already running.
 - Accent is now #ff6f28; orange buttons are hollow (orange outline and text, soft fill on hover).
-- WhatsApp text: ✅ done / ⌛ not done; # = BOLD CAPITALS, ## = bold, ### and smaller = Each Word Capitalised; table cells shown as `cell` | `cell`.
+- WhatsApp text: ✅ done / ⌛ not done; # = BOLD CAPITALS, ## = bold, ### and smaller = bold too; table cells shown as `cell` | `cell`.
