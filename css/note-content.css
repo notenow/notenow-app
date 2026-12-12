@@ -11,7 +11,7 @@
 .note-content code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-raised);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
 .note-content pre{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;overflow:auto}
 .note-content pre code{background:none;border:0;padding:0}
-.note-content table{border-collapse:collapse;margin:0 0 14px;font-family:var(--font-ui);font-size:15px}
+.note-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 14px;font-family:var(--font-ui);font-size:15px}
 .note-content th,.note-content td{border:1px solid var(--border-strong);padding:6px 12px;text-align:left}
 .note-content th{background:var(--bg-raised)}
 .note-content a{color:var(--link)}

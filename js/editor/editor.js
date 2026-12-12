@@ -2,7 +2,10 @@
 // To swap the editor, change the code in createEditor below. Any editor must give back these functions:
 //   getValue(), setValue(text), focus(), destroy(), getCursorLine(),
 //   wrapSelection(before, after), toggleLinePrefix(prefix), insertText(text), scrollToLine(n)
-// and call opts.onChange(text) whenever the text changes. Optional extras:
+//   getCursor() (a position in the text), replaceRange(from, to, text, cursorAfter, cursorEnd)  (cursorEnd makes a selection)
+// and call opts.onChange(text) whenever the text changes. Also: opts.onCursor() when the cursor moves,
+// opts.onTableKey('Tab'|'Shift-Tab'|'Enter') -> true if the screen handled the key (tables),
+// opts.onPasteText(text) -> text to put in instead of what was pasted, or null. Optional extras:
 //   supportsLive + setLive(on)      - live view (symbols hidden away from the cursor)
 //   opts.onSuggest({kind:'wiki'|'tag', query, rect, apply(text)}) - [[ and # suggestions
 // createEditor gives back a promise. If the better editor cannot load, the simple one is used.

@@ -105,3 +105,14 @@
 .lp-pages [data-pages]{display:flex;flex-direction:column;gap:4px}
 .np{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .rail-letter{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:700;font-size:12px;text-transform:uppercase}
+
+/* tables in the editor: the row/column bar and the size picker (js/ui/table-tools.js) */
+.table-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 44px 0}
+.table-bar[hidden]{display:none}
+.tbl-picker{position:fixed;z-index:90;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:12px;width:270px}
+.tp-label{font-size:12px;color:var(--text-muted);margin-bottom:8px;min-height:16px}
+.tp-grid{display:grid;gap:4px}
+.tp-cell{aspect-ratio:1;min-height:26px;border:1px solid var(--border-strong);border-radius:4px;background:transparent;padding:0}
+.tp-cell.on{background:var(--accent-soft);border-color:var(--accent)}
+.tp-custom{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:13px;color:var(--text-soft)}
+.tp-custom input{width:52px;margin-left:4px;background:var(--bg-write);color:var(--text);border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px}

@@ -14,9 +14,19 @@ export function createTextareaEditor(host, opts = {}) {
   ta.addEventListener('input', () => { if (!composing) { opts.onChange && opts.onChange(ta.value); checkSuggest(); } });
   ta.addEventListener('keydown', onKey);
   ta.addEventListener('click', checkSuggest);
+  const cursorMoved = () => { if (document.activeElement === ta && opts.onCursor) opts.onCursor(); };
+  ['keyup', 'click', 'input', 'focus'].forEach((n) => ta.addEventListener(n, cursorMoved));
+  document.addEventListener('selectionchange', cursorMoved);       // tablets: moving the cursor by touch
+  ta.addEventListener('paste', (e) => {
+    const r = opts.onPasteText && opts.onPasteText((e.clipboardData && e.clipboardData.getData('text/plain')) || '');
+    if (r != null) { e.preventDefault(); insertText(r); }
+  });
 
   // Enter inside a list or checklist continues it on the next line.
   function onKey(e) {
+    if (!e.isComposing && opts.onTableKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'Tab' || (e.key === 'Enter' && !e.shiftKey))) {
+      if (opts.onTableKey(e.key === 'Tab' ? (e.shiftKey ? 'Shift-Tab' : 'Tab') : 'Enter')) { e.preventDefault(); return; }
+    }
     if (e.isComposing || e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey) return;
     const pos = ta.selectionStart;
     if (pos !== ta.selectionEnd) return;
@@ -83,6 +93,8 @@ export function createTextareaEditor(host, opts = {}) {
     getCursorLine: () => ta.value.slice(0, ta.selectionStart).split('\n').length - 1,
     focus: () => ta.focus(),
     insertText, wrapSelection, toggleLinePrefix, scrollToLine,
-    destroy() { ta.remove(); },
+    getCursor: () => ta.selectionStart,
+    replaceRange(from, to, text, cursor, cursorEnd) { replaceRange(from, to, text); const c = cursor == null ? from + text.length : cursor; ta.setSelectionRange(c, cursorEnd == null ? c : cursorEnd); },
+    destroy() { document.removeEventListener('selectionchange', cursorMoved); ta.remove(); },
   };
 }

@@ -16,13 +16,25 @@ export function createCodeMirrorEditor(host, opts = {}) {
       extensions: [
         history(), drawSelection(), EditorView.lineWrapping,
         markdown({ base: markdownLanguage }),
-        keymap.of([...markdownKeymap, ...historyKeymap, ...defaultKeymap]),
+        keymap.of([
+          { key: 'Tab', run: () => !!(opts.onTableKey && opts.onTableKey('Tab')) },
+          { key: 'Shift-Tab', run: () => !!(opts.onTableKey && opts.onTableKey('Shift-Tab')) },
+          { key: 'Enter', run: () => !!(opts.onTableKey && opts.onTableKey('Enter')) },
+          ...markdownKeymap, ...historyKeymap, ...defaultKeymap]),
         theme, highlight, placeholder('Start writing…'),
         liveSlot.of(liveView(() => live)),
         EditorView.contentAttributes.of({ 'aria-label': 'Note text', spellcheck: 'true' }),
         EditorView.updateListener.of((u) => {
           if (u.docChanged && !external && opts.onChange) opts.onChange(u.state.doc.toString());
           if (u.docChanged || u.selectionSet) suggest(u.view);
+          if ((u.docChanged || u.selectionSet) && opts.onCursor) opts.onCursor();
+        }),
+        EditorView.domEventHandlers({
+          paste(e, v) {
+            const r = opts.onPasteText && opts.onPasteText((e.clipboardData && e.clipboardData.getData('text/plain')) || '');
+            if (r == null) return false;
+            e.preventDefault(); v.dispatch(v.state.replaceSelection(r)); return true;
+          },
         }),
       ],
     }),
@@ -58,6 +70,12 @@ export function createCodeMirrorEditor(host, opts = {}) {
       external = false;
     },
     focus: () => view.focus(),
+    getCursor: () => view.state.selection.main.head,
+    replaceRange(from, to, text, cursor, cursorEnd) {
+      const c = cursor == null ? from + text.length : cursor;
+      view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: c, head: cursorEnd == null ? c : cursorEnd } });
+      view.focus();
+    },
     destroy: () => view.destroy(),
     getCursorLine: () => view.state.doc.lineAt(view.state.selection.main.head).number - 1,
     insertText(text) { view.dispatch(view.state.replaceSelection(text)); view.focus(); },

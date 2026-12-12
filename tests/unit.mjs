@@ -76,3 +76,31 @@ assert.equal(embedUrl("  <iframe src='https://a.example.com/r'></iframe> "), 'ht
 assert.equal(embedUrl('https://a.example.com/r?x=1'), 'https://a.example.com/r?x=1');
 for (const bad of ['', 'hello', 'http://a.example.com', 'javascript:alert(1)', '<script>alert(1)</script>', '<iframe src="javascript:alert(1)"></iframe>', 'https://localhost', 'https://a.com x']) assert.equal(embedUrl(bad), '', bad);
 console.log('embed tests passed');
+
+// tables
+import { makeTable, findTable, parseTable, formatTable, cellAt, addRow, addCol, deleteRow, deleteCol, tableFromPaste, splitRow, cellRange, textWidth } from '../js/text/table.js';
+assert.equal(makeTable(2, 2), '| Column 1 | Column 2 |\n| -------- | -------- |\n|          |          |\n|          |          |');
+assert.deepEqual(splitRow('| a | b \\| c |  '), ['a', 'b \\| c']);
+assert.deepEqual(splitRow('a | b'), ['a', 'b']);
+const L = ['text', '| A | B |', '|---|:-:|', '| 1 | 2 |', '', 'after'];
+assert.deepEqual(findTable(L, 3), { start: 1, end: 4 });
+assert.deepEqual(findTable(L, 2), { start: 1, end: 4 });
+assert.equal(findTable(L, 0), null); assert.equal(findTable(L, 4), null);
+assert.equal(findTable(['a | b', 'not a table'], 0), null);
+const T = parseTable(L.slice(1, 4));
+assert.deepEqual(T.cells, [['A', 'B'], ['1', '2']]); assert.deepEqual(T.aligns, ['', 'c']);
+assert.equal(formatTable(T).lines.join('\n'), '| A   | B   |\n| --- | :-: |\n| 1   |  2  |');
+assert.equal(cellAt('| A | B |', 1), 0); assert.equal(cellAt('| A | B |', 6), 1); assert.equal(cellAt('A | B', 4), 1);
+assert.equal(addRow(T, 0).t.cells.length, 3); assert.equal(addRow(T, 0).row, 1);
+assert.deepEqual(addCol(T, 0).t.cells[0], ['A', 'Column 2', 'B']);
+assert.equal(deleteRow(T, 0).t.cells.length, 2);                       // the header row stays
+assert.deepEqual(deleteCol(T, 0).t.cells, [['B'], ['2']]);
+assert.equal(tableFromPaste('plain text'), null);
+assert.equal(tableFromPaste('Name\tQty\nPens\t3\nInk\t"a\nb"'), '| Name | Qty |\n| ---- | --- |\n| Pens | 3   |\n| Ink  | a b |');
+assert.equal(tableFromPaste('only\tone line'), null);
+assert.equal(textWidth('ab中文'), 6);
+const tc = formatTable({ cells: [['名字', 'x'], ['王', 'y']], aligns: ['', ''] });
+assert.equal(tc.lines[0], '| 名字 | x   |'); assert.equal(tc.lines[2], '| 王   | y   |');
+assert.deepEqual(cellRange(T, 1, 1), ['| A   | B   |\n| --- | :-: |\n| 1   |  '.length, '| A   | B   |\n| --- | :-: |\n| 1   |  2'.length]);   // centred text starts after its padding
+assert.deepEqual(cellRange(T, 0, 0), [2, 3]);
+console.log('table tests passed');

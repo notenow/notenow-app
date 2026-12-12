@@ -15,6 +15,7 @@ import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
+import { inTable, tableAction, tableKey, insertTable, pasteText, openPicker, closePicker } from './table-tools.js';
 import { parseTaskLine } from '../text/tasks.js';
 import { toast } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
@@ -46,7 +47,7 @@ function showEmpty() {
 function build(n) {
   if (editor) { editor.destroy(); editor = null; }
   buildToken++;
-  hideSuggestions();
+  hideSuggestions(); closePicker();
   shownId = n.id; shownPreview = state.preview;
   el.innerHTML = `
     <div class="toolbar">
@@ -57,6 +58,7 @@ function build(n) {
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
       <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
       <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
       <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
       <span style="flex:1"></span>
       <button class="icon-btn" data-act="share" aria-label="Share or copy for WhatsApp" title="Share or copy (WhatsApp)">${icon('share')}</button>
@@ -64,6 +66,7 @@ function build(n) {
       <button class="btn toggle" data-act="live" hidden title="Live view: hide the markdown symbols on lines you are not editing">Live</button>
       <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
     </div>
+    <div class="table-bar" data-tablebar hidden>${[['next', 'Next cell'], ['row+', '+ Row'], ['col+', '+ Column'], ['row-', '− Row'], ['col-', '− Column'], ['tidy', 'Tidy']].map(([k, l]) => `<button class="btn small" data-tbl="${k}">${l}</button>`).join('')}</div>
     <div class="write-scroll"><div class="write-col">
       <input class="note-title" aria-label="Note title" value="${esc(n.title)}">
       <div class="note-meta" data-meta></div>
@@ -76,13 +79,24 @@ function build(n) {
     el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
   } else {
     const token = ++buildToken;
-    createEditor(body, { live: getSetting('editorLive'), onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor) }).then((ed) => {
+    createEditor(body, { live: getSetting('editorLive'), onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor), onCursor: updateTableBar,
+      onTableKey: (k) => !!editor && tableKey(editor, k), onPasteText: (t) => pasteText(editor, t) }).then((ed) => {
       if (token !== buildToken) return ed.destroy();               // the screen changed while loading
       editor = ed; ed.setValue(getNote(n.id).body);
+      const bar = el.querySelector('[data-tablebar]');
+      if (bar) {
+        bar.addEventListener('pointerdown', (e) => e.preventDefault());     // pressing a button keeps the cursor (and keyboard) in the note
+        bar.addEventListener('click', (e) => { const b = e.target.closest('[data-tbl]'); if (b && editor) { tableAction(editor, b.dataset.tbl); updateTableBar(); } });
+      }
       const live = el.querySelector('[data-act=live]');
       if (live) { live.hidden = !ed.supportsLive; live.classList.toggle('on', !!getSetting('editorLive')); }
     });
   }
+}
+// Shows the row/column bar only while the cursor is inside a table.
+function updateTableBar() {
+  const bar = el && el.querySelector('[data-tablebar]');
+  if (bar) bar.hidden = !(editor && inTable(editor));
 }
 function updateMeta(n) {
   const m = el.querySelector('[data-meta]');
@@ -109,6 +123,7 @@ export function initEditorEvents(root) {
     if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
     else if (b.dataset.act === 'share') openShare(getNote(state.selectedId));
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
+    else if (b.dataset.act === 'table') { if (editor) openPicker(b, (c, r) => { insertTable(editor, c, r); updateTableBar(); }); }
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');
     else if (b.dataset.fmt && editor) {
