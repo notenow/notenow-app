@@ -37,7 +37,8 @@ export function signOutAndForget() {
 // Asking Google for a new key quietly makes its little window flash, so background syncs only
 // do that once when the app opens (allowQuiet). After that they wait until you press Sync.
 export async function syncNow(manual = false, allowQuiet = false) {
-  if (!getSetting('googleWasSignedIn') || running) return;
+  if (!getSetting('googleWasSignedIn')) return;
+  if (running) { if (manual) status('busy', 'Syncing your notes…', true); return; }   // already syncing: just show the cover
   if (!navigator.onLine) return status('offline', 'Offline: saved on this device');
   if (!manual && !allowQuiet && !hasValidToken()) return status('idle', 'Tap to sync');
   running = true; syncing.on = true; status('busy', manual ? 'Syncing your notes…' : 'Syncing…', manual);

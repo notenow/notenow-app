@@ -29,6 +29,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
     ok(alive === 'ok', `${view}: page still answers after sign-in`);
     ok(n < 600, `${view}: not redrawing endlessly after sign-in (${n} changes)`);
     ok(errors.length === 0, `${view}: no page errors ${errors.join('|')}`);
+    // pressing Sync afterwards also shows the cover (even if the sync is quick)
+    await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelector('[data-act=sync]').click());
+    const again = await p.waitForSelector('.busy:not([hidden])', { timeout: 3000 }).then(() => true, () => false);
+    ok(again, `${view}: pressing Sync shows the cover`);
     await ctx.close();
   }
   await b.close(); process.exit(failed ? 1 : 0);
