@@ -116,3 +116,6 @@
 .tp-cell.on{background:var(--accent-soft);border-color:var(--accent)}
 .tp-custom{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:13px;color:var(--text-soft)}
 .tp-custom input{width:52px;margin-left:4px;background:var(--bg-write);color:var(--text);border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px}
+
+/* short windows: the top parts of the left menu keep their size, only the Folders/Tags part scrolls */
+.panel-left>.lp-top,.panel-left>.searchbox,.panel-left>.lp-nav,.panel-left>.lp-pages,.panel-left>.lp-foot{flex:none}
