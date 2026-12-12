@@ -49,7 +49,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   await p.click('[data-act=page]:has-text("Money")'); await p.click('[data-act=page]:has-text("Numbers")');
   ok((await p.textContent('#dash .dash-pane:not([hidden])')).includes('Paused'), 'still paused when you come back');
   const before = total(); await p.click('#dash [data-d=play] >> nth=0'); await p.waitForTimeout(300);
-  ok(total() === before + 1, 'Play loads it again');
+  ok(total() === before + 1, 'Launch loads it again');
   await add('C', 'https://c.example.com/r'); await add('D', 'https://d.example.com/r');
   ok((await frames()) === 3, 'at most 3 pages stay loaded (' + (await frames()) + ')');
   // restart

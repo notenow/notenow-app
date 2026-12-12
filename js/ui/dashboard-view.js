@@ -49,7 +49,7 @@ function renderBar() {
   barEl.innerHTML = `<button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button>
     <h1>${cur ? esc(cur.name) : 'Pages'}</h1><span style="flex:1"></span>
     ${cur ? `<span class="dash-tools">
-      ${st.paused ? `<button class="btn small" data-d="play">Play</button>` : `<button class="btn small" data-d="reload">${icon('refresh', 15)} Reload</button><button class="btn small" data-d="pause">Pause</button>`}
+      ${st.paused ? `<button class="btn small" data-d="play">Launch</button>` : `<button class="btn small" data-d="reload">${icon('refresh', 15)} Reload</button><button class="btn small" data-d="pause">Pause</button>`}
       <a class="btn small" href="${esc(cur.url)}" target="_blank" rel="noopener noreferrer">Open in new tab</a>
       <button class="btn small" data-d="edit">Rename / edit</button></span>` : ''}`;
 }
@@ -82,7 +82,7 @@ function fill(pane, t) {
   if (pane.dataset.shows === want) return;
   pane.dataset.shows = want;
   pane.innerHTML = state(t.id).paused
-    ? `<div class="empty-main"><h2>Paused</h2><p class="muted">“${esc(t.name)}” is not running, so it is not using memory.</p><button class="btn primary" data-d="play">Play</button></div>`
+    ? `<div class="empty-main"><h2>Paused</h2><p class="muted">“${esc(t.name)}” is not running, so it is not using memory.</p><button class="btn primary" data-d="play">Launch</button></div>`
     : `<iframe class="dash-frame" title="${esc(t.name)}" src="${esc(t.url)}" allowfullscreen
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>`;
 }
