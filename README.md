@@ -116,6 +116,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/browser7.js` | Share / copy for WhatsApp |
 | `tests/browser8.js` | Draggable column lines |
 | `tests/browser9.js` | Top bar: build number, refresh, screen size |
+| `tests/browser14.js` | Hide the note list (tablet portrait, PC) |
 | `tests/browser13.js` | Pages list shared through Drive (pretend Google) |
 | `tests/browser12.js` | Tables in both editors: picker, Tab/Enter, row/column bar, paste from Sheets |
 | `tests/browser11.js` | Pages: add, rename, move, stays loaded, Pause/Play, limit, sizes |

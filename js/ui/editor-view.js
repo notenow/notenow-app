@@ -53,6 +53,7 @@ function build(n) {
     <div class="toolbar">
       <button class="icon-btn only-phone" data-act="back" aria-label="Back to the list">${icon('left')}</button>
       <button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button>
+      <button class="icon-btn not-phone" data-act="toggle-list" aria-label="Show or hide the note list" title="Show or hide the note list">${icon('panelL')}</button>
       <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>

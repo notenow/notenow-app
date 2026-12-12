@@ -4,7 +4,7 @@ const KEY = 'notenow.settings';
 const defaults = {
   leftCollapsed: false, rightCollapsed: false, theme: 'dark',
   density: 'compact', colorBy: 'folder', googleWasSignedIn: false, googleEmail: '',
-  extraFolders: [], samplesLoaded: false, calendarMode: 'month', panelWidths: {}, uiZoom: 100, dashboardUrl: '', dashTabs: [], dashActive: '', dashUpdated: 0, editorLive: false,
+  extraFolders: [], samplesLoaded: false, calendarMode: 'month', panelWidths: {}, uiZoom: 100, dashboardUrl: '', dashTabs: [], dashActive: '', dashUpdated: 0, listCollapsed: false, editorLive: false,
 };
 let cache;
 function load() {

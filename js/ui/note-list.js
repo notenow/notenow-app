@@ -11,7 +11,7 @@ import { closeDrawers, openDrawer } from './layout.js';
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div><div class="nl-items" data-items></div>`;
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div><div class="nl-items" data-items></div>`;
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-act=drawer-left]')) return openDrawer('left');
     if (e.target.closest('[data-new]')) return newNote();

@@ -50,3 +50,9 @@
 @media (max-width:1023px){.dash{grid-column:1}}
 
 @media (max-width:1023px){.table-bar{padding:8px 16px 0}}
+
+@media (max-width:1023px){
+  .app.list-collapsed{grid-template-columns:minmax(0,1fr)}
+  .app.list-collapsed .panel-main{grid-column:1}
+}
+@media (max-width:699px){.not-phone{display:none!important}}

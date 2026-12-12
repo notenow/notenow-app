@@ -53,3 +53,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Tables: Table button (size picker), row/column bar while the cursor is in a table (Next cell, +/- Row, +/- Column, Tidy), Tab / Shift-Tab / Enter between cells (new row at the end), cell text selected when you land on it, columns tidied automatically, cells pasted from Sheets/Excel become a table, wide tables scroll in preview. Needs testing by Eric on the real tablet keyboard (Chinese input inside cells).
 - Slim dark scroll bars everywhere (instead of the bright browser default); left menu no longer squashes the search box in short windows.
 - Pages list now syncs through Drive (_pages.json in the NoteNow folder, newest change wins; unsafe addresses are ignored). Needs testing by Eric with real Google on two devices.
+- The note list can be hidden (button at the top of the list and in the editor toolbar; tablet and PC). Choosing a folder or searching shows it again.

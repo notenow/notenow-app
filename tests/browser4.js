@@ -24,7 +24,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   await phone.tap('.card >> nth=0'); await phone.waitForSelector('.cm-content');
   ok(await phone.locator('.panel-list').isHidden(), 'phone: tapping a note opens the full-screen editor');
   ok(await noOverflow(phone), 'phone: editor fits the screen width');
-  const h = await phone.evaluate(() => Math.min(...[...document.querySelectorAll('.toolbar button')].map((x) => x.getBoundingClientRect().height)));
+  const h = await phone.evaluate(() => Math.min(...[...document.querySelectorAll('.toolbar button')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect().height)));
   ok(h >= 40, `phone: toolbar buttons at least 40px high (${h})`);
   await phone.screenshot({ path: `${OUT}/s4-phone-editor.png` });
   await phone.tap('[data-act=drawer-right]'); await phone.waitForTimeout(400);
