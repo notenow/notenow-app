@@ -17,7 +17,10 @@ let host, barEl, bodyEl;
 const run = new Map();                       // tab id -> { paused, used }  (not saved)
 
 const tabs = () => getSetting('dashTabs') || [];
-const saveTabs = (t) => setSetting('dashTabs', t);
+const saveTabs = (t) => {
+  setSetting('dashTabs', t); setSetting('dashUpdated', Math.max(Date.now(), (Number(getSetting('dashUpdated')) || 0) + 1));   // always newer than what we last saw
+  if (getSetting('googleWasSignedIn')) import('../google/connect.js').then((m) => m.syncSoon());     // share the list with your other devices
+};
 const activeTab = () => { const t = tabs(); return t.find((x) => x.id === getSetting('dashActive')) || t[0] || null; };
 const state = (id) => { if (!run.has(id)) run.set(id, { paused: false, used: 0 }); return run.get(id); };
 const nameFromUrl = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'Page'; } };

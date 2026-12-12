@@ -4,7 +4,7 @@
 // The list below is made by tools/make-precache.js - run it after changing app files.
 
 // BEGIN FILES (made by tools/make-precache.js)
-const VERSION = 'e0e7848cf5';
+const VERSION = '5d65f68dae';
 const FILES = [
  "./",
  "css/base.css",
@@ -51,6 +51,7 @@ const FILES = [
  "js/google/calendar.js",
  "js/google/connect.js",
  "js/google/drive.js",
+ "js/google/pages-sync.js",
  "js/google/sync.js",
  "js/main.js",
  "js/state.js",

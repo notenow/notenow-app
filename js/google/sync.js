@@ -6,6 +6,7 @@ import { ensureFolder, listFiles, downloadText, saveFile, trashFile } from './dr
 import { noteTags } from '../data/query.js';
 import { extractLinks } from '../text/links.js';
 import { extractTasks } from '../text/tasks.js';
+import { syncPages, PAGES_FILE } from './pages-sync.js';
 
 const INDEX = '_index.json';
 const fileName = (title) => `${title.replace(/[\\/:*?"<>|]/g, '-').trim() || 'Untitled'}.md`;
@@ -17,7 +18,7 @@ export async function runSync({ askConflict }) {
   const folderId = await ensureFolder();
   const files = await listFiles(folderId);
   const indexFile = files.find((f) => f.name === INDEX);
-  const remote = new Map(files.filter((f) => f.name !== INDEX && f.mimeType !== 'application/vnd.google-apps.folder').map((f) => [f.id, f]));
+  const remote = new Map(files.filter((f) => f.name !== INDEX && f.name !== PAGES_FILE && f.mimeType !== 'application/vnd.google-apps.folder').map((f) => [f.id, f]));
   const stats = { pushed: 0, pulled: 0, conflicts: 0, removed: 0 };
 
   for (const t of [...getTombstones()]) {                // notes deleted here -> Drive trash
@@ -65,6 +66,8 @@ export async function runSync({ askConflict }) {
   }
   for (const f of remote.values()) await pull(f, null);   // notes made on another device
   for (const n of [...listNotes()]) if (!n.sample && !n.driveId) await push(n);   // copies made above
+
+  try { await syncPages(folderId, files); } catch (e) { console.warn('pages not synced', e); }   // the Pages list
 
   if (stats.pushed || stats.pulled || stats.removed || !indexFile) await writeIndex(folderId, indexFile);   // only when something changed
   return stats;
