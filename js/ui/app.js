@@ -14,6 +14,7 @@ import { mountTimelineView } from './timeline-view.js';
 import { initResizers } from './resizer.js';
 import { mountTopbar } from './topbar.js';
 import { mountBusyOverlay } from './busy-overlay.js';
+import { mountDashboard } from './dashboard-view.js';
 
 const views = { calendar: mountCalendarView, tasks: mountTasksView, timeline: mountTimelineView };  // screens other than the notes view
 
@@ -43,6 +44,7 @@ export function startApp() {
     shown = state.view;
     if (shown === 'notes') { main.innerHTML = ''; mountEditorView(main); return; }
     main.innerHTML = '';
+    if (shown === 'dashboard') return mountDashboard();     // lives in its own #dash box so it stays loaded
     if (views[shown]) views[shown](main); else renderPlaceholder(main, shown[0].toUpperCase() + shown.slice(1));
   });
   main.addEventListener('click', (e) => { if (e.target.closest('[data-act="drawer-left"]')) openDrawer('left'); });

@@ -19,6 +19,7 @@ const NAV = [
   { id: 'tasks', label: 'Tasks', icon: 'tasks' },
   { id: 'calendar', label: 'Calendar', icon: 'calendar' },
   { id: 'timeline', label: 'Timeline', icon: 'timeline' },
+  { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
   { id: 'daily', label: 'Daily note', icon: 'sun' },
 ];
 

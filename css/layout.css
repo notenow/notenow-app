@@ -22,3 +22,14 @@
 body.resizing{cursor:col-resize;user-select:none}
 body.resizing iframe,body.resizing *{pointer-events:none}
 body.resizing .resizer{pointer-events:auto}
+
+/* Dashboard: its own box next to the main one, so the embedded page stays loaded (js/ui/dashboard-view.js) */
+.dash{display:none;grid-column:3;grid-row:1;min-width:0;min-height:0;flex-direction:column;background:var(--bg-write)}
+.app[data-view=dashboard] .dash{display:flex}
+.app[data-view=dashboard] .panel-main{display:none!important}
+.app[data-view=dashboard]{--right-w:0px}
+.app[data-view=dashboard] .panel-right{display:none}
+.dash-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 20px 10px}
+.dash-bar h1{margin:0;font-size:20px;color:var(--text-strong)}
+.dash-frame{flex:1;min-height:0;width:100%;border:0;background:#fff}
+a.btn{text-decoration:none}

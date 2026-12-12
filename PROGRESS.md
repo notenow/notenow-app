@@ -48,3 +48,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Cover now stays at least 0.8s and also shows if you press Sync while a sync is already running.
 - Accent is now #ff6f28; orange buttons are hollow (orange outline and text, soft fill on hover).
 - WhatsApp text: ✅ done / ⌛ not done; # = BOLD CAPITALS, ## = bold, ### and smaller = bold too; table cells shown as `cell` | `cell`.
+- Dashboard screen: each person pastes their own embed code or link (Settings-free, saved on this device, not in the backup zip). Loads only when opened, stays loaded while using other screens, Pause/Play frees it. Needs testing by Eric with a real Looker Studio report (embedding enabled).

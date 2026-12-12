@@ -14,6 +14,7 @@ export function initLayout() {
     a.classList.toggle('left-collapsed', getSetting('leftCollapsed') && !small);   // drawers are never "collapsed"
     a.classList.toggle('right-collapsed', getSetting('rightCollapsed') && !small);
     a.dataset.pane = state.pane;
+    a.dataset.view = state.view;
     a.classList.toggle('view-wide', state.view !== 'notes');
     a.dataset.drawer = state.drawer || '';
     document.getElementById('scrim').hidden = !state.drawer;

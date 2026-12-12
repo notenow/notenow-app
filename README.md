@@ -116,5 +116,6 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `tests/browser7.js` | Share / copy for WhatsApp |
 | `tests/browser8.js` | Draggable column lines |
 | `tests/browser9.js` | Top bar: build number, refresh, screen size |
+| `tests/browser11.js` | Dashboard: add, stays loaded, Pause/Play, sizes |
 | `tests/browser10.js` | Signing in while calendar/timeline is open does not freeze |
 | `tests/run-all.sh` | Runs every test (starts its own test server) |

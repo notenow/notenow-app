@@ -46,3 +46,5 @@
 @media (min-width:700px){.only-phone{display:none!important}}
 @media (max-width:1023px) and (min-width:700px){.only-phone{display:none!important}}
 .only-phone{display:none}
+
+@media (max-width:1023px){.dash{grid-column:1}}

@@ -1,7 +1,7 @@
 // state.js - what the screen is showing right now (not the notes themselves).
 import { emit } from './util/events.js';
 export const state = {
-  view: 'notes',            // 'notes' | 'tasks' | 'calendar' | 'timeline'
+  view: 'notes',            // 'notes' | 'tasks' | 'calendar' | 'timeline' | 'dashboard'
   filter: { kind: 'all' },  // {kind:'all'} | {kind:'folder', value} | {kind:'tag', value} | {kind:'daily'}
   search: '',
   selectedId: null,

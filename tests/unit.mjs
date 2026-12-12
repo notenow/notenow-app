@@ -68,3 +68,11 @@ assert.equal(toWhatsApp('- [ ] x @2026-12-14', { dates: false }), '⌛ x');
 assert.equal(toWhatsApp('**  spaced  **'), '*spaced*');
 assert.equal(toWhatsApp('# big title\n## middle one\n### small title here\n#### deeper (note) of-it'), '*BIG TITLE*\n*middle one*\n*small title here*\n*deeper (note) of-it*');
 console.log('whatsapp tests passed');
+
+// dashboard embed address
+import { embedUrl } from '../js/text/embed.js';
+assert.equal(embedUrl('<iframe width="600" height="450" src="https://lookerstudio.google.com/embed/reporting/abc/page/1?x=1&amp;y=2" frameborder="0" allowfullscreen></iframe>'), 'https://lookerstudio.google.com/embed/reporting/abc/page/1?x=1&y=2');
+assert.equal(embedUrl("  <iframe src='https://a.example.com/r'></iframe> "), 'https://a.example.com/r');
+assert.equal(embedUrl('https://a.example.com/r?x=1'), 'https://a.example.com/r?x=1');
+for (const bad of ['', 'hello', 'http://a.example.com', 'javascript:alert(1)', '<script>alert(1)</script>', '<iframe src="javascript:alert(1)"></iframe>', 'https://localhost', 'https://a.com x']) assert.equal(embedUrl(bad), '', bad);
+console.log('embed tests passed');
