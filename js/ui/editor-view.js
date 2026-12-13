@@ -15,6 +15,8 @@ import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
+import { followLink } from './back-button.js';
+import { createCursorPill } from './cursor-pill.js';
 import { openMoreMenu, openChoiceMenu } from './more-menu.js';
 import { openAttachMenu, closeAttachMenu, insertPhotos } from './attach.js';
 import { fillImages } from '../data/images.js';
@@ -51,6 +53,7 @@ function showEmpty() {
 const FMT_BUTTONS = () => `<button class="icon-btn tb" data-act="heading" aria-label="Heading or paragraph" title="Heading 1, 2, 3 or paragraph (works on all selected lines)"><b>H</b></button>
       <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
+      <button class="icon-btn tb" data-fmt="underline" aria-label="Underline" title="Underline"><u>U</u></button>
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
       <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list" title="Bulleted list (works on all selected lines)">${icon('list')}</button>
       <button class="icon-btn tb" data-fmt="number" aria-label="Numbered list" title="Numbered list (works on all selected lines)">${icon('listnum')}</button>
@@ -61,6 +64,7 @@ const FMT_BUTTONS = () => `<button class="icon-btn tb" data-act="heading" aria-l
 
 // Edit <-> Preview: keep the same place in the note instead of jumping to the top.
 let keepScroll = null;
+let pill = null;
 function restoreScroll() {
   if (keepScroll == null) return;
   const r = keepScroll, sc = el.querySelector('.write-scroll');
@@ -70,6 +74,7 @@ function restoreScroll() {
 }
 
 function build(n) {
+  if (pill) { pill.destroy(); pill = null; }
   const tbHtml = FMT_BUTTONS();
   if (editor) { editor.destroy(); editor = null; }
   buildToken++;
@@ -104,11 +109,12 @@ function build(n) {
     el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
   } else {
     const token = ++buildToken;
-    createEditor(body, { live: getSetting('editorLive'), onChange: (text) => updateNote(n.id, { body: text }), onSuggest: (s) => showSuggestions(s, editor), onCursor: updateTableBar,
+    createEditor(body, { live: getSetting('editorLive'), onChange: (text) => { updateNote(n.id, { body: text }); pill && pill.update(); }, onSuggest: (s) => showSuggestions(s, editor), onCursor: () => { updateTableBar(); pill && pill.update(); },
       onTableKey: (k) => !!editor && tableKey(editor, k), onPasteText: (t) => pasteText(editor, t),
       onPasteFiles: (files) => editor && insertPhotos(editor, files) }).then((ed) => {
       if (token !== buildToken) return ed.destroy();               // the screen changed while loading
       editor = ed; ed.setValue(getNote(n.id).body);
+      pill = createCursorPill({ getEditor: () => editor, getText: () => editor.getValue(), scroller: el.querySelector('.write-scroll') });
       restoreScroll();
       const bar = el.querySelector('[data-tablebar]');
       if (bar) {
@@ -163,7 +169,7 @@ export function initEditorEvents(root) {
     else if (b.dataset.act === 'drawer-right') openDrawer('right');
     else if (b.dataset.fmt && editor) {
       const f = b.dataset.fmt;
-      if (f === 'bold') editor.wrapSelection('**'); else if (f === 'italic') editor.wrapSelection('*');
+      if (f === 'bold') editor.wrapSelection('**'); else if (f === 'italic') editor.wrapSelection('*'); else if (f === 'underline') editor.wrapSelection('<u>', '</u>');
       else if (f === 'link') editor.wrapSelection('[', '](https://)');
       else if (f === 'bullet' || f === 'number' || f === 'check') editor.toggleList(f);
       editor.focus();
@@ -189,7 +195,9 @@ function taskDate(n) {
 // Open the note with this title (make it if it does not exist yet).
 export function openByTitle(title) {
   const found = findByTitle(listNotes(), title);
+  const from = state.selectedId;
   const n = found || createNote({ title, body: '' });
+  followLink(from, n.id);
   setState({ selectedId: n.id, view: 'notes' });
 }
 // Scroll to a heading (used by the outline in the right panel).

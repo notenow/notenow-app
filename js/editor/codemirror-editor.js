@@ -95,6 +95,10 @@ export function createCodeMirrorEditor(host, opts = {}) {
       view.dispatch({ changes: has ? { from: line.from, to: line.from + prefix.length } : { from: line.from, insert: prefix } });
       view.focus();
     },
+    // for the floating pill: where the cursor (or the start of the selection) is on screen
+    getCaretRect() { const r = view.coordsAtPos(view.state.selection.main.from); const e = view.coordsAtPos(view.state.selection.main.head); return r && e ? { left: r.left, right: e.right, top: r.top, bottom: r.bottom } : null; },
+    hasSelection: () => !view.state.selection.main.empty,
+    hasFocus: () => view.hasFocus,
     toggleList(kind) {
       const st = view.state, sel = st.selection.main, doc = st.doc;
       const first = doc.lineAt(sel.from);

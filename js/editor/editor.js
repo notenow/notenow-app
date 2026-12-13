@@ -3,6 +3,7 @@
 //   getValue(), setValue(text), focus(), destroy(), getCursorLine(),
 //   wrapSelection(before, after), toggleLinePrefix(prefix), toggleList('bullet'|'number'|'check'), insertText(text), scrollToLine(n)
 //   getCursor() (a position in the text), replaceRange(from, to, text, cursorAfter, cursorEnd)  (cursorEnd makes a selection)
+// Optional: getCaretRect() {left,right,top,bottom} of the cursor, hasSelection(), hasFocus()  (for the floating pill)
 // and call opts.onChange(text) whenever the text changes. Also: opts.onCursor() when the cursor moves,
 // opts.onTableKey('Tab'|'Shift-Tab'|'Enter') -> true if the screen handled the key (tables),
 // opts.onPasteText(text) -> text to put in instead of what was pasted, or null,

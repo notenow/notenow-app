@@ -124,3 +124,7 @@
 .attach-menu{position:fixed;z-index:90;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:230px;display:flex;flex-direction:column}
 .attach-menu .pop-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;text-align:left;color:var(--text);font-size:14px}
 .attach-menu .pop-item:hover{background:var(--bg-active)}
+.cursor-pill{position:fixed;z-index:85;display:flex;gap:2px;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:999px;padding:2px 4px;box-shadow:var(--shadow);font-family:var(--font-ui)}
+.cursor-pill button{border:0;background:transparent;color:var(--text-soft);font:inherit;font-size:13px;min-width:30px;height:26px;padding:0 8px;border-radius:999px;cursor:pointer}
+.cursor-pill button:hover{background:var(--bg-active);color:var(--text-strong)}
+@media (max-width:699px){.cursor-pill button{height:34px;min-width:38px;font-size:14px}}

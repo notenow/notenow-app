@@ -142,3 +142,15 @@ console.log('photo text tests passed');
   eq(toggleList(['## a', '## b'], 'h2'), ['a', 'b'], 'same heading again -> paragraph');
   eq(toggleList(['### a', 'b'], 'p'), ['a', 'b'], 'paragraph');
 }
+
+// ---- underline
+{
+  const { renderMarkdown } = await import('../js/text/markdown.js');
+  const { toWhatsApp } = await import('../js/text/whatsapp.js');
+  const h = renderMarkdown('a <u>under</u> b');
+  console.log(h.includes('<u>under</u>') ? 'ok   underline renders' : 'FAIL underline renders ' + h);
+  if (!h.includes('<u>under</u>')) process.exitCode = 1;
+  const w = toWhatsApp ? toWhatsApp('a <u>under</u> b') : '';
+  console.log(w.includes('<u>') ? 'FAIL whatsapp keeps tags ' + w : 'ok   whatsapp drops underline tags');
+  if (w.includes('<u>')) process.exitCode = 1;
+}

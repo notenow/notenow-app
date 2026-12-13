@@ -103,7 +103,8 @@ function inline(text, opts) {
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?!\w)/g, '$1<em>$2</em>')
     .replace(/(^|[^\w])_([^_\s][^_]*)_(?!\w)/g, '$1<em>$2</em>')
-    .replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+    .replace(/&lt;u&gt;(.+?)&lt;\/u&gt;/g, '<u>$1</u>');
   s = s.replace(/(^|[\s(])#((?=[\p{L}\p{N}_\/-]*\p{L})[\p{L}\p{N}_\/-]+)/gu, '$1<a href="#" class="tag" data-tag="$2">#$2</a>');
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => keep[+n]);
 }

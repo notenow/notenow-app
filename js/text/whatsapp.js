@@ -61,5 +61,6 @@ function inline(text) {
   s = s.replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (_, a, b) => hold(`*${(a || b).trim()}*`));          // bold
   s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, (_, pre, t) => `${pre}_${t.trim()}_`);     // *italic* -> _italic_
   s = s.replace(/~~([^~]+)~~/g, (_, t) => `~${t.trim()}~`);
+  s = s.replace(/<\/?u>/g, '');                                                                  // WhatsApp has no underline
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => keep[+n]);
 }

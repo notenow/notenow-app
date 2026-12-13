@@ -38,10 +38,12 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phone editor: slim top line (back, menu, Preview, ⋯) and a formatting strip above the keyboard (B, I, link, lists, clip, table, task date). Share and note details moved into the ⋯ menu. Tablet and PC unchanged.
 - Lists: bullet, numbered and checklist buttons work on every selected line (press again to remove). The calendar button is now a small menu: task date, or insert a [[note link]]. Picture button: "Take a photo (camera)" or "Choose a picture". Selected text is now a clear dark blue.
 - Backup reminder: after 7 days without a zip backup, the top bar shows "No backup yet / Last backup N days ago" with Back up now and × (remind tomorrow). Settings > Backup shows the same.
-- Phone note list: the menu and + buttons are big round buttons at the bottom (thumb reach).
+- Phone note list: big round + (above) and menu (below) buttons at the bottom right (thumb reach).
 - Phone Back button / swipe now goes one step back inside the app (note -> list, closes menus and dialogs, calendar -> notes) instead of quitting. It only quits from the main list.
+- Back after following a [[link]] (or a backlink) returns to the note you came from; the arrow does the same.
 - Edit / Preview keeps your place in the note instead of jumping to the top.
 - Heading button (H): choose Heading 1, 2, 3 or Paragraph for the line (or all selected lines).
+- Floating pill by the cursor after half a second idle: Heading 1/2/3/Paragraph; with words selected it also shows B, I, U. Underline button added (stored as <u>…</u>; WhatsApp drops it).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

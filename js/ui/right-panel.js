@@ -7,6 +7,7 @@ import { getSetting, setSetting } from '../data/settings.js';
 import { getNote, listNotes, updateNote, deleteNote } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { extractOutline } from '../text/outline.js';
+import { followLink } from './back-button.js';
 import { backlinksFor } from '../text/links.js';
 import { extractTasks } from '../text/tasks.js';
 import { icon } from './icons.js';
@@ -73,7 +74,7 @@ async function onClick(e) {
   else if (a === 'expand-right') setSetting('rightCollapsed', false);
   else if (a === 'close-drawer') closeDrawers();
   else if (a === 'heading') { scrollToHeading(+b.dataset.line); closeDrawers(); }
-  else if (a === 'open') { setState({ selectedId: b.dataset.id }); closeDrawers(); }
+  else if (a === 'open') { followLink(state.selectedId, b.dataset.id); setState({ selectedId: b.dataset.id }); closeDrawers(); }
   else if (a === 'delete') {
     const n = getNote(state.selectedId);
     if (n && await askConfirm(`Delete "${n.title}"? It will also move to the Drive trash after the next sync.`, 'Delete', true)) {

@@ -69,11 +69,11 @@
 }
 
 
-/* phone: menu and + are big round buttons near the thumb (menu above +) */
+/* phone: menu and + are big round buttons near the thumb (+ above menu) */
 @media (max-width:699px){
   .panel-list .nl-items{padding-bottom:200px}
   .panel-list .nl-head [data-act=drawer-left],.panel-list .nl-head [data-new]{position:fixed;right:52px;z-index:30;width:58px;height:58px;border-radius:50%;box-shadow:var(--shadow)}
-  .panel-list .nl-head [data-new]{bottom:max(54px,calc(env(safe-area-inset-bottom) + 36px));background:var(--bg-raised)}
-  .panel-list .nl-head [data-act=drawer-left]{bottom:max(126px,calc(env(safe-area-inset-bottom) + 108px));background:var(--bg-raised);border:1px solid var(--border-strong)}
+  .panel-list .nl-head [data-new]{bottom:max(126px,calc(env(safe-area-inset-bottom) + 108px));background:var(--bg-raised)}
+  .panel-list .nl-head [data-act=drawer-left]{bottom:max(54px,calc(env(safe-area-inset-bottom) + 36px));background:var(--bg-raised);border:1px solid var(--border-strong)}
   .panel-list .nl-head{justify-content:center}
 }

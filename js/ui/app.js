@@ -6,7 +6,7 @@ import { mountLeftPanel } from './left-panel.js';
 import { mountNoteList } from './note-list.js';
 import { mountEditorView, initEditorEvents } from './editor-view.js';
 import { initFormatStrip } from './format-strip.js';
-import { initBackButton } from './back-button.js';
+import { initBackButton, goBack } from './back-button.js';
 import { mountRightPanel } from './right-panel.js';
 import { renderPlaceholder } from './placeholder-view.js';
 import { openDrawer } from './layout.js';
@@ -40,7 +40,7 @@ export function startApp() {
     if ('selectedId' in p && state.pane !== 'editor') setState({ pane: 'editor' });
     else if (('filter' in p || 'search' in p || ('view' in p && state.view === 'notes')) && !('selectedId' in p) && state.pane !== 'list') setState({ pane: 'list' });
   });
-  main.addEventListener('click', (e) => { if (e.target.closest('[data-act="back"]')) setState({ pane: 'list' }); });
+  main.addEventListener('click', (e) => { if (e.target.closest('[data-act="back"]')) goBack(); });
 
   let shown = 'notes';
   on('state', () => {

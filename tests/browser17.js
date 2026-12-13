@@ -25,6 +25,21 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   await p.tap('.card >> nth=0'); await p.waitForSelector('.editor-textarea'); await p.tap('[data-act=back]'); await p.waitForTimeout(300);
   await p.goBack(); await p.waitForTimeout(500);
   ok(!p.url().startsWith('chrome-error') && await p.locator('.panel-list').isVisible() || p.url() === 'about:blank', 'extra Back after the arrow does not break things (or leaves the app)');
+  await p.goto('http://localhost:8765/?editor=textarea'); await p.waitForSelector('.card');
+  // follow a [[link]]: Back (gesture or arrow) returns to the first note
+  await p.tap('.card >> nth=0'); await p.waitForSelector('.editor-textarea');
+  const first = await p.inputValue('.note-title');
+  await p.tap('[data-act=preview]'); await p.waitForSelector('a.wikilink');
+  await p.tap('a.wikilink >> nth=0'); await p.waitForTimeout(500);
+  const second = await p.inputValue('.note-title');
+  ok(second !== first, `link opened another note (${first} -> ${second})`);
+  await p.goBack(); await p.waitForTimeout(500);
+  ok((await p.inputValue('.note-title')) === first && await p.locator('.panel-main').isVisible(), 'Back after a link returns to the first note');
+  await p.tap('a.wikilink >> nth=0').catch(() => {}); await p.waitForTimeout(500);
+  await p.tap('[data-act=back]'); await p.waitForTimeout(500);
+  ok((await p.inputValue('.note-title')) === first, 'the on-screen arrow also returns to the first note');
+  await p.tap('[data-act=back]'); await p.waitForTimeout(500);
+  ok(await p.locator('.panel-list').isVisible(), 'then the arrow goes to the list');
   ok(errors.length === 0, 'no page errors ' + errors.join(';'));
   await b.close(); process.exit(failed ? 1 : 0);
 })();
