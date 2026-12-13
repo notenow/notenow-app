@@ -15,7 +15,7 @@ import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
-import { openMoreMenu } from './more-menu.js';
+import { openMoreMenu, openChoiceMenu } from './more-menu.js';
 import { openAttachMenu, closeAttachMenu, insertPhotos } from './attach.js';
 import { fillImages } from '../data/images.js';
 import { inTable, tableAction, tableKey, insertTable, pasteText, openPicker, closePicker } from './table-tools.js';
@@ -51,11 +51,12 @@ function showEmpty() {
 const FMT_BUTTONS = () => `<button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
-      <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
-      <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list" title="Bulleted list (works on all selected lines)">${icon('list')}</button>
+      <button class="icon-btn tb" data-fmt="number" aria-label="Numbered list" title="Numbered list (works on all selected lines)">${icon('listnum')}</button>
+      <button class="icon-btn tb" data-fmt="check" aria-label="Checklist" title="Checklist (works on all selected lines)">${icon('tasks')}</button>
       <button class="icon-btn tb" data-act="attach" aria-label="Add a photo or a .md document" title="Add a photo or a .md document">${icon('clip')}</button>
       <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
-      <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>`;
+      <button class="icon-btn tb" data-act="taskmenu" aria-label="Task date or note link" title="Task date and calendar, or a [[note link]]">${icon('calendar')}</button>`;
 
 function build(n) {
   const tbHtml = FMT_BUTTONS();
@@ -139,19 +140,18 @@ export function initEditorEvents(root) {
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'attach') { if (editor) openAttachMenu(b, editor); }
     else if (b.dataset.act === 'table') { if (editor) openPicker(b, (c, r) => { insertTable(editor, c, r); updateTableBar(); }); }
+    else if (b.dataset.act === 'taskmenu') { if (editor) openChoiceMenu(b, [
+      { label: 'Task date and calendar…', run: () => taskDate(n) },
+      { label: 'Link to a note  [[ ]]', run: () => { editor.wrapSelection('[[', ']]'); editor.focus(); } },
+    ]); }
     else if (b.dataset.act === 'more') openMoreMenu(b, el);
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');
     else if (b.dataset.fmt && editor) {
       const f = b.dataset.fmt;
       if (f === 'bold') editor.wrapSelection('**'); else if (f === 'italic') editor.wrapSelection('*');
-      else if (f === 'link') editor.wrapSelection('[', '](https://)'); else if (f === 'bullet') editor.toggleLinePrefix('- ');
-      else if (f === 'check') editor.toggleLinePrefix('- [ ] ');
-      else if (f === 'taskdate') {
-        const line = editor.getCursorLine();
-        if (parseTaskLine(getNote(n.id).body.split('\n')[line] || '')) return openTaskEditor({ noteId: n.id, line });
-        return toast('Put the cursor on a task line (a line starting with - [ ]) first.');
-      }
+      else if (f === 'link') editor.wrapSelection('[', '](https://)');
+      else if (f === 'bullet' || f === 'number' || f === 'check') editor.toggleList(f);
       editor.focus();
     }
   });
@@ -163,6 +163,13 @@ export function initEditorEvents(root) {
     updateNote(n.id, { body: toggleTaskInBody(n.body, +cb.dataset.line) });
     build(getNote(n.id));
   });
+}
+
+// Task date and calendar: the cursor must be on a task line.
+function taskDate(n) {
+  const line = editor.getCursorLine();
+  if (parseTaskLine(getNote(n.id).body.split('\n')[line] || '')) return openTaskEditor({ noteId: n.id, line });
+  toast('Put the cursor on a task line (a line starting with - [ ]) first.');
 }
 
 // Open the note with this title (make it if it does not exist yet).

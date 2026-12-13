@@ -60,6 +60,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `text/whatsapp.js` | Markdown to WhatsApp text style (bold, italic, lists, checkboxes) |
 | `ui/format-strip.js` | Phone: formatting strip above the keyboard |
 | `ui/more-menu.js` | Phone: the ⋯ menu (share, note details) |
+| `text/lists.js` | Bullet / numbered / checklist on many lines |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |

@@ -1,7 +1,7 @@
 // editor.js - THE DOOR to the text editor. The rest of the app only uses createEditor().
 // To swap the editor, change the code in createEditor below. Any editor must give back these functions:
 //   getValue(), setValue(text), focus(), destroy(), getCursorLine(),
-//   wrapSelection(before, after), toggleLinePrefix(prefix), insertText(text), scrollToLine(n)
+//   wrapSelection(before, after), toggleLinePrefix(prefix), toggleList('bullet'|'number'|'check'), insertText(text), scrollToLine(n)
 //   getCursor() (a position in the text), replaceRange(from, to, text, cursorAfter, cursorEnd)  (cursorEnd makes a selection)
 // and call opts.onChange(text) whenever the text changes. Also: opts.onCursor() when the cursor moves,
 // opts.onTableKey('Tab'|'Shift-Tab'|'Enter') -> true if the screen handled the key (tables),

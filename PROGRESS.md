@@ -36,6 +36,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 
 ## Latest changes
 - Phone editor: slim top line (back, menu, Preview, ⋯) and a formatting strip above the keyboard (B, I, link, lists, clip, table, task date). Share and note details moved into the ⋯ menu. Tablet and PC unchanged.
+- Lists: bullet, numbered and checklist buttons work on every selected line (press again to remove). The calendar button is now a small menu: task date, or insert a [[note link]]. Picture button: "Take a photo (camera)" or "Choose a picture". Selected text is now a clear dark blue.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

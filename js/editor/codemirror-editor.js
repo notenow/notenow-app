@@ -1,6 +1,7 @@
 // codemirror-editor.js - the better editor (CodeMirror 6): colours, undo, tick-able checkboxes,
 // [[ and # suggestions, and the optional live view. Follows the contract in editor.js.
 import { EditorState, EditorView, Compartment, keymap, history, historyKeymap, defaultKeymap, markdown, markdownLanguage, markdownKeymap, drawSelection, placeholder } from './vendor/cm6.bundle.js';
+import { toggleList as toggleListLines } from '../text/lists.js';
 import { theme, highlight } from './cm-theme.js';
 import { liveView } from './cm-live.js';
 
@@ -92,6 +93,15 @@ export function createCodeMirrorEditor(host, opts = {}) {
       const line = view.state.doc.lineAt(view.state.selection.main.head);
       const has = line.text.startsWith(prefix);
       view.dispatch({ changes: has ? { from: line.from, to: line.from + prefix.length } : { from: line.from, insert: prefix } });
+      view.focus();
+    },
+    toggleList(kind) {
+      const st = view.state, sel = st.selection.main, doc = st.doc;
+      const first = doc.lineAt(sel.from);
+      const last = doc.lineAt(sel.to > sel.from && doc.lineAt(sel.to).from === sel.to ? sel.to - 1 : sel.to);
+      const old = doc.sliceString(first.from, last.to);
+      const next = toggleListLines(old.split('\n'), kind).join('\n');
+      view.dispatch({ changes: { from: first.from, to: last.to, insert: next }, selection: { anchor: first.from, head: first.from + next.length } });
       view.focus();
     },
     scrollToLine(n) {

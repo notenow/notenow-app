@@ -11,6 +11,8 @@ const P = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  listnum: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v4M4 11.5h2.6L4 14.5h2.7M4 17.2h2.6l-1 1.4a1.2 1.2 0 1 1-1.6 1.4"/>',
+  wiki: '<path d="M8 4H5v16h3M16 4h3v16h-3"/>',
   tag: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   table: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M9.5 5v14M15 5v14"/>',

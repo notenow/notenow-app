@@ -1,5 +1,7 @@
 // textarea-editor.js - the simple editor (a plain text box). Works everywhere, including Chinese input.
 // It follows the contract described in editor.js.
+import { toggleList as toggleListLines } from '../text/lists.js';
+
 export function createTextareaEditor(host, opts = {}) {
   const ta = document.createElement('textarea');
   ta.className = 'editor-textarea';
@@ -67,6 +69,16 @@ export function createTextareaEditor(host, opts = {}) {
     const next = line.startsWith(prefix) ? line.slice(prefix.length) : prefix + line;
     replaceRange(start, end, next);
   }
+  // bullet / number / check on every line touched by the selection (or take it off again)
+  function toggleList(kind) {
+    const a = ta.selectionStart; let z = ta.selectionEnd;
+    if (z > a && ta.value[z - 1] === '\n') z--;
+    const start = ta.value.lastIndexOf('\n', a - 1) + 1;
+    let end = ta.value.indexOf('\n', z); if (end < 0) end = ta.value.length;
+    const next = toggleListLines(ta.value.slice(start, end).split('\n'), kind).join('\n');
+    replaceRange(start, end, next);
+    ta.setSelectionRange(a === ta.selectionEnd ? start + next.length : start, start + next.length);
+  }
   function scrollToLine(n) {
     const lines = ta.value.split('\n');
     const pos = lines.slice(0, n).join('\n').length + (n ? 1 : 0);
@@ -94,7 +106,7 @@ export function createTextareaEditor(host, opts = {}) {
     setValue(text) { const a = ta.selectionStart, b = ta.selectionEnd; ta.value = text; if (document.activeElement === ta) ta.setSelectionRange(Math.min(a, text.length), Math.min(b, text.length)); },
     getCursorLine: () => ta.value.slice(0, ta.selectionStart).split('\n').length - 1,
     focus: () => ta.focus(),
-    insertText, wrapSelection, toggleLinePrefix, scrollToLine,
+    insertText, wrapSelection, toggleLinePrefix, toggleList, scrollToLine,
     getCursor: () => ta.selectionStart,
     replaceRange(from, to, text, cursor, cursorEnd) { replaceRange(from, to, text); const c = cursor == null ? from + text.length : cursor; ta.setSelectionRange(c, cursorEnd == null ? c : cursorEnd); },
     destroy() { document.removeEventListener('selectionchange', cursorMoved); ta.remove(); },

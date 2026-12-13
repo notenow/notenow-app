@@ -116,3 +116,19 @@ const imgs = await readImagesFromZip(zipBytes);
 assert.equal(imgs.length, 1); assert.equal(imgs[0].id, 'p1'); assert.equal(imgs[0].type, 'image/jpeg');
 assert.deepEqual([...await imgs[0].bytes()], [255, 216, 1, 2, 3, 255, 217]);
 console.log('photo text tests passed');
+
+// ---- lists on many lines
+{
+  const { toggleList } = await import('../js/text/lists.js');
+  const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) { console.log('FAIL', m, JSON.stringify(a)); process.exitCode = 1; } else console.log('ok  ', m); };
+  eq(toggleList(['a', '', 'b'], 'bullet'), ['- a', '', '- b'], 'bullets on, blank kept');
+  eq(toggleList(['- a', '- b'], 'bullet'), ['a', 'b'], 'bullets off');
+  eq(toggleList(['- a', 'b'], 'bullet'), ['- a', '- b'], 'mixed -> all bullets');
+  eq(toggleList(['a', 'b', 'c'], 'number'), ['1. a', '2. b', '3. c'], 'numbers on');
+  eq(toggleList(['1. a', '2. b'], 'number'), ['a', 'b'], 'numbers off');
+  eq(toggleList(['- a', '- b'], 'number'), ['1. a', '2. b'], 'bullet -> number');
+  eq(toggleList(['- [x] a', '- [ ] b'], 'check'), ['a', 'b'], 'checks off');
+  eq(toggleList(['- a', '- b'], 'check'), ['- [ ] a', '- [ ] b'], 'bullet -> check');
+  eq(toggleList(['- [ ] a'], 'bullet'), ['- a'], 'check -> bullet');
+  eq(toggleList(['  x'], 'bullet'), ['  - x'], 'indent kept');
+}

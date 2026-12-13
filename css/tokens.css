@@ -41,6 +41,7 @@
   --accent-text:#14110e;   /* text on top of accent colour */
   --accent-ink:#ff6f28;    /* orange for text and outlines on hollow buttons */
   --link:#ff8a4d;
+  --select:#1f4f8a;
   --link-bg:rgba(255,111,40,0.18);
   --accent-soft:rgba(255,111,40,0.16);
   --ok:#8fc98f;
@@ -91,6 +92,7 @@
   --accent:#ff6f28;
   --accent-text:#14110e;
   --link:#b4480f;
+  --select:#9cc3f2;
   --link-bg:rgba(255,111,40,0.12);
   --accent-soft:rgba(255,111,40,0.12);
   --ok:#3f8a47;

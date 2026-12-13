@@ -8,7 +8,8 @@ export const theme = EditorView.theme({
   '.cm-content': { padding: '0', caretColor: 'var(--accent)' },
   '.cm-line': { padding: '0' },
   '.cm-cursor': { borderLeftColor: 'var(--accent)' },
-  '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': { background: 'var(--link-bg)' },
+  '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': { background: 'var(--select) !important' },
+  '.cm-content ::selection, .cm-line::selection': { background: 'var(--select)' },
   '.cm-placeholder': { color: 'var(--text-faint)' },
   // headings (the # marks stay small and quiet)
   '.cm-h1': { fontFamily: 'var(--font-ui)', fontSize: '26px', fontWeight: '700', lineHeight: '1.4', color: 'var(--text-strong)' },

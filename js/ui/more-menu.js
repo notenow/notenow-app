@@ -1,4 +1,6 @@
 // more-menu.js - the "⋯" button on phones: share and the note's details panel.
+import { placeNear } from '../util/dom.js';
+
 let menu = null;
 export function closeMoreMenu() { if (menu) { menu.remove(); menu = null; } }
 
@@ -18,6 +20,24 @@ export function openMoreMenu(anchor, root) {
     closeMoreMenu();
     const real = root.querySelector(`.toolbar [data-act=${k.dataset.go}]`);
     if (real) real.click();
+  });
+  setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (!menu || !menu.contains(e.target)) { closeMoreMenu(); document.removeEventListener('pointerdown', off); } }), 0);
+}
+
+// A small pick-one menu next to a button. items: [{ label, run }]
+export function openChoiceMenu(anchor, items) {
+  closeMoreMenu();
+  menu = document.createElement('div');
+  menu.className = 'attach-menu';
+  menu.innerHTML = items.map((it, i) => `<button class="pop-item" data-i="${i}">${it.label}</button>`).join('');
+  document.body.appendChild(menu);
+  placeNear(menu, anchor);
+  menu.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); });   // keep the cursor in the note
+  menu.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-i]');
+    if (!k) return;
+    closeMoreMenu();
+    items[+k.dataset.i].run();
   });
   setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (!menu || !menu.contains(e.target)) { closeMoreMenu(); document.removeEventListener('pointerdown', off); } }), 0);
 }
