@@ -114,7 +114,7 @@ export function initNoteGestures(root, idsFn) {
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     if (!start.swiping && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
       start.moved = true; clearTimeout(holdTimer);
-      if (!selecting && start.type !== 'mouse' && Math.abs(dx) > Math.abs(dy) * 1.5) { start.swiping = true; try { start.card.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } }
+      if (!selecting && start.type !== 'mouse' && Math.abs(dx) > Math.abs(dy) * 1.5) { start.swiping = true; start.wrap.classList.add('swiping'); try { start.card.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } }
     }
     if (start.swiping) {
       start.at = Math.max(-W, Math.min(0, start.base + dx));
@@ -127,6 +127,7 @@ export function initNoteGestures(root, idsFn) {
     if (!s || !s.swiping) return;
     const open = s.at < -W / 2;
     s.card.style.transition = '';
+    s.wrap.classList.remove('swiping');
     s.wrap.classList.toggle('open', open);
     s.card.style.transform = open ? `translateX(${-W}px)` : '';
     openWrap = open ? s.wrap : null;
