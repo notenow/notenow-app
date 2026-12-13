@@ -39,6 +39,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Lists: bullet, numbered and checklist buttons work on every selected line (press again to remove). The calendar button is now a small menu: task date, or insert a [[note link]]. Picture button: "Take a photo (camera)" or "Choose a picture". Selected text is now a clear dark blue.
 - Backup reminder: after 7 days without a zip backup, the top bar shows "No backup yet / Last backup N days ago" with Back up now and × (remind tomorrow). Settings > Backup shows the same.
 - Phone note list: the menu and + buttons are big round buttons at the bottom (thumb reach).
+- Phone Back button / swipe now goes one step back inside the app (note -> list, closes menus and dialogs, calendar -> notes) instead of quitting. It only quits from the main list.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

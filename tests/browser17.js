@@ -1,0 +1,30 @@
+// browser17.js - the phone Back button goes one step back inside the app.
+const { chromium, devices } = require('playwright');
+let failed = 0;
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++; };
+(async () => {
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ ...devices['Pixel 5'] })).newPage();
+  const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto('http://localhost:8765/?editor=textarea'); await p.waitForSelector('.card'); await p.waitForTimeout(500);
+  const base = await p.evaluate(() => history.length);
+  await p.tap('.card >> nth=0'); await p.waitForSelector('.editor-textarea');
+  await p.goBack(); await p.waitForTimeout(300);
+  ok(await p.locator('.panel-main').isHidden() && p.url().includes('8765'), 'Back from a note returns to the list (app stays open)');
+  await p.tap('.panel-list [data-act=drawer-left]'); await p.waitForTimeout(300);
+  ok(await p.locator('.panel-left').isVisible(), 'menu open');
+  await p.goBack(); await p.waitForTimeout(400);
+  ok(await p.locator('.panel-left').isHidden() || (await p.evaluate(() => document.getElementById('app').dataset.drawer)) === '', 'Back closes the menu');
+  await p.tap('.panel-list [data-act=drawer-left]'); await p.waitForTimeout(300);
+  await p.tap('[data-act=nav][data-id=calendar]'); await p.waitForSelector('.cal-grid'); await p.waitForTimeout(400);
+  await p.goBack(); await p.waitForTimeout(400);
+  ok(await p.locator('.cal-grid').count() === 0 && await p.locator('.panel-list').isVisible(), 'Back from the calendar returns to the notes list');
+  await p.tap('.card >> nth=0'); await p.waitForSelector('.editor-textarea');
+  await p.tap('[data-act=back]'); await p.waitForTimeout(400);
+  ok(await p.locator('.panel-list').isVisible(), 'the on-screen back arrow still works');
+  await p.tap('.card >> nth=0'); await p.waitForSelector('.editor-textarea'); await p.tap('[data-act=back]'); await p.waitForTimeout(300);
+  await p.goBack(); await p.waitForTimeout(500);
+  ok(!p.url().startsWith('chrome-error') && await p.locator('.panel-list').isVisible() || p.url() === 'about:blank', 'extra Back after the arrow does not break things (or leaves the app)');
+  ok(errors.length === 0, 'no page errors ' + errors.join(';'));
+  await b.close(); process.exit(failed ? 1 : 0);
+})();

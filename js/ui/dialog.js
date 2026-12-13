@@ -1,6 +1,7 @@
 // dialog.js - simple pop-up boxes: openDialog (any content), askConfirm, askText.
 import { esc } from '../util/dom.js';
 import { icon } from './icons.js';
+import { emit } from '../util/events.js';
 
 // Opens a box. `html` is the inside. Returns {el, close}. Pressing Esc or clicking outside closes it.
 export function openDialog({ title, html, wide = false, onClose }) {
@@ -11,7 +12,8 @@ export function openDialog({ title, html, wide = false, onClose }) {
     <div class="dlg-head"><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="Close">${icon('close')}</button></div>
     <div class="dlg-body">${html}</div></div>`;
   host.appendChild(back);
-  const close = () => { document.removeEventListener('keydown', onKey); back.remove(); onClose && onClose(); };
+  emit('dialog', { open: true });
+  const close = () => { document.removeEventListener('keydown', onKey); back.remove(); emit('dialog', { open: false }); onClose && onClose(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   back.addEventListener('mousedown', (e) => { if (e.target === back) close(); });
