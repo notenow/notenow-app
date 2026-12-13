@@ -52,7 +52,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Group: with notes picked, the Group button puts them into a new group or an existing one (groups are the folders in the left menu), or takes them out.
 - Pop-up windows on phones are centred on the screen (they used to sit at the bottom).
 - Preview no longer shows the "+ date" chip on tasks without a date (dates that exist still show and can be tapped).
-- Phone note list buttons tidied: a bigger + above a smaller menu button in one column, the list fades out behind them, and the faint red slivers at the card edges are gone.
+- Phone note list: a "Write a new note…" bar at the bottom (menu | title box | +). Type a title and press Enter (or +) to make the note and start writing; an empty box makes an Untitled note. The bar rides above the keyboard.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

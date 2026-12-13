@@ -12,17 +12,18 @@ import { initNoteGestures, clickCard, afterRender } from './note-gestures.js';
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><input class="nl-compose" data-compose placeholder="Write a new note…" enterkeyhint="done" autocomplete="off" aria-label="Title for a new note"><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
     <div class="nl-selbar"><button class="btn" data-selcancel>Cancel</button><span class="nl-selcount" data-selcount></span><button class="btn" data-selall>All</button><button class="btn" data-selgroup>Group</button><button class="btn danger" data-seldelete>Delete</button></div>
     <div class="nl-items" data-items></div>`;
   initNoteGestures(el, () => visibleNotes().map((n) => n.id));
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-act=drawer-left]')) return openDrawer('left');
-    if (e.target.closest('[data-new]')) return newNote();
+    if (e.target.closest('[data-new]')) { const box = el.querySelector('[data-compose]'); const t = box.value.trim(); box.value = ''; box.blur(); return newNote(t); }
     const card = e.target.closest('[data-id]');
     if (card && clickCard(card, e)) return;
     if (card) { setState({ selectedId: card.dataset.id, pane: 'editor' }); closeDrawers(); }
   });
+  el.querySelector('[data-compose]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.querySelector('[data-new]').click(); } });
   on('state', render); onBusy(['notes'], render);
   render();
 }
@@ -34,13 +35,19 @@ function heading() {
   const f = state.filter;
   return f.kind === 'folder' ? f.value : f.kind === 'tag' ? `#${f.value}` : f.kind === 'daily' ? 'Daily notes' : 'All notes';
 }
-function newNote() {
+function newNote(title = '') {
   const folder = state.filter.kind === 'folder' ? state.filter.value : '';
   const body = state.filter.kind === 'tag' ? `#${state.filter.value}\n\n` : '';
-  const n = createNote({ title: 'Untitled', folder, body });
+  const n = createNote({ title: title || 'Untitled', folder, body });
   setState({ selectedId: n.id, preview: false, search: '', view: 'notes', pane: 'editor' });
   closeDrawers();
-  setTimeout(() => { const t = document.querySelector('.note-title'); t && (t.focus(), t.select()); }, 50);
+  // no title typed: the title is selected so you can name it; a title was typed: go straight into the writing area
+  let tries = 0;
+  const focusIt = () => {
+    const target = title ? document.querySelector('.cm-content, .editor-textarea') : document.querySelector('.note-title');
+    if (target) { target.focus(); if (!title) target.select(); } else if (tries++ < 20) setTimeout(focusIt, 60);
+  };
+  setTimeout(focusIt, 50);
 }
 
 function render() {
