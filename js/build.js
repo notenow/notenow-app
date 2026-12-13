@@ -1,2 +1,2 @@
 // build.js - made by tools/make-precache.js. Do not edit. The build number shown at the top of the app.
-export const BUILD = 'a80a1fa';
+export const BUILD = '6fed70c';

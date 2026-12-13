@@ -68,6 +68,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/epub.js` | Opens an .epub and returns its chapters as markdown |
 | `ui/epub-import.js` | The "Import EPUB book" window |
 | `ui/note-gestures.js` | Note list: hold to pick several, swipe left to delete |
+| `ui/bar-tip.js` | Full-text label above a calendar/timeline bar (hover or hold) |
 | `ui/page-bar.js` | Phone bottom bar (menu, page name, +) on Tasks, Calendar, Timeline, Pages |
 | `ui/new-task.js` | The small "New task" box |
 | `ui/folder-dropdown.js` | The list title drop-down: search and jump to a folder |

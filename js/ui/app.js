@@ -6,6 +6,7 @@ import { mountLeftPanel } from './left-panel.js';
 import { mountNoteList } from './note-list.js';
 import { mountEditorView, initEditorEvents } from './editor-view.js';
 import { initFormatStrip } from './format-strip.js';
+import { initBarTip } from './bar-tip.js';
 import { initPageBar } from './page-bar.js';
 import { initBackButton, goBack } from './back-button.js';
 import { mountRightPanel } from './right-panel.js';
@@ -30,6 +31,7 @@ export function startApp() {
   initFormatStrip();
   initBackButton();
   initPageBar();
+  initBarTip();
   mountEditorView(main);
   initLayout();
   mountTopbar(document.getElementById('topbar'));

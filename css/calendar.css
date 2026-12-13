@@ -93,3 +93,7 @@
 .tl-todayline{position:absolute;top:56px;bottom:0;width:2px;background:var(--accent);opacity:.7;pointer-events:none;z-index:1}
 .tl-empty{padding:24px}
 .more{white-space:nowrap;overflow:hidden}
+
+/* full-text label shown above a bar on hover / hold */
+.bar-tip{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 16px));padding:8px 12px;border-radius:10px;background:var(--bg-raised);color:var(--text-strong);border:1px solid var(--border-strong);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px;font-weight:600;line-height:1.35;pointer-events:none;word-break:break-word}
+.bar{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
