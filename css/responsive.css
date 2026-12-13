@@ -38,7 +38,7 @@
   .day{padding:4px 5px}
   .bar{font-size:11px;padding:0 5px}
   .cal-dow div{padding:8px 4px}
-  .dlg-back{padding:8px;align-items:flex-end}
+  .dlg-back{padding:12px;align-items:center}
   .tl-name{width:140px}
   .tl-todayline{display:none}
   .write-col{min-height:300px}
