@@ -56,3 +56,13 @@
   .app.list-collapsed .panel-main{grid-column:1}
 }
 @media (max-width:699px){.not-phone{display:none!important}}
+
+/* phone: slim top line, formatting strip above the keyboard */
+.fmt-strip{display:none}
+@media (max-width:699px){
+  .toolbar{flex-wrap:nowrap;gap:4px}
+  .fmt-strip{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg-raised);border-top:1px solid var(--border-strong);padding:4px 6px max(4px,env(safe-area-inset-bottom));overflow-x:auto;gap:2px;justify-content:space-around}
+  body.fmt-open .fmt-strip{display:flex!important}
+  .fmt-strip .icon-btn{flex:none;width:44px;height:42px;border-radius:8px;color:var(--text-soft)}
+  body.fmt-open .write-scroll{padding-bottom:70px}
+}

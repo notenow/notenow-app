@@ -27,7 +27,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   const h = await phone.evaluate(() => Math.min(...[...document.querySelectorAll('.toolbar button')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect().height)));
   ok(h >= 40, `phone: toolbar buttons at least 40px high (${h})`);
   await phone.screenshot({ path: `${OUT}/s4-phone-editor.png` });
-  await phone.tap('[data-act=drawer-right]'); await phone.waitForTimeout(400);
+  await phone.tap('[data-act=more]'); await phone.tap('[data-go=drawer-right]'); await phone.waitForTimeout(400);
   ok(await phone.locator('.panel-right').isVisible(), 'phone: right drawer opens');
   await phone.screenshot({ path: `${OUT}/s4-phone-right.png` });
   await phone.tap('[data-act=close-drawer]'); await phone.waitForTimeout(400);

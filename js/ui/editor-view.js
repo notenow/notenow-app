@@ -15,6 +15,7 @@ import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
 import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
+import { openMoreMenu } from './more-menu.js';
 import { openAttachMenu, closeAttachMenu, insertPhotos } from './attach.js';
 import { fillImages } from '../data/images.js';
 import { inTable, tableAction, tableKey, insertTable, pasteText, openPicker, closePicker } from './table-tools.js';
@@ -46,7 +47,18 @@ function showEmpty() {
   el.innerHTML = `<div class="empty-main"><h2>No note open</h2><p class="muted">Pick a note from the list, or press the orange + to write a new one.</p></div>`;
 }
 
+// The formatting buttons: one copy in the top bar (tablet, PC), one in the strip above the phone keyboard.
+const FMT_BUTTONS = () => `<button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
+      <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
+      <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
+      <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
+      <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
+      <button class="icon-btn tb" data-act="attach" aria-label="Add a photo or a .md document" title="Add a photo or a .md document">${icon('clip')}</button>
+      <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
+      <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>`;
+
 function build(n) {
+  const tbHtml = FMT_BUTTONS();
   if (editor) { editor.destroy(); editor = null; }
   buildToken++;
   hideSuggestions(); closePicker(); closeAttachMenu();
@@ -56,20 +68,15 @@ function build(n) {
       <button class="icon-btn only-phone" data-act="back" aria-label="Back to the list">${icon('left')}</button>
       <button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button>
       <button class="icon-btn not-phone" data-act="toggle-list" aria-label="Show or hide the note list" title="Show or hide the note list">${icon('panelL')}</button>
-      <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
-      <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
-      <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
-      <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list">${icon('list')}</button>
-      <button class="icon-btn tb" data-fmt="check" aria-label="Checklist">${icon('tasks')}</button>
-      <button class="icon-btn tb" data-act="attach" aria-label="Add a photo or a .md document" title="Add a photo or a .md document">${icon('clip')}</button>
-      <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
-      <button class="icon-btn tb" data-fmt="taskdate" aria-label="Task date and calendar" title="Task date and calendar (put the cursor on a task line)">${icon('calendar')}</button>
+      <span class="tb-group not-phone">${tbHtml}</span>
       <span style="flex:1"></span>
-      <button class="icon-btn" data-act="share" aria-label="Share or copy for WhatsApp" title="Share or copy (WhatsApp)">${icon('share')}</button>
-      <button class="icon-btn only-small" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
-      <button class="btn toggle" data-act="live" hidden title="Live view: hide the markdown symbols on lines you are not editing">Live</button>
+      <button class="icon-btn not-phone" data-act="share" aria-label="Share or copy for WhatsApp" title="Share or copy (WhatsApp)">${icon('share')}</button>
+      <button class="icon-btn only-small not-phone" data-act="drawer-right" aria-label="This note">${icon('panelR')}</button>
+      <button class="btn toggle not-phone" data-act="live" hidden title="Live view: hide the markdown symbols on lines you are not editing">Live</button>
       <button class="btn" data-act="preview">${state.preview ? 'Edit' : 'Preview'}</button>
+      <button class="icon-btn only-phone" data-act="more" aria-label="More" title="More">⋯</button>
     </div>
+    <div class="fmt-strip only-phone" data-fmtstrip>${tbHtml}</div>
     <div class="table-bar" data-tablebar hidden>${[['next', 'Next cell'], ['row+', '+ Row'], ['col+', '+ Column'], ['row-', '− Row'], ['col-', '− Column'], ['tidy', 'Tidy']].map(([k, l]) => `<button class="btn small" data-tbl="${k}">${l}</button>`).join('')}</div>
     <div class="write-scroll"><div class="write-col">
       <input class="note-title" aria-label="Note title" value="${esc(n.title)}">
@@ -132,6 +139,7 @@ export function initEditorEvents(root) {
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'attach') { if (editor) openAttachMenu(b, editor); }
     else if (b.dataset.act === 'table') { if (editor) openPicker(b, (c, r) => { insertTable(editor, c, r); updateTableBar(); }); }
+    else if (b.dataset.act === 'more') openMoreMenu(b, el);
     else if (b.dataset.act === 'drawer-left') openDrawer('left');
     else if (b.dataset.act === 'drawer-right') openDrawer('right');
     else if (b.dataset.fmt && editor) {

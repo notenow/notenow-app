@@ -58,6 +58,8 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/query.js` | Filter by folder / tag / search, counts, snippets |
 | `text/markdown.js` | Markdown to safe HTML |
 | `text/whatsapp.js` | Markdown to WhatsApp text style (bold, italic, lists, checkboxes) |
+| `ui/format-strip.js` | Phone: formatting strip above the keyboard |
+| `ui/more-menu.js` | Phone: the ⋯ menu (share, note details) |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |
