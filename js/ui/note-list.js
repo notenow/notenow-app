@@ -12,7 +12,7 @@ import { initNoteGestures, clickCard, afterRender } from './note-gestures.js';
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><input class="nl-compose" data-compose placeholder="Write a new note…" enterkeyhint="done" autocomplete="off" aria-label="Title for a new note"><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><input class="nl-compose" data-compose placeholder="What's the note about?" enterkeyhint="done" autocomplete="off" aria-label="Title for a new note"><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
     <div class="nl-selbar"><button class="btn" data-selcancel>Cancel</button><span class="nl-selcount" data-selcount></span><button class="btn" data-selall>All</button><button class="btn" data-selgroup>Group</button><button class="btn danger" data-seldelete>Delete</button></div>
     <div class="nl-items" data-items></div>`;
   initNoteGestures(el, () => visibleNotes().map((n) => n.id));
