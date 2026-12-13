@@ -114,7 +114,7 @@ function build(n) {
       onPasteFiles: (files) => editor && insertPhotos(editor, files) }).then((ed) => {
       if (token !== buildToken) return ed.destroy();               // the screen changed while loading
       editor = ed; ed.setValue(getNote(n.id).body);
-      pill = createCursorPill({ getEditor: () => editor, getText: () => editor.getValue(), scroller: el.querySelector('.write-scroll') });
+      pill = createCursorPill({ getEditor: () => editor, getText: () => editor.getValue(), skip: () => inTable(editor), scroller: el.querySelector('.write-scroll') });
       restoreScroll();
       const bar = el.querySelector('[data-tablebar]');
       if (bar) {
@@ -145,6 +145,7 @@ let titleDirty = false;      // a title typed a moment ago is not saved yet: do 
 const saveTitle = debounce((id, v) => { titleDirty = false; if (v.trim()) updateNote(id, { title: v.trim() }); }, 500);
 
 export function initEditorEvents(root) {
+  root.addEventListener('notenow-taskdate', (e) => { const n = getNote(state.selectedId); if (n) openTaskEditor({ noteId: n.id, line: e.detail.line }); });
   root.addEventListener('input', (e) => { if (e.target.matches('.note-title')) { titleDirty = true; saveTitle(state.selectedId, e.target.value); } });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act],[data-fmt]');

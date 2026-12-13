@@ -4,7 +4,7 @@ import { openChoiceMenu, closeMoreMenu } from './more-menu.js';
 
 const IDLE = 500, IDLE_SELECT = 250;
 
-export function createCursorPill({ getEditor, getText, scroller }) {
+export function createCursorPill({ getEditor, getText, scroller, skip }) {
   let pill = null, timer = null;
 
   const hide = () => { clearTimeout(timer); if (pill) { pill.remove(); pill = null; } };
@@ -18,6 +18,8 @@ export function createCursorPill({ getEditor, getText, scroller }) {
     if (!ed || !ed.getCaretRect || !ed.hasFocus()) return;
     const r = ed.getCaretRect();
     if (!r) return;
+    const lineText = getText().split('\n')[ed.getCursorLine()] || '';
+    if (/^\s*(?:[-*+]\s|\d+[.)]\s|\|)/.test(lineText) || (skip && skip())) return;     // not on list, checklist or table lines
     hide();
     const sel = ed.hasSelection();
     pill = document.createElement('div');

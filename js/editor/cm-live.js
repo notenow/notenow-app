@@ -2,6 +2,23 @@
 // and (when switched on) markdown symbols hidden on every line except the one you are editing.
 import { Decoration, WidgetType, ViewPlugin, syntaxTree, RangeSetBuilder } from './vendor/cm6.bundle.js';
 
+// "+ date" chip at the end of a task line without a date; opens the task window (the screen listens for the event).
+class DateChip extends WidgetType {
+  eq() { return true; }
+  ignoreEvent() { return true; }
+  toDOM(view) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cm-adddate'; b.textContent = '+ date';
+    b.addEventListener('mousedown', (e) => e.preventDefault());
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const line = view.state.doc.lineAt(view.posAtDOM(b)).number - 1;
+      view.dom.dispatchEvent(new CustomEvent('notenow-taskdate', { bubbles: true, detail: { line } }));
+    });
+    return b;
+  }
+}
+
 class Checkbox extends WidgetType {
   constructor(checked) { super(); this.checked = checked; }
   eq(o) { return o.checked === this.checked; }
@@ -51,6 +68,7 @@ export function liveView(getLive) {
           const at = text.indexOf('[');
           if (!cursorIn(line.from + at, line.from + at + 3)) add(line.from + at, line.from + at + 3, Decoration.replace({ widget: new Checkbox(tk[1] !== ' ') }));
           if (tk[1] !== ' ') add(line.from + at + 3, line.to, Decoration.mark({ class: 'cm-task-done' }));
+          else if (!/(^|\s)@\d{4}-\d{2}-\d{2}/.test(text)) add(line.to, line.to, Decoration.widget({ widget: new DateChip(), side: 1 }));
         }
         for (const m of text.matchAll(WIKI)) add(line.from + m.index, line.from + m.index + m[0].length, Decoration.mark({ class: 'cm-wikilink' }));
         for (const m of text.matchAll(TAG)) add(line.from + m.index + m[1].length, line.from + m.index + m[0].length, Decoration.mark({ class: 'cm-tag' }));

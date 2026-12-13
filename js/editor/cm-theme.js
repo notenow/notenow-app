@@ -19,6 +19,7 @@ export const theme = EditorView.theme({
   '.cm-wikilink': { color: 'var(--link)', background: 'var(--link-bg)', borderRadius: '5px', padding: '1px 2px' },
   '.cm-tag': { color: 'var(--link)' },
   '.cm-taskdate': { fontFamily: 'var(--font-ui)', fontSize: '13px', background: 'var(--bg-raised)', border: '1px solid var(--border-strong)', borderRadius: '999px', padding: '0 8px', color: 'var(--text-soft)' },
+  '.cm-adddate': { fontFamily: 'var(--font-ui)', fontSize: '12px', marginLeft: '8px', padding: '2px 9px', borderRadius: '999px', background: 'var(--bg-raised)', border: '1px dashed var(--border-strong)', color: 'var(--text-faint)', cursor: 'pointer' },
   '.cm-taskcal': { fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--ok)' },
   '.cm-task-done': { color: 'var(--text-muted)', textDecoration: 'line-through' },
   '.cm-checkbox': { width: '18px', height: '18px', accentColor: 'var(--accent)', margin: '0 8px 0 0', verticalAlign: 'middle', cursor: 'pointer' },

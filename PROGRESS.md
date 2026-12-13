@@ -44,6 +44,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Edit / Preview keeps your place in the note instead of jumping to the top.
 - Text style button (Aa): choose Heading 1, 2, 3 or Paragraph for the line (or all selected lines).
 - Floating pill by the cursor after half a second idle: Heading 1/2/3/Paragraph; with words selected it also shows B, I, U. Underline button added (stored as <u>…</u>; WhatsApp drops it).
+- "+ date" chip is back at the end of every checklist line without a date (tap it for the task window). The cursor pill is smaller (same size as the date chip) and does not show on list, checklist or table lines.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
