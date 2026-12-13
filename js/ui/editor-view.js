@@ -58,6 +58,16 @@ const FMT_BUTTONS = () => `<button class="icon-btn tb" data-fmt="bold" aria-labe
       <button class="icon-btn tb" data-act="table" aria-label="Insert a table" title="Insert a table">${icon('table')}</button>
       <button class="icon-btn tb" data-act="taskmenu" aria-label="Task date or note link" title="Task date and calendar, or a [[note link]]">${icon('calendar')}</button>`;
 
+// Edit <-> Preview: keep the same place in the note instead of jumping to the top.
+let keepScroll = null;
+function restoreScroll() {
+  if (keepScroll == null) return;
+  const r = keepScroll, sc = el.querySelector('.write-scroll');
+  if (!sc) return;
+  const go = () => { sc.scrollTop = r * Math.max(0, sc.scrollHeight - sc.clientHeight); };
+  go(); requestAnimationFrame(go); setTimeout(() => { go(); }, 150); setTimeout(() => { go(); if (keepScroll === r) keepScroll = null; }, 600);
+}
+
 function build(n) {
   const tbHtml = FMT_BUTTONS();
   if (editor) { editor.destroy(); editor = null; }
@@ -89,6 +99,7 @@ function build(n) {
   if (state.preview) {
     body.innerHTML = `<div class="note-content">${renderMarkdown(n.body, { titles: new Set(listNotes().map((x) => x.title.toLowerCase())) })}</div>`;
     fillImages(body);
+    restoreScroll();
     el.querySelectorAll('.tb').forEach((b) => { b.disabled = true; b.style.opacity = .35; });
   } else {
     const token = ++buildToken;
@@ -97,6 +108,7 @@ function build(n) {
       onPasteFiles: (files) => editor && insertPhotos(editor, files) }).then((ed) => {
       if (token !== buildToken) return ed.destroy();               // the screen changed while loading
       editor = ed; ed.setValue(getNote(n.id).body);
+      restoreScroll();
       const bar = el.querySelector('[data-tablebar]');
       if (bar) {
         bar.addEventListener('pointerdown', (e) => e.preventDefault());     // pressing a button keeps the cursor (and keyboard) in the note
@@ -135,7 +147,7 @@ export function initEditorEvents(root) {
     const ed = e.target.closest('[data-edit-line]');
     if (ed && n) return openTaskEditor({ noteId: n.id, line: +ed.dataset.editLine });
     if (!b) return;
-    if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); setState({ preview: !state.preview }); }
+    if (b.dataset.act === 'preview') { saveTitle.flush(state.selectedId, el.querySelector('.note-title').value); { const sc = el.querySelector('.write-scroll'); keepScroll = sc ? sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight) : null; } setState({ preview: !state.preview }); }
     else if (b.dataset.act === 'share') openShare(getNote(state.selectedId));
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'attach') { if (editor) openAttachMenu(b, editor); }

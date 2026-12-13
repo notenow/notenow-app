@@ -40,6 +40,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Backup reminder: after 7 days without a zip backup, the top bar shows "No backup yet / Last backup N days ago" with Back up now and × (remind tomorrow). Settings > Backup shows the same.
 - Phone note list: the menu and + buttons are big round buttons at the bottom (thumb reach).
 - Phone Back button / swipe now goes one step back inside the app (note -> list, closes menus and dialogs, calendar -> notes) instead of quitting. It only quits from the main list.
+- Edit / Preview keeps your place in the note instead of jumping to the top.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
