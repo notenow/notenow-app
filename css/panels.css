@@ -154,3 +154,18 @@
 .attach-menu{max-height:60vh;overflow:auto}
 .nl-selbar .btn:disabled{opacity:.4}
 @media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn{padding:0 12px}.nl-selcount{font-size:13px}}
+
+/* ---- title of the note list = a drop-down of folders ---- */
+.nl-head h2{margin:0}
+.nl-title-btn{border:0;background:transparent;color:var(--text-strong);font:inherit;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;cursor:pointer;max-width:100%}
+.nl-title-btn::after{content:"";width:7px;height:7px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg) translateY(-2px);flex:none}
+.nl-title-btn:hover{background:var(--bg-raised)}
+.folder-dd{position:fixed;z-index:90;width:min(330px,calc(100vw - 16px));max-height:min(70vh,560px);display:flex;flex-direction:column;gap:8px;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow);padding:10px}
+.folder-dd .searchbox{margin:0}
+.dd-list{overflow:auto;display:flex;flex-direction:column;gap:2px}
+.dd-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--text);font:inherit;padding:10px;border-radius:9px;cursor:pointer;min-height:42px}
+.dd-row:hover{background:var(--bg-active)}
+.dd-row.on{background:var(--accent-soft);color:var(--text-strong)}
+.dd-ic{display:flex;color:var(--text-muted)}
+.dd-label{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-none{padding:14px 10px}

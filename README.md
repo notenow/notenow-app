@@ -68,6 +68,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/epub.js` | Opens an .epub and returns its chapters as markdown |
 | `ui/epub-import.js` | The "Import EPUB book" window |
 | `ui/note-gestures.js` | Note list: hold to pick several, swipe left to delete |
+| `ui/folder-dropdown.js` | The list title drop-down: search and jump to a folder |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |
