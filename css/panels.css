@@ -125,6 +125,6 @@
 .attach-menu .pop-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;text-align:left;color:var(--text);font-size:14px}
 .attach-menu .pop-item:hover{background:var(--bg-active)}
 .cursor-pill{position:fixed;z-index:85;display:flex;gap:4px;font-family:var(--font-ui)}
-.cursor-pill button{border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text-soft);font:inherit;font-size:12px;line-height:1.3;padding:2px 9px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
-.cursor-pill button:hover{border-color:var(--accent);color:var(--text-strong)}
+.cursor-pill button{border:1px dashed var(--border-strong);background:var(--bg-raised);color:var(--text-faint);font:inherit;font-size:12px;line-height:1.3;padding:2px 9px;border-radius:999px;cursor:pointer}
+.cursor-pill button:hover{border-color:var(--accent);color:var(--text-soft)}
 @media (max-width:699px){.cursor-pill button{padding:4px 11px}}
