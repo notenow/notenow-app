@@ -72,12 +72,13 @@ export function createTextareaEditor(host, opts = {}) {
   // bullet / number / check on every line touched by the selection (or take it off again)
   function toggleList(kind) {
     const a = ta.selectionStart; let z = ta.selectionEnd;
+    const justCursor = a === z;
     if (z > a && ta.value[z - 1] === '\n') z--;
     const start = ta.value.lastIndexOf('\n', a - 1) + 1;
     let end = ta.value.indexOf('\n', z); if (end < 0) end = ta.value.length;
     const next = toggleListLines(ta.value.slice(start, end).split('\n'), kind).join('\n');
     replaceRange(start, end, next);
-    ta.setSelectionRange(a === ta.selectionEnd ? start + next.length : start, start + next.length);
+    ta.setSelectionRange(justCursor ? start + next.length : start, start + next.length);
   }
   function scrollToLine(n) {
     const lines = ta.value.split('\n');

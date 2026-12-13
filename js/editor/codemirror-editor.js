@@ -105,7 +105,9 @@ export function createCodeMirrorEditor(host, opts = {}) {
       const last = doc.lineAt(sel.to > sel.from && doc.lineAt(sel.to).from === sel.to ? sel.to - 1 : sel.to);
       const old = doc.sliceString(first.from, last.to);
       const next = toggleListLines(old.split('\n'), kind).join('\n');
-      view.dispatch({ changes: { from: first.from, to: last.to, insert: next }, selection: { anchor: first.from, head: first.from + next.length } });
+      const end = first.from + next.length;
+      // just a cursor: keep it (at the end of the line) so typing carries on; real selections stay selected
+      view.dispatch({ changes: { from: first.from, to: last.to, insert: next }, selection: sel.empty ? { anchor: end } : { anchor: first.from, head: end } });
       view.focus();
     },
     scrollToLine(n) {
