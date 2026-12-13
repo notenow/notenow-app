@@ -18,3 +18,8 @@
 .tb-step:disabled,.tb-reset:disabled{opacity:.4;cursor:default}
 .tb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:var(--text-muted)}
 .tb-reset{padding:3px 12px;font-size:12px}
+.tb-backup{display:flex;align-items:center;gap:6px;color:var(--accent-ink);margin-right:6px;white-space:nowrap}
+.tb-backup[hidden]{display:none}
+.tb-bk-go{border:1px solid var(--accent-ink);background:transparent;color:var(--accent-ink);border-radius:6px;font:inherit;padding:1px 8px;cursor:pointer}
+.tb-bk-x{border:0;background:transparent;color:var(--text-muted);font-size:16px;line-height:1;cursor:pointer;padding:0 4px}
+@media (max-width:699px){.tb-backup [data-text]{display:none}.tb-name{display:none}}

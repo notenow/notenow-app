@@ -3,6 +3,7 @@ import { toast, download } from '../util/dom.js';
 import { listNotes, createNote } from '../data/notes.js';
 import { exportZip, readNotesFromZip, readImagesFromZip } from '../data/backup.js';
 import { imageIdsIn, imageRecord, saveImageRecord, extFor } from '../data/images.js';
+import { setSetting } from '../data/settings.js';
 import { today } from '../util/dates.js';
 
 export async function exportAll() {
@@ -14,6 +15,7 @@ export async function exportAll() {
     for (const id of ids) { const r = await imageRecord(id); if (r && r.blob) images.push({ id, ext: extFor(r.type), bytes: new Uint8Array(await r.blob.arrayBuffer()) }); }
     const zip = await exportZip(notes, images);
     download(`notenow-${today()}.zip`, new Blob([zip], { type: 'application/zip' }));
+    setSetting('lastBackup', Date.now());
     toast(`Exported ${notes.length} notes. Check your Downloads folder.`);
   } catch (e) { toast(`Export did not work: ${e.message}`); }
 }

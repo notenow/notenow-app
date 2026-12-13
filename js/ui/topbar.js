@@ -1,6 +1,7 @@
 // topbar.js - the thin bar at the very top: build number, refresh button, and the gear for screen size.
 import { BUILD } from '../build.js';
 import { getSetting, setSetting } from '../data/settings.js';
+import { mountBackupReminder } from './backup-reminder.js';
 import { icon } from './icons.js';
 
 const MIN = 75, MAX = 175, STEP = 5;
@@ -29,6 +30,7 @@ export function mountTopbar(el) {
   applyZoom();
   el.innerHTML = `<span class="tb-name">NoteNow</span><span class="tb-build" title="Build number: changes whenever the app is updated">build ${BUILD}</span>
     <span class="tb-gap"></span>
+    <span class="tb-backup" data-backup hidden></span>
     <button class="icon-btn tb-btn" data-refresh title="Reload the app to get the newest version (your notes are kept)" aria-label="Reload the app">${icon('refresh', 16)}</button>
     <div class="tb-gear"><button class="icon-btn tb-btn" data-gear title="Display settings" aria-label="Display settings" aria-expanded="false">${icon('gear', 16)}</button>
       <div class="tb-pop" role="dialog" aria-label="Display settings" hidden>
@@ -37,6 +39,7 @@ export function mountTopbar(el) {
         <div class="tb-ctl"><button class="tb-step" data-minus aria-label="Smaller">−</button><input type="range" min="${MIN}" max="${MAX}" step="${STEP}" aria-label="Screen size" data-range><button class="tb-step" data-plus aria-label="Larger">+</button></div>
         <div class="tb-foot"><span>Saved on this device</span><button class="tb-reset" data-reset>Reset</button></div>
       </div></div>`;
+  mountBackupReminder(el.querySelector('[data-backup]'));
   const pop = el.querySelector('.tb-pop'), gear = el.querySelector('[data-gear]'), range = el.querySelector('[data-range]'), val = el.querySelector('[data-val]');
   const show = () => { const z = clampZoom(getSetting('uiZoom')); range.value = z; val.textContent = z + '%'; el.querySelector('[data-minus]').disabled = z <= MIN; el.querySelector('[data-plus]').disabled = z >= MAX; el.querySelector('[data-reset]').disabled = z === 100; };
   const setZoom = (v) => { setSetting('uiZoom', clampZoom(v)); applyZoom(); show(); };

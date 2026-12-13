@@ -61,6 +61,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/format-strip.js` | Phone: formatting strip above the keyboard |
 | `ui/more-menu.js` | Phone: the ⋯ menu (share, note details) |
 | `text/lists.js` | Bullet / numbered / checklist on many lines |
+| `ui/backup-reminder.js` | Top-bar reminder to make a zip backup |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |

@@ -7,6 +7,7 @@ import { isPersistent, askPersistent } from '../data/db.js';
 import { state } from '../state.js';
 import { APP_VERSION } from '../config.js';
 import { signInAndSync, signOutAndForget, syncNow, googleUserLabel } from '../google/connect.js';
+import { backupWording } from './backup-reminder.js';
 import { agoLabel } from '../util/dates.js';
 import { canInstall, installApp } from './install.js';
 
@@ -26,7 +27,7 @@ export async function openSettings() {
       <p class="muted">${listNotes().length} notes saved here. Storage is ${persistent ? 'protected from automatic clean-up.' : 'not yet protected from automatic clean-up.'}</p>
       <div class="dlg-actions left">${persistent ? '' : '<button class="btn" data-a="persist">Protect my notes</button>'}
         <button class="btn" data-a="samples">Clear sample data</button></div></section>
-    <section class="set"><h3>Backup</h3><div class="dlg-actions left"><button class="btn" data-a="export">Export all notes (zip)</button><button class="btn" data-a="import">Import notes (zip)</button></div></section>
+    <section class="set"><h3>Backup</h3><p class="muted small">${esc(backupWording())}. A copy in Google Drive (Sign in, then Sync) is a second safety net.</p><div class="dlg-actions left"><button class="btn" data-a="export">Export all notes (zip)</button><button class="btn" data-a="import">Import notes (zip)</button></div></section>
     <p class="muted small">NoteNow ${APP_VERSION}</p>` });
   d.el.addEventListener('click', async (e) => {
     const t = e.target.closest('button[data-theme]');
