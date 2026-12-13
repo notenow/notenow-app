@@ -65,4 +65,6 @@
   body.fmt-open .fmt-strip{display:flex!important}
   .fmt-strip .icon-btn{flex:none;width:44px;height:42px;border-radius:8px;color:var(--text-soft)}
   body.fmt-open .write-scroll{padding-bottom:70px}
+  body.fmt-open .toast{bottom:auto;top:90px}
 }
+

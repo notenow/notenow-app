@@ -2,6 +2,7 @@
 // shows while the cursor is inside a table, Tab / Enter between cells, and pasting from a spreadsheet.
 // The table maths lives in ../text/table.js; the text editor is only used through its plain contract.
 import { findTable, parseTable, formatTable, cellAt, cellRange, makeTable, addRow, deleteRow, addCol, deleteCol, tableFromPaste } from '../text/table.js';
+import { placeNear } from '../util/dom.js';
 
 // Where is the cursor in the text? -> the table around it, or null.
 function context(ed) {
@@ -97,8 +98,7 @@ export function openPicker(anchor, onPick) {
     <div class="tp-custom"><label>Columns <input type="number" min="1" max="12" value="3" data-cols></label><label>Rows <input type="number" min="1" max="60" value="3" data-rows></label>
       <button class="btn small primary" data-go>Insert</button></div>`;
   document.body.appendChild(picker);
-  const r = anchor.getBoundingClientRect(), pw = picker.offsetWidth;
-  picker.style.top = `${r.bottom + 6}px`; picker.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - pw - 8))}px`;
+  placeNear(picker, anchor);
   const label = picker.querySelector('[data-label]');
   const light = (c, rr) => { picker.querySelectorAll('.tp-cell').forEach((b) => b.classList.toggle('on', +b.dataset.c <= c && +b.dataset.r <= rr)); label.textContent = `${c} columns × ${rr} rows`; };
   picker.addEventListener('pointerover', (e) => { const b = e.target.closest('.tp-cell'); if (b) light(+b.dataset.c, +b.dataset.r); });

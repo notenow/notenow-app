@@ -25,3 +25,13 @@ export function download(filename, blob) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+
+// Puts a pop-up next to a button: below it if there is room (in the part of the screen the keyboard leaves free), otherwise above it.
+export function placeNear(pop, anchor) {
+  const vv = window.visualViewport, top0 = vv ? vv.offsetTop : 0, h = vv ? vv.height : window.innerHeight;
+  const r = anchor.getBoundingClientRect(), ph = pop.offsetHeight, pw = pop.offsetWidth;
+  let top = r.bottom + 6;
+  if (top + ph > top0 + h - 8) top = r.top - ph - 6;
+  pop.style.top = `${Math.max(top0 + 8, top)}px`;
+  pop.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - pw - 8))}px`;
+}

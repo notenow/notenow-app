@@ -1,7 +1,7 @@
 // attach.js - the paper-clip button: put a photo or a .md document into the note.
 // Photos: on a PC this opens the file picker; on Android the phone offers Camera or Gallery.
 import { addPhoto, imageMarkdown } from '../data/images.js';
-import { toast } from '../util/dom.js';
+import { toast, placeNear } from '../util/dom.js';
 
 let menu = null;
 export function closeAttachMenu() { if (menu) { menu.remove(); menu = null; } }
@@ -46,8 +46,7 @@ export function openAttachMenu(anchor, ed) {
   menu.className = 'attach-menu';
   menu.innerHTML = `<button class="pop-item" data-k="photo">Photo or camera…</button><button class="pop-item" data-k="md">Markdown document (.md)…</button>`;
   document.body.appendChild(menu);
-  const r = anchor.getBoundingClientRect();
-  menu.style.top = `${r.bottom + 6}px`; menu.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - menu.offsetWidth - 8))}px`;
+  placeNear(menu, anchor);
   menu.addEventListener('pointerdown', (e) => e.stopPropagation());
   menu.addEventListener('click', (e) => {
     const k = e.target.closest('[data-k]') && e.target.closest('[data-k]').dataset.k;
