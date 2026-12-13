@@ -1,9 +1,12 @@
 // note-gestures.js - the note list: hold a note to pick several (then delete them), and swipe a note left to delete it.
 import { state, setState } from '../state.js';
 import { emit, on } from '../util/events.js';
-import { toast } from '../util/dom.js';
-import { askConfirm } from './dialog.js';
-import { deleteNote, getNote, listNotes } from '../data/notes.js';
+import { toast, esc } from '../util/dom.js';
+import { askConfirm, askText } from './dialog.js';
+import { openChoiceMenu } from './more-menu.js';
+import { deleteNote, getNote, listNotes, updateNote } from '../data/notes.js';
+import { folderCounts } from '../data/query.js';
+import { getSetting } from '../data/settings.js';
 
 const W = 88;                 // width of the Delete button that a swipe uncovers
 const HOLD_MS = 500;
@@ -19,7 +22,8 @@ function paint() {
   el.classList.toggle('selecting', selecting);
   el.querySelectorAll('.card').forEach((c) => c.classList.toggle('picked', picked.has(c.dataset.id)));
   const n = picked.size;
-  const count = el.querySelector('[data-selcount]'), del = el.querySelector('[data-seldelete]');
+  const count = el.querySelector("[data-selcount]"), del = el.querySelector("[data-seldelete]"), grp = el.querySelector("[data-selgroup]");
+  if (grp) grp.disabled = !picked.size;
   if (count) count.textContent = n ? `${n} selected` : 'Tap notes to pick';
   if (del) del.disabled = !n;
 }
@@ -66,11 +70,29 @@ async function deleteIds(ids) {
   toast(ids.length === 1 ? 'Note deleted.' : `${ids.length} notes deleted.`);
 }
 
+// Put the picked notes into a group (a folder in the left menu), an existing one or a new one.
+function moveTo(ids, folder) {
+  ids.forEach((id) => updateNote(id, { folder }));
+  exitSelect();
+  toast(folder ? `${ids.length} note${ids.length === 1 ? '' : 's'} grouped into “${folder}”.` : `${ids.length} note${ids.length === 1 ? '' : 's'} taken out of their group.`);
+}
+function groupMenu(anchor) {
+  const ids = [...picked];
+  if (!ids.length) return toast('Pick some notes first.');
+  const groups = folderCounts(listNotes(), getSetting('extraFolders')).map(([f]) => f).filter(Boolean);
+  openChoiceMenu(anchor, [
+    { label: '＋ New group…', run: async () => { const name = await askText('New group', 'Group name', '', 'Create'); if (name) moveTo(ids, name.slice(0, 80)); } },
+    ...groups.map((f) => ({ label: `Group into “${esc(f)}”`, run: () => moveTo(ids, f) })),
+    { label: 'Take out of its group', run: () => moveTo(ids, '') },
+  ]);
+}
+
 export function initNoteGestures(root, idsFn) {
   el = root; getIds = idsFn;
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-selcancel]')) return exitSelect();
     if (e.target.closest('[data-selall]')) { const ids = getIds(); const all = ids.every((id) => picked.has(id)); picked.clear(); if (!all) ids.forEach((id) => picked.add(id)); return paint(); }
+    if (e.target.closest('[data-selgroup]')) return groupMenu(e.target.closest('[data-selgroup]'));
     if (e.target.closest('[data-seldelete]')) return void deleteIds([...picked]);
     const del = e.target.closest('[data-del]');
     if (del) return void deleteIds([del.closest('[data-wrap]').querySelector('.card').dataset.id]);

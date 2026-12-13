@@ -49,6 +49,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - The cursor pill now looks exactly like the "+ date" chip (dashed outline, quiet text).
 - Import EPUB book (paper-clip menu, or Settings > Backup): turns a book into markdown notes (one per chapter in a folder, or one big note; pictures optional). Needs testing with Eric's real books (DRM-protected books cannot be opened).
 - Note list: hold a note (or right-click, or Ctrl-click) to pick several, tap more, then Delete; Back or Cancel leaves pick mode. Swipe a note left to show a Delete button (touch screens).
+- Group: with notes picked, the Group button puts them into a new group or an existing one (groups are the folders in the left menu), or takes them out.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

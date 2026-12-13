@@ -150,3 +150,6 @@
   .nl-selbar{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:var(--bg-raised);border-top:1px solid var(--border-strong)}
   .nl-selbar .btn{min-height:46px;padding:0 16px}
 }
+.attach-menu{max-height:60vh;overflow:auto}
+.nl-selbar .btn:disabled{opacity:.4}
+@media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn{padding:0 12px}.nl-selcount{font-size:13px}}
