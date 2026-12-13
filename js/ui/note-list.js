@@ -7,15 +7,20 @@ import { listNotes, createNote } from '../data/notes.js';
 import { filterNotes, noteTags, snippetOf } from '../data/query.js';
 import { icon } from './icons.js';
 import { closeDrawers, openDrawer } from './layout.js';
+import { initNoteGestures, clickCard, afterRender } from './note-gestures.js';
 
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div><div class="nl-items" data-items></div>`;
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2 data-title></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
+    <div class="nl-selbar"><button class="btn" data-selcancel>Cancel</button><span class="nl-selcount" data-selcount></span><button class="btn" data-selall>All</button><button class="btn danger" data-seldelete>Delete</button></div>
+    <div class="nl-items" data-items></div>`;
+  initNoteGestures(el, () => visibleNotes().map((n) => n.id));
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-act=drawer-left]')) return openDrawer('left');
     if (e.target.closest('[data-new]')) return newNote();
     const card = e.target.closest('[data-id]');
+    if (card && clickCard(card, e)) return;
     if (card) { setState({ selectedId: card.dataset.id, pane: 'editor' }); closeDrawers(); }
   });
   on('state', render); onBusy(['notes'], render);
@@ -44,8 +49,9 @@ function render() {
   const notes = visibleNotes();
   el.querySelector('[data-items]').innerHTML = notes.length ? notes.map((n) => {
     const tags = noteTags(n).slice(0, 2).map((t) => `#${esc(t)}`).join(' ');
-    return `<article class="card${n.id === state.selectedId ? ' on' : ''}" data-id="${n.id}" tabindex="0">
-      <div class="card-title">${esc(n.title)}</div><div class="card-snip">${esc(snippetOf(n.body))}</div>
-      <div class="card-foot"><span>${tags}</span><span>${listDate(n.updated)}</span></div></article>`;
+    return `<div class="card-wrap" data-wrap><button class="card-del" data-del aria-label="Delete this note">Delete</button><article class="card${n.id === state.selectedId ? ' on' : ''}" data-id="${n.id}" tabindex="0">
+      <span class="card-pick" aria-hidden="true"></span><div class="card-title">${esc(n.title)}</div><div class="card-snip">${esc(snippetOf(n.body))}</div>
+      <div class="card-foot"><span>${tags}</span><span>${listDate(n.updated)}</span></div></article></div>`;
   }).join('') : `<div class="nl-empty muted">${state.search ? 'No notes match.' : 'No notes here yet. Press + to write one.'}</div>`;
+  afterRender();
 }

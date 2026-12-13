@@ -48,6 +48,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - "+ date" chip is back at the end of every checklist line without a date (tap it for the task window). The cursor pill is smaller (same size as the date chip) and does not show on list, checklist or table lines.
 - The cursor pill now looks exactly like the "+ date" chip (dashed outline, quiet text).
 - Import EPUB book (paper-clip menu, or Settings > Backup): turns a book into markdown notes (one per chapter in a folder, or one big note; pictures optional). Needs testing with Eric's real books (DRM-protected books cannot be opened).
+- Note list: hold a note (or right-click, or Ctrl-click) to pick several, tap more, then Delete; Back or Cancel leaves pick mode. Swipe a note left to show a Delete button (touch screens).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

@@ -128,3 +128,25 @@
 .cursor-pill button{border:1px dashed var(--border-strong);background:var(--bg-raised);color:var(--text-faint);font:inherit;font-size:12px;line-height:1.3;padding:2px 9px;border-radius:999px;cursor:pointer}
 .cursor-pill button:hover{border-color:var(--accent);color:var(--text-soft)}
 @media (max-width:699px){.cursor-pill button{padding:4px 11px}}
+
+/* ---- pick several notes / swipe to delete ---- */
+.card-wrap{position:relative;overflow:hidden;border-radius:var(--radius-card);flex:none}
+.card-del{position:absolute;right:0;top:0;bottom:0;width:88px;border:0;background:#c2434f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.card-wrap .card{position:relative;background:var(--bg-list);transition:transform .18s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card-wrap .card:hover{background:var(--bg-raised)}
+.card-wrap .card.on{background:var(--bg-selected)}
+.card-pick{display:none;float:right;width:22px;height:22px;margin:-2px 0 0 8px;border-radius:50%;border:2px solid var(--border-strong);box-sizing:border-box}
+.selecting .card-pick{display:inline-block}
+.selecting .card-del{display:none}
+.card.picked{border-color:var(--accent);background:var(--accent-soft)!important}
+.card.picked .card-pick{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg-list)}
+.nl-selbar{display:none;align-items:center;gap:8px;padding:0 4px}
+.selecting .nl-selbar{display:flex}
+.selecting .nl-head{display:none}
+.nl-selcount{flex:1;text-align:center;font-weight:600;color:var(--text-strong);font-size:14px}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.danger:disabled{opacity:.4}
+@media (max-width:699px){
+  .nl-selbar{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:var(--bg-raised);border-top:1px solid var(--border-strong)}
+  .nl-selbar .btn{min-height:46px;padding:0 16px}
+}

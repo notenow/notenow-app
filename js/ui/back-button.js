@@ -4,6 +4,7 @@
 import { state, setState } from '../state.js';
 import { getNote } from '../data/notes.js';
 import { on } from '../util/events.js';
+import { isSelecting, exitSelect } from './note-gestures.js';
 import { closeDrawers } from './layout.js';
 
 const trail = [];   // notes we came from by following a [[link]] (Back returns to them)
@@ -25,7 +26,7 @@ const dialogs = () => document.querySelectorAll('#dialogs .dlg-back');
 const isPhone = () => document.body.classList.contains('is-phone');
 
 function level() {
-  return (state.view !== 'notes' ? 1 : 0) + (isPhone() && state.pane === 'editor' && state.view === 'notes' ? 1 : 0) + (state.drawer ? 1 : 0) + trail.length + dialogs().length;
+  return (state.view !== 'notes' ? 1 : 0) + (isPhone() && state.pane === 'editor' && state.view === 'notes' ? 1 : 0) + (state.drawer ? 1 : 0) + (isSelecting() ? 1 : 0) + trail.length + dialogs().length;
 }
 
 function sync() {
@@ -38,6 +39,7 @@ function closeTop() {
   const d = dialogs();
   if (d.length) { const x = d[d.length - 1].querySelector('[data-close]'); return x && x.click(); }
   if (state.drawer) return closeDrawers();
+  if (isSelecting()) return exitSelect();
   if (popTrail()) return;
   if (isPhone() && state.pane === 'editor' && state.view === 'notes') return setState({ pane: 'list' });
   if (state.view !== 'notes') return setState({ view: 'notes' });
@@ -48,7 +50,7 @@ export function initBackButton() {
     if (p && 'selectedId' in p && !goingBack && state.selectedId !== linkTarget) trail.length = 0;   // picking a note from a list starts fresh
     sync();
   });
-  on('dialog', sync);
+  on('dialog', sync); on('select', sync);
   window.addEventListener('popstate', () => {
     if (ignore > 0) { ignore--; return; }
     depth = Math.max(0, depth - 1);
