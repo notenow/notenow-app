@@ -17,8 +17,10 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   ok(await p.locator('.panel-left').evaluate((e) => e.getBoundingClientRect().x >= -1 && e.getBoundingClientRect().width > 100), 'menu button opens the menu');
   await p.evaluate(() => import('/js/ui/layout.js').then((m) => m.closeDrawers && m.closeDrawers())); await p.waitForTimeout(300);
   await p.evaluate(() => import('/js/ui/new-task.js').then((m) => m.openNewTask('2026-12-20'))); await p.waitForTimeout(300);
-  await p.fill('[data-f=text]', 'Buy paper'); await p.tap('[data-a=save]'); await p.waitForTimeout(300);
+  await p.fill('[data-f=text]', 'Buy paper'); await p.fill('[data-f=due]', '2026-12-24'); await p.tap('[data-a=save]'); await p.waitForTimeout(300);
   ok(await p.locator('text=Buy paper').count() > 0, 'new task shows up in Tasks');
+  const body = await p.evaluate(() => import('/js/data/notes.js').then((m) => m.listNotes().find((n) => n.title === 'My tasks').body));
+  ok(body.includes('@2026-12-20..2026-12-24'), 'start and due date are saved as a range');
   await p.tap('.page-bar [data-pb=add]'); await p.waitForTimeout(300);
   ok(await p.locator('[data-f=text]').count() === 1, '+ on Tasks opens the New task box');
   ok(errors.length === 0, 'no page errors ' + errors.join(';'));

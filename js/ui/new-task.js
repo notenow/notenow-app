@@ -12,14 +12,19 @@ const NOTE_TITLE = 'My tasks';
 export function openNewTask(day = '') {
   const d = openDialog({ title: 'New task', html: `
     <label class="field"><span>Task</span><input type="text" data-f="text" placeholder="What needs doing?" autocomplete="off"></label>
-    <label class="field"><span>Date (optional)</span><input type="date" data-f="start" value="${esc(day)}"></label>
+    <div class="row2"><label class="field"><span>Start date</span><input type="date" data-f="start" value="${esc(day)}"></label>
+    <label class="field"><span>Due date</span><input type="date" data-f="due"></label></div>
+    <p class="muted small">Leave the due date empty for a one-day task. Leave both empty for a task with no date.</p>
     <div class="dlg-actions"><span style="flex:1"></span><button class="btn" data-a="cancel">Cancel</button><button class="btn primary" data-a="save">Add</button></div>` });
   const text = d.el.querySelector('[data-f=text]');
   setTimeout(() => text.focus(), 60);
   const save = () => {
     const t = text.value.trim(); if (!t) return text.focus();
-    const start = d.el.querySelector('[data-f=start]').value;
-    const line = formatTaskLine({ text: t, start: isYmd(start) ? start : '', due: isYmd(start) ? start : '' });
+    let start = d.el.querySelector('[data-f=start]').value, due = d.el.querySelector('[data-f=due]').value;
+    if (!isYmd(start) && isYmd(due)) start = due;          // only a due date: treat it as a one-day task
+    if (!isYmd(start)) { start = ''; due = ''; }
+    else if (!isYmd(due) || due < start) due = start;
+    const line = formatTaskLine({ text: t, start, due });
     const note = listNotes().find((n) => n.title === NOTE_TITLE);
     if (note) updateNote(note.id, { body: note.body.replace(/\n*$/, '\n') + line + '\n' });
     else createNote({ title: NOTE_TITLE, body: line + '\n' });
