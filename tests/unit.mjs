@@ -132,3 +132,13 @@ console.log('photo text tests passed');
   eq(toggleList(['- [ ] a'], 'bullet'), ['- a'], 'check -> bullet');
   eq(toggleList(['  x'], 'bullet'), ['  - x'], 'indent kept');
 }
+
+// ---- headings
+{
+  const { toggleList } = await import('../js/text/lists.js');
+  const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) { console.log('FAIL', m, JSON.stringify(a)); process.exitCode = 1; } else console.log('ok  ', m); };
+  eq(toggleList(['a', '', 'b'], 'h1'), ['# a', '', '# b'], 'h1 on');
+  eq(toggleList(['# a'], 'h2'), ['## a'], 'h1 -> h2');
+  eq(toggleList(['## a', '## b'], 'h2'), ['a', 'b'], 'same heading again -> paragraph');
+  eq(toggleList(['### a', 'b'], 'p'), ['a', 'b'], 'paragraph');
+}

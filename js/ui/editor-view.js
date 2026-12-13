@@ -48,7 +48,8 @@ function showEmpty() {
 }
 
 // The formatting buttons: one copy in the top bar (tablet, PC), one in the strip above the phone keyboard.
-const FMT_BUTTONS = () => `<button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
+const FMT_BUTTONS = () => `<button class="icon-btn tb" data-act="heading" aria-label="Heading or paragraph" title="Heading 1, 2, 3 or paragraph (works on all selected lines)"><b>H</b></button>
+      <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
       <button class="icon-btn tb" data-fmt="link" aria-label="Insert link">${icon('link')}</button>
       <button class="icon-btn tb" data-fmt="bullet" aria-label="Bulleted list" title="Bulleted list (works on all selected lines)">${icon('list')}</button>
@@ -152,6 +153,7 @@ export function initEditorEvents(root) {
     else if (b.dataset.act === 'live') { const on = !getSetting('editorLive'); setSetting('editorLive', on); b.classList.toggle('on', on); editor && editor.setLive && editor.setLive(on); }
     else if (b.dataset.act === 'attach') { if (editor) openAttachMenu(b, editor); }
     else if (b.dataset.act === 'table') { if (editor) openPicker(b, (c, r) => { insertTable(editor, c, r); updateTableBar(); }); }
+    else if (b.dataset.act === 'heading') { if (editor) openChoiceMenu(b, [['h1', 'Heading 1  (biggest)'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['p', 'Paragraph (plain text)']].map(([k, label]) => ({ label, run: () => { editor.toggleList(k); editor.focus(); } }))); }
     else if (b.dataset.act === 'taskmenu') { if (editor) openChoiceMenu(b, [
       { label: 'Task date and calendar…', run: () => taskDate(n) },
       { label: 'Link to a note  [[ ]]', run: () => { editor.wrapSelection('[[', ']]'); editor.focus(); } },

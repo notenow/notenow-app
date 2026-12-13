@@ -63,7 +63,7 @@
   .toolbar{flex-wrap:nowrap;gap:4px}
   .fmt-strip{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg-raised);border-top:1px solid var(--border-strong);padding:4px 6px max(4px,env(safe-area-inset-bottom));overflow-x:auto;gap:2px;justify-content:space-around}
   body.fmt-open .fmt-strip{display:flex!important}
-  .fmt-strip .icon-btn{flex:none;width:44px;height:42px;border-radius:8px;color:var(--text-soft)}
+  .fmt-strip .icon-btn{flex:none;width:40px;height:42px;border-radius:8px;color:var(--text-soft)}
   body.fmt-open .write-scroll{padding-bottom:70px}
   body.fmt-open .toast{bottom:auto;top:90px}
 }
