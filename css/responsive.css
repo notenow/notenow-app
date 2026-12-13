@@ -68,3 +68,12 @@
   body.fmt-open .toast{bottom:auto;top:90px}
 }
 
+
+/* phone: menu and + sit at the bottom of the list, where a thumb reaches them */
+@media (max-width:699px){
+  .panel-list .nl-items{padding-bottom:96px}
+  .panel-list .nl-head [data-act=drawer-left],.panel-list .nl-head [data-new]{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;box-shadow:var(--shadow)}
+  .panel-list .nl-head [data-act=drawer-left]{left:18px;background:var(--bg-raised);border:1px solid var(--border-strong)}
+  .panel-list .nl-head [data-new]{right:18px;background:var(--bg-raised)}
+  .panel-list .nl-head{justify-content:center}
+}
