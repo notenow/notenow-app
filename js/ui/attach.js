@@ -45,7 +45,7 @@ export function openAttachMenu(anchor, ed) {
   closeAttachMenu();
   menu = document.createElement('div');
   menu.className = 'attach-menu';
-  menu.innerHTML = `<button class="pop-item" data-k="camera">Take a photo (camera)</button><button class="pop-item" data-k="photo">Choose a picture…</button><button class="pop-item" data-k="md">Markdown document (.md)…</button>`;
+  menu.innerHTML = `<button class="pop-item" data-k="camera">Take a photo (camera)</button><button class="pop-item" data-k="photo">Choose a picture…</button><button class="pop-item" data-k="md">Markdown document (.md)…</button><button class="pop-item" data-k="epub">EPUB book → new notes…</button>`;
   document.body.appendChild(menu);
   placeNear(menu, anchor);
   menu.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -55,6 +55,7 @@ export function openAttachMenu(anchor, ed) {
     closeAttachMenu();
     if (k === 'camera') pick('image/*', false, (files) => insertPhotos(ed, files), true);
     else if (k === 'photo') pick('image/*', true, (files) => insertPhotos(ed, files));
+    else if (k === 'epub') import('./epub-import.js').then((m) => m.importEpub());
     else pick('.md,.markdown,.txt,text/markdown,text/plain', false, (files) => insertMarkdownFile(ed, files[0]));
   });
   setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (!menu || !menu.contains(e.target)) { closeAttachMenu(); document.removeEventListener('pointerdown', off); } }), 0);

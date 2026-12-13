@@ -47,6 +47,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Floating pill by the cursor after half a second idle: Heading 1/2/3/Paragraph; with words selected it also shows B, I, U. Underline button added (stored as <u>…</u>; WhatsApp drops it).
 - "+ date" chip is back at the end of every checklist line without a date (tap it for the task window). The cursor pill is smaller (same size as the date chip) and does not show on list, checklist or table lines.
 - The cursor pill now looks exactly like the "+ date" chip (dashed outline, quiet text).
+- Import EPUB book (paper-clip menu, or Settings > Backup): turns a book into markdown notes (one per chapter in a folder, or one big note; pictures optional). Needs testing with Eric's real books (DRM-protected books cannot be opened).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

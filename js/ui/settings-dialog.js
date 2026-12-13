@@ -27,7 +27,7 @@ export async function openSettings() {
       <p class="muted">${listNotes().length} notes saved here. Storage is ${persistent ? 'protected from automatic clean-up.' : 'not yet protected from automatic clean-up.'}</p>
       <div class="dlg-actions left">${persistent ? '' : '<button class="btn" data-a="persist">Protect my notes</button>'}
         <button class="btn" data-a="samples">Clear sample data</button></div></section>
-    <section class="set"><h3>Backup</h3><p class="muted small">${esc(backupWording())}. A copy in Google Drive (Sign in, then Sync) is a second safety net.</p><div class="dlg-actions left"><button class="btn" data-a="export">Export all notes (zip)</button><button class="btn" data-a="import">Import notes (zip)</button></div></section>
+    <section class="set"><h3>Backup</h3><p class="muted small">${esc(backupWording())}. A copy in Google Drive (Sign in, then Sync) is a second safety net.</p><div class="dlg-actions left"><button class="btn" data-a="export">Export all notes (zip)</button><button class="btn" data-a="import">Import notes (zip)</button><button class="btn" data-a="epub">Import EPUB book</button></div></section>
     <p class="muted small">NoteNow ${APP_VERSION}</p>` });
   d.el.addEventListener('click', async (e) => {
     const t = e.target.closest('button[data-theme]');
@@ -39,6 +39,7 @@ export async function openSettings() {
     else if (a === 'install') { d.close(); (await installApp()) && toast('NoteNow is installed.'); }
     else if (a === 'persist') { toast((await askPersistent()) ? 'Your notes are now protected.' : 'The browser did not agree. Installing the app usually helps.'); d.close(); }
     else if (a === 'samples') { if (await askConfirm('Remove the example notes that came with the app? Your own notes are not touched.', 'Remove')) { toast(`${await clearSamples()} sample notes removed.`); } }
+    else if (a === 'epub') { d.close(); (await import('./epub-import.js')).importEpub(); }
     else if (a === 'export' || a === 'import') { d.close(); const m = await import('./backup-ui.js'); a === 'export' ? m.exportAll() : m.importZip(); }
   });
 }

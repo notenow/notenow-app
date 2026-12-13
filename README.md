@@ -64,6 +64,9 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/backup-reminder.js` | Top-bar reminder to make a zip backup |
 | `ui/back-button.js` | Phone Back button goes back one screen inside the app |
 | `ui/cursor-pill.js` | Floating heading / bold / italic / underline pill by the cursor |
+| `text/html-to-md.js` | Web page (EPUB chapter) to markdown |
+| `data/epub.js` | Opens an .epub and returns its chapters as markdown |
+| `ui/epub-import.js` | The "Import EPUB book" window |
 | `text/tasks.js` | Task lines: read, write, tick |
 | `text/links.js` | `[[Wiki links]]` and backlinks |
 | `text/tags.js` | `#tags` |
