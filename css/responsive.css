@@ -75,7 +75,8 @@
   .panel-list .nl-items{padding-bottom:110px}
   .app:not(.view-wide) .panel-list::after{content:"";position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:25;background:linear-gradient(to bottom,transparent,var(--bg-list) 65%)}
   .panel-list.selecting::after{display:none}
-  .panel-list .nl-head{justify-content:center}
+  .panel-list .nl-head{justify-content:center;position:relative}
+  .panel-list .nl-head .nl-topmenu{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
   .panel-list .nl-head::before{content:"";position:fixed;left:14px;right:14px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + var(--kb,0px));height:58px;z-index:29;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .panel-list .nl-head [data-act=drawer-left],.panel-list .nl-head [data-new],.panel-list .nl-head .nl-compose{position:fixed;z-index:30;bottom:calc(max(24px,env(safe-area-inset-bottom)) + var(--kb,0px))}
   .panel-list .nl-head [data-act=drawer-left]{left:14px;width:60px;height:58px;border-radius:999px 0 0 999px;border-right:1px solid var(--border-strong)}

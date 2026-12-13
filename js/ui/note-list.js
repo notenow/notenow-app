@@ -13,12 +13,12 @@ import { initNoteGestures, clickCard, afterRender } from './note-gestures.js';
 let el;
 export function mountNoteList(root) {
   el = root;
-  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2><button class="nl-title-btn" data-act="pick-folder" data-title aria-haspopup="true" title="Jump to a folder or search"></button></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><input class="nl-compose" data-compose placeholder="What's the note about?" enterkeyhint="done" autocomplete="off" aria-label="Title for a new note"><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
+  el.innerHTML = `<div class="nl-head"><button class="icon-btn only-phone nl-topmenu" data-act="drawer-top" aria-label="Open menu">${icon('menu')}</button><button class="icon-btn only-small" data-act="drawer-left" aria-label="Open menu">${icon('menu')}</button><h2><button class="nl-title-btn" data-act="pick-folder" data-title aria-haspopup="true" title="Jump to a folder or search"></button></h2><button class="icon-btn not-phone" data-act="toggle-list" aria-label="Hide the note list" title="Hide the note list">${icon('panelL')}</button><input class="nl-compose" data-compose placeholder="What's the note about?" enterkeyhint="done" autocomplete="off" aria-label="Title for a new note"><button class="icon-btn accent" data-new aria-label="New note">${icon('plus', 18, 2.2)}</button></div>
     <div class="nl-selbar"><button class="btn" data-selcancel>Cancel</button><span class="nl-selcount" data-selcount></span><button class="btn" data-selall>All</button><button class="btn" data-selgroup>Group</button><button class="btn danger" data-seldelete>Delete</button></div>
     <div class="nl-items" data-items></div>`;
   initNoteGestures(el, () => visibleNotes().map((n) => n.id));
   el.addEventListener('click', (e) => {
-    if (e.target.closest('[data-act=drawer-left]')) return openDrawer('left');
+    if (e.target.closest('[data-act=drawer-left],[data-act=drawer-top]')) return openDrawer('left');
     if (e.target.closest('[data-act=pick-folder]')) return openFolderDropdown(e.target.closest('[data-act=pick-folder]'));
     if (e.target.closest('[data-new]')) { const box = el.querySelector('[data-compose]'); const t = box.value.trim(); box.value = ''; box.blur(); return newNote(t); }
     const card = e.target.closest('[data-id]');
