@@ -55,6 +55,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phone note list: a "What's the note about?" bar at the bottom (menu | title box | +). Type a title and press Enter (or +) to make the note and start writing; an empty box makes an Untitled note. The bar rides above the keyboard.
 - Tap the list title ("All notes" ▾) for a drop-down: a search box plus All notes, Daily notes, every folder and tag with counts. Typing filters the folders; Enter (or "Search all notes for…") searches the notes.
 - Phone note list: a menu (hamburger) button also sits at the top-left, besides the one in the bottom bar.
+- Phone: Tasks, Calendar, Timeline and Pages get the same bottom bar (menu | page name | +). + adds a task on Tasks and Calendar (into a note called "My tasks"), a note on Timeline and Pages.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

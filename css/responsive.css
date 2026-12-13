@@ -85,3 +85,14 @@
   .panel-list .nl-head [data-new]{right:20px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + var(--kb,0px) + 6px);width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-text);border:0}
   .panel-list .nl-head [data-new] svg{stroke:var(--accent-text)}
 }
+
+/* phone: bottom bar on Tasks, Calendar, Timeline and Pages (menu | page name | +) */
+.page-bar,.page-bar[hidden]{display:none}
+@media (max-width:699px){
+  .page-bar:not([hidden]){display:flex!important;align-items:center;position:fixed;z-index:29;left:14px;right:14px;bottom:max(24px,env(safe-area-inset-bottom));height:58px;box-sizing:border-box;padding:0 6px 0 4px;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .page-bar .pb-title{flex:1;text-align:center;font-weight:600;color:var(--text-strong)}
+  .page-bar [data-pb=menu]{width:52px;height:50px}
+  .page-bar [data-pb=add]{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-text);border:0}
+  .page-bar [data-pb=add] svg{stroke:var(--accent-text)}
+  .has-page-bar .panel-main,.has-page-bar .dash{padding-bottom:96px;box-sizing:border-box}
+}
