@@ -51,6 +51,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Note list: hold a note (or right-click, or Ctrl-click) to pick several, tap more, then Delete; Back or Cancel leaves pick mode. Swipe a note left to show a Delete button (touch screens).
 - Group: with notes picked, the Group button puts them into a new group or an existing one (groups are the folders in the left menu), or takes them out.
 - Pop-up windows on phones are centred on the screen (they used to sit at the bottom).
+- Preview no longer shows the "+ date" chip on tasks without a date (dates that exist still show and can be tapped).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
