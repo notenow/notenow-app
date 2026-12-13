@@ -50,7 +50,7 @@ function showEmpty() {
 }
 
 // The formatting buttons: one copy in the top bar (tablet, PC), one in the strip above the phone keyboard.
-const FMT_BUTTONS = () => `<button class="icon-btn tb" data-act="heading" aria-label="Heading or paragraph" title="Heading 1, 2, 3 or paragraph (works on all selected lines)"><b>H</b></button>
+const FMT_BUTTONS = () => `<button class="icon-btn tb" data-act="heading" aria-label="Text style: heading or paragraph" title="Text style: Heading 1, 2, 3 or paragraph (works on all selected lines)"><span style="font-family:var(--font-ui);font-weight:600;font-size:15px;letter-spacing:-.02em">Aa</span></button>
       <button class="icon-btn tb" data-fmt="bold" aria-label="Bold"><b>B</b></button>
       <button class="icon-btn tb" data-fmt="italic" aria-label="Italic"><i style="font-family:var(--font-note)">I</i></button>
       <button class="icon-btn tb" data-fmt="underline" aria-label="Underline" title="Underline"><u>U</u></button>

@@ -42,7 +42,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phone Back button / swipe now goes one step back inside the app (note -> list, closes menus and dialogs, calendar -> notes) instead of quitting. It only quits from the main list.
 - Back after following a [[link]] (or a backlink) returns to the note you came from; the arrow does the same.
 - Edit / Preview keeps your place in the note instead of jumping to the top.
-- Heading button (H): choose Heading 1, 2, 3 or Paragraph for the line (or all selected lines).
+- Text style button (Aa): choose Heading 1, 2, 3 or Paragraph for the line (or all selected lines).
 - Floating pill by the cursor after half a second idle: Heading 1/2/3/Paragraph; with words selected it also shows B, I, U. Underline button added (stored as <u>…</u>; WhatsApp drops it).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
