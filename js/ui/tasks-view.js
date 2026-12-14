@@ -34,7 +34,7 @@ function groups() {
 function row(x) {
   return `<div class="tv-row"><input type="checkbox" data-toggle="${esc(x.key)}"${x.done ? ' checked' : ''} aria-label="Done">
     <div class="tv-main"><button class="dp-title${x.done ? ' done' : ''}" data-open="${x.noteId}" data-line="${x.line}">${esc(x.title)}</button><span class="muted">${esc(x.noteTitle)}${x.repeat ? ` · ↻ ${x.repeat}` : ''}</span></div>
-    <button class="chip small-chip" data-edit="${esc(x.key)}">${x.start ? esc(rangeLabel(x.start, x.due)) : '+ date'}</button>
+    <button class="chip small-chip" data-edit="${esc(x.key)}">${x.start ? esc(rangeLabel(x.start, x.due)) + (x.time ? ' ' + esc(x.time) : '') : '+ date'}</button>
     ${x.done ? '' : `<button class="chip small-chip" data-move="${esc(x.key)}" aria-label="Move to another day" title="Move to another day">Move ▾</button>`}
     <span class="task-cal">${x.cal ? (x.eventId ? 'On calendar' : 'Waiting') : ''}</span></div>`;
 }

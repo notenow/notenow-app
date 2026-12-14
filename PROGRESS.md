@@ -15,6 +15,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 
 ## Needs testing by Eric with real Google
 (The sync, conflict and calendar logic IS tested against a pretend Google in `tests/browser6.js` and passes. What the pretend Google cannot prove: the real sign-in pop-up and consent screens, real permissions, real network behaviour.)
+- Task with a time and "Remind me": the Google event should be 1 hour long at that time, with a pop-up reminder (at the time / 10 min / 30 min / 1 hour / 1 day before). A task with no time and "The day before, at 9:00" should be an all-day event with a reminder at 9:00 the day before. Check the phone really buzzes.
 - Sign in (Settings > Sign in with Google), the unverified-app warning, consent screen
 - Notes appear in a Drive folder called "NoteNow" as .md files + `_index.json`
 - Edit on phone, see it on PC (sync), conflict dialog when both change
@@ -61,6 +62,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Searching: each note card shows the line that has the word, with the word highlighted.
 - Phase 2: Tasks page has a "Move" menu (Today, Tomorrow, Next Monday, In one week, Pick a date). Tasks can repeat (Repeat in the task box, written as ~weekly); ticking one adds the next copy below.
 - Phase 3 (step 1): the top bar shows "N due today · M overdue"; tap it to open Tasks.
+- Phase 3 (steps 2-3): a task can have a time ("@2026-12-20 14:30") and a reminder ("+remind:10" = 10 minutes before). The reminder is sent by Google Calendar, so it needs real Google (see the test list).
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

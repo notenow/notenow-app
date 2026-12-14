@@ -4,7 +4,7 @@
 // The list below is made by tools/make-precache.js - run it after changing app files.
 
 // BEGIN FILES (made by tools/make-precache.js)
-const VERSION = 'eb4c54592a';
+const VERSION = 'e53d721d94';
 const FILES = [
  "./",
  "css/base.css",
@@ -96,6 +96,7 @@ const FILES = [
  "js/ui/note-list.js",
  "js/ui/page-bar.js",
  "js/ui/placeholder-view.js",
+ "js/ui/remind-options.js",
  "js/ui/resizer.js",
  "js/ui/right-panel.js",
  "js/ui/settings-dialog.js",

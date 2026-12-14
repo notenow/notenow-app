@@ -7,7 +7,7 @@ import { extractTasks, formatTaskLine, parseTaskLine } from '../text/tasks.js';
 import { createEvent, updateEvent, deleteEvent } from './calendar.js';
 import { emit } from '../util/events.js';
 
-const hashOf = (t) => `${t.text}|${t.start}|${t.due || t.start}`;   // ticking "done" does not change the event
+const hashOf = (t) => `${t.text}|${t.start}|${t.due || t.start}|${t.time || ''}|${t.remind ?? ''}`;   // ticking "done" does not change the event
 
 export async function reconcileCalendar() {
   const known = (await metaGet('calEvents')) || {};      // eventId -> {hash, noteId}
@@ -48,7 +48,7 @@ async function writeBackId(noteId, task, eventId) {
   const n = getNote(noteId);
   if (!n) return false;
   const lines = n.body.split('\n');
-  const same = (l) => { const p = parseTaskLine(l); return p && p.cal && p.text === task.text && p.start === task.start && (p.due || p.start) === (task.due || task.start) && p.eventId === task.eventId; };
+  const same = (l) => { const p = parseTaskLine(l); return p && p.cal && p.text === task.text && p.start === task.start && p.time === task.time && p.remind === task.remind && (p.due || p.start) === (task.due || task.start) && p.eventId === task.eventId; };
   let at = lines[task.line] !== undefined && same(lines[task.line]) ? task.line : lines.findIndex(same);
   if (at < 0) return false;
   const p = parseTaskLine(lines[at]); p.eventId = eventId;

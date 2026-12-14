@@ -12,7 +12,7 @@ export function taskItems() {
     for (const t of extractTasks(n)) {
       if (!t.start) continue;
       out.push({ key: `${n.id}:${t.line}`, kind: 'task', noteId: n.id, noteTitle: n.title, line: t.line, title: t.text || '(no title)',
-        start: t.start, due: t.due || t.start, done: t.done, repeat: t.repeat, cal: t.cal, eventId: t.eventId, folder: n.folder || '' });
+        start: t.start, due: t.due || t.start, done: t.done, repeat: t.repeat, time: t.time, remind: t.remind, cal: t.cal, eventId: t.eventId, folder: n.folder || '' });
     }
   }
   return out;

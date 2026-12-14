@@ -14,23 +14,35 @@ async function call(url, opts = {}) {
 }
 export const linkToNote = (noteId) => `${APP_URL}?note=${encodeURIComponent(noteId)}`;
 
-function body(task, noteId) {
+// local date-time text "2026-12-14T14:30:00" one hour after the given date + time
+function plusHour(date, time) {
+  let [h, m] = time.split(':').map(Number); h += 1;
+  const d = h >= 24 ? addDays(date, 1) : date; h %= 24;
+  return `${d}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`;
+}
+const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+function when(task) {
+  if (!task.time) return { start: { date: task.start, dateTime: null }, end: { date: addDays(task.due || task.start, 1), dateTime: null } };   // all-day events end the day after
+  return { start: { dateTime: `${task.start}T${task.time}:00`, timeZone: zone(), date: null }, end: { dateTime: plusHour(task.due || task.start, task.time), timeZone: zone(), date: null } };
+}
+export function eventBody(task, noteId) {
+  const hasRemind = task.remind !== undefined && task.remind !== '';
   return {
     summary: task.text,
     description: `Open in NoteNow: ${linkToNote(noteId)}`,
-    start: { date: task.start },
-    end: { date: addDays(task.due || task.start, 1) },        // all-day events end the day after
+    ...when(task),
+    reminders: hasRemind ? { useDefault: false, overrides: [{ method: 'popup', minutes: Number(task.remind) }] } : { useDefault: true },
     source: { title: 'NoteNow', url: linkToNote(noteId) },
     extendedProperties: { private: { notenow: '1', noteId } },
-    transparency: 'transparent',
+    transparency: task.time ? 'opaque' : 'transparent',
   };
 }
 export async function createEvent(task, noteId) {
-  const r = await call(BASE, { method: 'POST', body: JSON.stringify(body(task, noteId)) });
+  const r = await call(BASE, { method: 'POST', body: JSON.stringify(eventBody(task, noteId)) });
   return (await r.json()).id;
 }
 export async function updateEvent(eventId, task, noteId) {
-  const r = await call(`${BASE}/${encodeURIComponent(eventId)}`, { method: 'PATCH', body: JSON.stringify(body(task, noteId)) });
+  const r = await call(`${BASE}/${encodeURIComponent(eventId)}`, { method: 'PATCH', body: JSON.stringify(eventBody(task, noteId)) });
   return r.status !== 404 && r.status !== 410;
 }
 export async function deleteEvent(eventId) { await call(`${BASE}/${encodeURIComponent(eventId)}`, { method: 'DELETE' }); }

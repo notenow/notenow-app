@@ -21,7 +21,7 @@ export function renderDayPanel(el) {
     <section><div class="label">Tasks</div>${tasks.length ? tasks.map((t) => `
       <div class="dp-row"><input type="checkbox" data-toggle="${t.key}"${t.done ? ' checked' : ''} aria-label="Done">
         <div class="dp-main"><button class="dp-title${t.done ? ' done' : ''}" data-open="${t.noteId}">${esc(t.title)}</button>
-          <div class="dp-sub"><span>${esc(t.noteTitle)}</span><button class="chip small-chip" data-edit="${t.key}">${esc(rangeLabel(t.start, t.due))}</button>${t.cal ? `<span class="task-cal">${t.eventId ? 'On calendar' : 'Waiting'}</span>` : ''}</div></div></div>`).join('') : '<div class="muted">Nothing planned.</div>'}
+          <div class="dp-sub"><span>${esc(t.noteTitle)}</span><button class="chip small-chip" data-edit="${t.key}">${esc(rangeLabel(t.start, t.due))}${t.time ? ' ' + esc(t.time) : ''}</button>${t.cal ? `<span class="task-cal">${t.eventId ? 'On calendar' : 'Waiting'}</span>` : ''}</div></div></div>`).join('') : '<div class="muted">Nothing planned.</div>'}
       <button class="btn dp-add" data-add>Add a task for this day</button></section>
     <section><div class="label">Google Calendar</div>${events.length ? events.map((e) => `<div class="dp-event"><span>${esc(e.title)}</span><small>${e.allDay ? 'All day' : esc(e.time)}</small></div>`).join('') : '<div class="muted">No events (or not signed in).</div>'}</section>`;
   if (!el._wired) {

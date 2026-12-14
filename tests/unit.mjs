@@ -197,3 +197,24 @@ console.log('photo text tests passed');
     if (!a) process.exitCode = 1;
   } else console.log('skip due notice wording (needs the browser)');
 }
+
+// ---- time and reminder on a task
+{
+  const T = await import('../js/text/tasks.js');
+  const line = '- [ ] Call Sam @2099-02-03 14:30 ~weekly +remind:10 +cal:abc';
+  const t = T.parseTaskLine(line);
+  const a = t.text === 'Call Sam' && t.start === '2099-02-03' && t.time === '14:30' && t.remind === '10' && t.repeat === 'weekly' && t.eventId === 'abc';
+  console.log(a ? 'ok   time and reminder parse' : 'FAIL time/reminder parse ' + JSON.stringify(t));
+  const b = T.formatTaskLine(t) === line;
+  console.log(b ? 'ok   time and reminder format back' : 'FAIL format back ' + T.formatTaskLine(t));
+  const r = T.parseTaskLine('- [ ] Range @2099-02-03..2099-02-05 09:00');
+  const c = r.start === '2099-02-03' && r.due === '2099-02-05' && r.time === '09:00';
+  console.log(c ? 'ok   range with a time' : 'FAIL range time ' + JSON.stringify(r));
+  const n = T.parseTaskLine('- [ ] Plain @2099-02-03');
+  const d = n.time === '' && n.remind === '' && T.formatTaskLine(n) === '- [ ] Plain @2099-02-03';
+  console.log(d ? 'ok   no time stays plain' : 'FAIL plain ' + JSON.stringify(n));
+  const z = T.parseTaskLine('- [ ] Zero @2099-02-03 08:00 +remind:0 +cal');
+  const e = z.remind === '0' && T.formatTaskLine(z) === '- [ ] Zero @2099-02-03 08:00 +remind:0 +cal';
+  console.log(e ? 'ok   remind at the time (0) kept' : 'FAIL remind 0 ' + T.formatTaskLine(z));
+  if (!(a && b && c && d && e)) process.exitCode = 1;
+}
