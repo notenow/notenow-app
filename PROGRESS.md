@@ -58,6 +58,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phone: Tasks, Calendar, Timeline and Pages get the same bottom bar (menu | page name | +). + adds a task on Tasks and Calendar (into a note called "My tasks"), a note on Timeline and Pages.
 - Calendar and Timeline bars: hover (PC) or hold (touch) shows the full text in a label above the bar.
 - Phase 1: "Undo" after deleting a note, and a Trash (left menu) that keeps deleted notes 30 days on this device, with Restore.
+- Searching: each note card shows the line that has the word, with the word highlighted.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
@@ -81,7 +82,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - On a paused page the Play button is now called Launch.
 
 ## Roadmap (phases)
-- Phase 1 - Safety: Undo after delete, Trash (done). Next: search shows the matching line.
+- Phase 1 - Safety: Undo after delete, Trash, search shows the matching line (all done).
 - Phase 2 - Task life: hide/fade done tasks, quick "move date", repeating tasks.
 - Phase 3 - Reminders: notifications for dated tasks (needs a check on what Android allows for a web app).
 - Phase 4 - Capture and speed: share-to-NoteNow, templates, pinned notes.

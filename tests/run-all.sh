@@ -8,7 +8,7 @@ python3 -m http.server 8765 >/dev/null 2>&1 &
 SERVER=$!
 sleep 1
 FAIL=0
-for t in browser browser2 browser3 browser4 browser5 browser6 browser7 browser8 browser9 browser10 browser11 browser12 browser13 browser14 browser15 browser16 browser17 browser18 browser19 browser20 browser21 browser22 browser23 browser24 browser25 browser26 browser27; do
+for t in browser browser2 browser3 browser4 browser5 browser6 browser7 browser8 browser9 browser10 browser11 browser12 browser13 browser14 browser15 browser16 browser17 browser18 browser19 browser20 browser21 browser22 browser23 browser24 browser25 browser26 browser27 browser28; do
   echo "== $t"
   node "tests/$t.js" > /tmp/notenow-$t.log 2>&1 || FAIL=1
   grep -v '^PASS' "/tmp/notenow-$t.log"

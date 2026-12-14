@@ -30,3 +30,17 @@ export function snippetOf(body) {
   }
   return '';
 }
+
+// For a search: the first line of the note that has the word, trimmed around the word.
+// Returns {before, hit, after} or null when the word is only in the title.
+export function matchSnippet(body, q) {
+  q = (q || '').trim().toLowerCase();
+  if (!q) return null;
+  for (const line of body.split('\n')) {
+    const i = line.toLowerCase().indexOf(q);
+    if (i < 0) continue;
+    const start = Math.max(0, i - 40), end = Math.min(line.length, i + q.length + 70);
+    return { before: (start ? '…' : '') + line.slice(start, i), hit: line.slice(i, i + q.length), after: line.slice(i + q.length, end) + (end < line.length ? '…' : '') };
+  }
+  return null;
+}

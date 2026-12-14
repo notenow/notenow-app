@@ -154,3 +154,12 @@ console.log('photo text tests passed');
   console.log(w.includes('<u>') ? 'FAIL whatsapp keeps tags ' + w : 'ok   whatsapp drops underline tags');
   if (w.includes('<u>')) process.exitCode = 1;
 }
+
+// ---- search snippet ----
+{
+  const { matchSnippet } = await import('../js/data/query.js');
+  const m = matchSnippet('first line\nthe quick Brown fox jumps', 'brown');
+  console.log(m && m.hit === 'Brown' && m.before === 'the quick ' && m.after === ' fox jumps' ? 'ok   search snippet' : 'FAIL search snippet');
+  console.log(matchSnippet('nothing here', 'zzz') === null ? 'ok   no snippet when absent' : 'FAIL no snippet when absent');
+  if (!(m && m.hit === 'Brown')) process.exitCode = 1;
+}

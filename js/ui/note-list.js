@@ -4,7 +4,7 @@ import { on, onBusy } from '../util/events.js';
 import { esc } from '../util/dom.js';
 import { listDate } from '../util/dates.js';
 import { listNotes, createNote } from '../data/notes.js';
-import { filterNotes, noteTags, snippetOf } from '../data/query.js';
+import { filterNotes, noteTags, snippetOf, matchSnippet } from '../data/query.js';
 import { icon } from './icons.js';
 import { closeDrawers, openDrawer } from './layout.js';
 import { openFolderDropdown } from './folder-dropdown.js';
@@ -52,6 +52,11 @@ function newNote(title = '') {
   setTimeout(focusIt, 50);
 }
 
+// normal preview, or (while searching) the line that has the word, with the word highlighted
+function snipHtml(n) {
+  const m = matchSnippet(n.body, state.search);
+  return m ? `${esc(m.before)}<mark>${esc(m.hit)}</mark>${esc(m.after)}` : esc(snippetOf(n.body));
+}
 function render() {
   if (state.view !== 'notes') return;
   el.querySelector('[data-title]').textContent = heading();
@@ -59,7 +64,7 @@ function render() {
   el.querySelector('[data-items]').innerHTML = notes.length ? notes.map((n) => {
     const tags = noteTags(n).slice(0, 2).map((t) => `#${esc(t)}`).join(' ');
     return `<div class="card-wrap" data-wrap><button class="card-del" data-del aria-label="Delete this note">Delete</button><article class="card${n.id === state.selectedId ? ' on' : ''}" data-id="${n.id}" tabindex="0">
-      <span class="card-pick" aria-hidden="true"></span><div class="card-title">${esc(n.title)}</div><div class="card-snip">${esc(snippetOf(n.body))}</div>
+      <span class="card-pick" aria-hidden="true"></span><div class="card-title">${esc(n.title)}</div><div class="card-snip">${snipHtml(n)}</div>
       <div class="card-foot"><span>${tags}</span><span>${listDate(n.updated)}</span></div></article></div>`;
   }).join('') : `<div class="nl-empty muted">${state.search ? 'No notes match.' : 'No notes here yet. Press + to write one.'}</div>`;
   afterRender();
