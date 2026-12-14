@@ -187,3 +187,13 @@ console.log('photo text tests passed');
   console.log(f ? 'ok   add months clamps' : 'FAIL addMonths');
   if (!(a && b && c && d && e && f)) process.exitCode = 1;
 }
+
+// ---- due notice wording
+{
+  const { dueWording } = await import('../js/ui/due-notice.js').catch(() => ({}));
+  if (dueWording) {
+    const a = dueWording({ today: 2, overdue: 1 }) === '2 due today · 1 overdue' && dueWording({ today: 0, overdue: 0 }) === '' && dueWording({ today: 0, overdue: 3 }) === '3 overdue';
+    console.log(a ? 'ok   due notice wording' : 'FAIL due notice wording');
+    if (!a) process.exitCode = 1;
+  } else console.log('skip due notice wording (needs the browser)');
+}

@@ -23,3 +23,6 @@
 .tb-bk-go{border:1px solid var(--accent-ink);background:transparent;color:var(--accent-ink);border-radius:6px;font:inherit;padding:1px 8px;cursor:pointer}
 .tb-bk-x{border:0;background:transparent;color:var(--text-muted);font-size:16px;line-height:1;cursor:pointer;padding:0 4px}
 @media (max-width:699px){.tb-backup [data-text]{display:none}.tb-name{display:none}}
+.tb-due{border:1px solid var(--accent-ink);background:transparent;color:var(--accent-ink);border-radius:6px;font:inherit;padding:1px 8px;margin-right:6px;white-space:nowrap;cursor:pointer;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+.tb-due[hidden]{display:none}
+.tb-due.late{border-color:var(--danger,#e5484d);color:var(--danger,#e5484d)}

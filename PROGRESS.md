@@ -60,6 +60,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phase 1: "Undo" after deleting a note, and a Trash (left menu) that keeps deleted notes 30 days on this device, with Restore.
 - Searching: each note card shows the line that has the word, with the word highlighted.
 - Phase 2: Tasks page has a "Move" menu (Today, Tomorrow, Next Monday, In one week, Pick a date). Tasks can repeat (Repeat in the task box, written as ~weekly); ticking one adds the next copy below.
+- Phase 3 (step 1): the top bar shows "N due today · M overdue"; tap it to open Tasks.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
