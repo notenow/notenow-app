@@ -2,6 +2,7 @@
 import { state, setState } from '../state.js';
 import { emit, on } from '../util/events.js';
 import { toast, esc } from '../util/dom.js';
+import { exportPdf, exportWord } from '../data/export-doc.js';
 import { askConfirm, askText } from './dialog.js';
 import { openChoiceMenu } from './more-menu.js';
 import { deleteNote, getNote, listNotes, updateNote, restoreNote, setPinned } from '../data/notes.js';
@@ -86,6 +87,8 @@ function groupMenu(anchor) {
     { label: '＋ New group…', run: async () => { const name = await askText('New group', 'Group name', '', 'Create'); if (name) moveTo(ids, name.slice(0, 80)); } },
     ...groups.map((f) => ({ label: `Group into “${esc(f)}”`, run: () => moveTo(ids, f) })),
     { label: 'Take out of its group', run: () => moveTo(ids, '') },
+    { label: 'Save these as one PDF…', run: () => exportPdf(ids.map((id) => getNote(id)).filter(Boolean)) },
+    { label: 'Save these as one Word file', run: async () => { await exportWord(ids.map((id) => getNote(id)).filter(Boolean)); toast('Saved. Open it from your downloads.', 3000); } },
   ]);
 }
 

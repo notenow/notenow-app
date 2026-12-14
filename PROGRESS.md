@@ -65,6 +65,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phase 3 (step 1): the top bar shows "N due today · M overdue"; tap it to open Tasks.
 - Phase 3 (steps 2-3): a task can have a time ("@2026-12-20 14:30") and a reminder ("+remind:10" = 10 minutes before). The reminder is sent by Google Calendar, so it needs real Google (see the test list).
 - Phase 4: (1) Share to NoteNow from other Android apps: the text and link become a note in a "Shared" folder (needs the app re-installed from the browser once, so Android learns about the new share option). (2) Templates: left menu > Templates (or hold the + button on the note list): starter notes with {{date}} filled in; add, edit and delete your own. (3) Pinned notes: tick "Pin to the top of the list" in the note details, or pick notes and press Pin; pinned notes stay on top and show a pin (the pin also syncs through Drive).
+- Phase 5: Share box > "Save as a file": PDF (opens the print box, choose Save as PDF) or Word file (.doc). Pick several notes > Group menu > "Save these as one PDF / Word file". Pictures, tables and ticked tasks come along.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
@@ -92,4 +93,4 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phase 2 - Task life: Move menu on Tasks, repeating tasks (daily/weekly/monthly/yearly), done tasks hidden under "Show done" (all done).
 - Phase 3 - Reminders: notifications for dated tasks (needs a check on what Android allows for a web app).
 - Phase 4 - Capture and speed: share-to-NoteNow, templates, pinned notes (all done). Sharing pictures into the app is not included (needs a helper that a plain web page lacks).
-- Phase 5 - Extras: lock (PIN/fingerprint), export a note or group as PDF/Word.
+- Phase 5 - Export a note or group as PDF or Word (done). The lock was dropped (Eric: no need).

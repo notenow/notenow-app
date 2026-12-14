@@ -2,6 +2,7 @@
 import { openDialog } from './dialog.js';
 import { esc, toast } from '../util/dom.js';
 import { toWhatsApp } from '../text/whatsapp.js';
+import { exportPdf, exportWord } from '../data/export-doc.js';
 
 // Copy text to the clipboard (works on phones and PCs; falls back to an older method).
 export async function copyText(text) {
@@ -26,6 +27,8 @@ export function openShare(note) {
       <button class="btn" data-a="wa">Open WhatsApp</button>
       <button class="btn" data-a="md">Copy as markdown</button>
     </div>
+    <div class="label" style="margin-top:14px">Save as a file</div>
+    <div class="dlg-actions left"><button class="btn" data-a="pdf">PDF…</button><button class="btn" data-a="word">Word file</button></div>
     <p class="muted small">"Open WhatsApp" lets you pick a chat. If the note is very long, use Copy and paste it yourself.</p>` });
   const box = d.el.querySelector('[data-text]');
   const opt = (k) => d.el.querySelector(`[data-o=${k}]`).checked;
@@ -37,6 +40,8 @@ export function openShare(note) {
     if (!a) return;
     if (a === 'copy') toast((await copyText(box.value)) ? 'Copied. Now paste it in WhatsApp.' : 'Could not copy. Select the text and copy it by hand.', 3500);
     else if (a === 'md') toast((await copyText(note.body)) ? 'Copied the original markdown.' : 'Could not copy.', 3000);
+    else if (a === 'pdf') exportPdf([note]);
+    else if (a === 'word') { await exportWord([note]); toast('Saved. Open it from your downloads.', 3000); }
     else if (a === 'share') { try { await navigator.share({ title: note.title, text: box.value }); } catch (err) { /* cancelled */ } }
     else if (a === 'wa') window.open(`https://wa.me/?text=${encodeURIComponent(box.value)}`, '_blank', 'noopener');
   });
