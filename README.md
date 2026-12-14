@@ -71,6 +71,9 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `ui/bar-tip.js` | Full-text label above a calendar/timeline bar (hover or hold) |
 | `ui/trash-dialog.js` | The Trash box: restore or remove deleted notes |
 | `ui/due-notice.js` | Top-bar button: tasks due today / overdue |
+| `ui/share-in.js` | Turns text/links shared from other apps into a note |
+| `ui/templates-dialog.js` | The Templates box (use, add, edit, delete) |
+| `data/templates.js` | The starter templates and {{date}} filling |
 | `ui/page-bar.js` | Phone bottom bar (menu, page name, +) on Tasks, Calendar, Timeline, Pages |
 | `ui/new-task.js` | The small "New task" box |
 | `ui/folder-dropdown.js` | The list title drop-down: search and jump to a folder |

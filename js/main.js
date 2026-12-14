@@ -2,6 +2,7 @@
 import { loadNotes, listNotes, getNote } from './data/notes.js';
 import { askPersistent } from './data/db.js';
 import { setState } from './state.js';
+import { takeSharedIn } from './ui/share-in.js';
 import { toast } from './util/dom.js';
 import { startApp } from './ui/app.js';
 import { initGoogle } from './google/connect.js';
@@ -14,6 +15,8 @@ async function boot() {
   if (first) setState({ selectedId: first.id });
   const linked = new URLSearchParams(location.search).get('note');   // link from a Google Calendar event
   if (linked && getNote(linked)) setState({ selectedId: linked });
+  const shared = takeSharedIn();         // something was shared to NoteNow from another app
+  if (shared) setState({ selectedId: shared.id, pane: 'editor' });
   startApp();
   initShortcuts();
   askPersistent();                       // ask the browser to keep our data safe

@@ -4,7 +4,7 @@ import { emit, on } from '../util/events.js';
 import { toast, esc } from '../util/dom.js';
 import { askConfirm, askText } from './dialog.js';
 import { openChoiceMenu } from './more-menu.js';
-import { deleteNote, getNote, listNotes, updateNote, restoreNote } from '../data/notes.js';
+import { deleteNote, getNote, listNotes, updateNote, restoreNote, setPinned } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { getSetting } from '../data/settings.js';
 
@@ -24,6 +24,8 @@ function paint() {
   const n = picked.size;
   const count = el.querySelector("[data-selcount]"), del = el.querySelector("[data-seldelete]"), grp = el.querySelector("[data-selgroup]");
   if (grp) grp.disabled = !picked.size;
+  const pin = el.querySelector('[data-selpin]');
+  if (pin) { pin.disabled = !picked.size; pin.textContent = picked.size && [...picked].every((id) => (getNote(id) || {}).pinned) ? 'Unpin' : 'Pin'; }
   if (count) count.textContent = n ? `${n} selected` : 'Tap notes to pick';
   if (del) del.disabled = !n;
 }
@@ -92,6 +94,11 @@ export function initNoteGestures(root, idsFn) {
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-selcancel]')) return exitSelect();
     if (e.target.closest('[data-selall]')) { const ids = getIds(); const all = ids.every((id) => picked.has(id)); picked.clear(); if (!all) ids.forEach((id) => picked.add(id)); return paint(); }
+    if (e.target.closest('[data-selpin]')) {
+      const ids = [...picked]; if (!ids.length) return toast('Pick some notes first.');
+      const pin = ids.some((id) => !(getNote(id) || {}).pinned);        // any not pinned: pin them all, else unpin
+      setPinned(ids, pin); exitSelect(); return toast(pin ? 'Pinned to the top.' : 'Unpinned.');
+    }
     if (e.target.closest('[data-selgroup]')) return groupMenu(e.target.closest('[data-selgroup]'));
     if (e.target.closest('[data-seldelete]')) return void deleteIds([...picked]);
     const del = e.target.closest('[data-del]');

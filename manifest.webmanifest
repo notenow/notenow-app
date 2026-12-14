@@ -6,6 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
+  "share_target": { "action": "./", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } },
   "background_color": "#0e0d0c",
   "theme_color": "#151310",
   "icons": [

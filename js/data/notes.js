@@ -40,7 +40,7 @@ function makeNote(p) {
   const now = Date.now();
   return { id: p.id || uid(), title: p.title || 'Untitled', folder: p.folder || '', body: p.body || '',
     created: p.created || now, updated: p.updated || now, driveId: p.driveId || '', remoteModified: p.remoteModified || '',
-    dirty: p.dirty !== undefined ? p.dirty : true, sample: !!p.sample };
+    dirty: p.dirty !== undefined ? p.dirty : true, sample: !!p.sample, pinned: !!p.pinned };
 }
 // Titles must be different so [[links]] can find the right note.
 export function uniqueTitle(base, exceptId) {
@@ -91,6 +91,14 @@ export function restoreNote(id) {
 export function emptyTrash() { trash = []; db.metaSet('trash', trash); emit('notes', { type: 'trash' }); }
 export function forgetTrashed(id) { trash = trash.filter((x) => x.id !== id); db.metaSet('trash', trash); emit('notes', { type: 'trash' }); }
 
+// Pin or unpin notes (pinned notes stay at the top of the list). Does not change the "edited" time.
+export function setPinned(ids, pinned) {
+  for (const id of ids) {
+    const n = getNote(id); if (!n || !!n.pinned === pinned) continue;
+    n.pinned = pinned; n.dirty = true; saveSoon(id);
+    emit('notes', { type: 'updated', id, patch: { pinned } });
+  }
+}
 export function renameFolder(from, to) {
   for (const n of notes) if ((n.folder || '') === from) updateNote(n.id, { folder: to });
 }

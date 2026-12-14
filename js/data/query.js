@@ -10,7 +10,7 @@ export function filterNotes(notes, filter, search) {
   else if (filter.kind === 'daily') list = list.filter((n) => noteTags(n).includes('daily'));
   const q = (search || '').trim().toLowerCase();
   if (q) list = list.filter((n) => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q));
-  return [...list].sort((a, b) => b.updated - a.updated);
+  return [...list].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updated - a.updated);
 }
 export function folderCounts(notes, extra = []) {
   const map = new Map(extra.map((f) => [f, 0]));

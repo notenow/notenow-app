@@ -12,7 +12,7 @@ import { syncImages, isImageFile } from './image-sync.js';
 const INDEX = '_index.json';
 const fileName = (title) => `${title.replace(/[\\/:*?"<>|]/g, '-').trim() || 'Untitled'}.md`;
 const titleOf = (name) => name.replace(/\.md$/i, '');
-const props = (n) => ({ noteId: n.id, folder: (n.folder || '').slice(0, 80) });
+const props = (n) => ({ noteId: n.id, folder: (n.folder || '').slice(0, 80), pinned: n.pinned ? '1' : '0' });
 
 // askConflict(note, remoteText) must answer 'local' or 'remote'.
 export async function runSync({ askConflict }) {
@@ -39,7 +39,7 @@ export async function runSync({ askConflict }) {
     const title = local && fileName(local.title) === f.name ? local.title : titleOf(f.name);
     const remoteId = f.appProperties && f.appProperties.noteId;
     applySynced({ id: localId || (remoteId && !getNote(remoteId) ? remoteId : undefined), title, folder: (f.appProperties && f.appProperties.folder) || '',
-      body: text, driveId: f.id, remoteModified: f.modifiedTime, updated: Date.parse(f.modifiedTime) || Date.now() });
+      pinned: !!(f.appProperties && f.appProperties.pinned === '1'), body: text, driveId: f.id, remoteModified: f.modifiedTime, updated: Date.parse(f.modifiedTime) || Date.now() });
     stats.pulled++;
   }
 

@@ -178,3 +178,12 @@
 
 /* the searched word in a note card */
 .card-snip mark{background:var(--accent);color:var(--accent-text);border-radius:3px;padding:0 2px}
+
+/* pinned notes */
+.card-pin{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--accent)}
+.card-pin svg{fill:var(--accent)}
+@media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn{padding:0 11px!important}}
+
+/* templates box */
+.tpl-use{flex:1;text-align:left;border:0;background:transparent;color:var(--text-strong);font:inherit;font-weight:600;padding:10px 4px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg-body textarea{width:100%;box-sizing:border-box;background:var(--bg-raised);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:10px;font-size:14px}

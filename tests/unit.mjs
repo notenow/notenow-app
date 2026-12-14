@@ -218,3 +218,16 @@ console.log('photo text tests passed');
   console.log(e ? 'ok   remind at the time (0) kept' : 'FAIL remind 0 ' + T.formatTaskLine(z));
   if (!(a && b && c && d && e)) process.exitCode = 1;
 }
+
+// ---- share into NoteNow, templates
+{
+  const { sharedToNote } = await import('../js/ui/share-in.js');
+  const a = sharedToNote({ title: 'Nice page', text: 'Look at this', url: 'https://example.com/x' });
+  const b = sharedToNote({ text: 'https://www.example.com/page' });
+  const c = sharedToNote({ text: 'Remember the milk\nand eggs' });
+  const ok1 = a.title === 'Nice page' && a.body === 'Look at this\n\nhttps://example.com/x\n';
+  const ok2 = b.title === 'example.com' && b.body === 'https://www.example.com/page\n';
+  const ok3 = c.title === 'Remember the milk';
+  console.log(ok1 && ok2 && ok3 ? 'ok   share-in makes titles and bodies' : 'FAIL share-in ' + JSON.stringify([a, b, c]));
+  if (!(ok1 && ok2 && ok3)) process.exitCode = 1;
+}
