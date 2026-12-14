@@ -57,6 +57,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phone note list: a menu (hamburger) button also sits at the top-left, besides the one in the bottom bar.
 - Phone: Tasks, Calendar, Timeline and Pages get the same bottom bar (menu | page name | +). + adds a task on Tasks and Calendar (into a note called "My tasks"), a note on Timeline and Pages.
 - Calendar and Timeline bars: hover (PC) or hold (touch) shows the full text in a label above the bar.
+- Phase 1: "Undo" after deleting a note, and a Trash (left menu) that keeps deleted notes 30 days on this device, with Restore.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).
@@ -78,3 +79,10 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - The note list can be hidden (button at the top of the list and in the editor toolbar; tablet and PC). Choosing a folder or searching shows it again.
 - Paper-clip button in the editor: Photo or camera (Android offers Camera/Gallery; PC opens the file picker; several at once; pasted pictures too) and Markdown document (.md, inserted into the note). Photos are shrunk to 1600px, stored in the browser, written as ![name](img:ID), copied to Drive as img-ID.jpg, included in the zip backup, shown as a camera line in the WhatsApp copy. Fixed: a title typed just before the note text could flip back to the old title for a moment. Needs testing by Eric: Android camera/gallery choice, real Drive photo sync on two devices.
 - On a paused page the Play button is now called Launch.
+
+## Roadmap (phases)
+- Phase 1 - Safety: Undo after delete, Trash (done). Next: search shows the matching line.
+- Phase 2 - Task life: hide/fade done tasks, quick "move date", repeating tasks.
+- Phase 3 - Reminders: notifications for dated tasks (needs a check on what Android allows for a web app).
+- Phase 4 - Capture and speed: share-to-NoteNow, templates, pinned notes.
+- Phase 5 - Extras: lock (PIN/fingerprint), export a note or group as PDF/Word.

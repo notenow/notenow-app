@@ -9,6 +9,7 @@ import { getSetting, setSetting } from '../data/settings.js';
 import { listNotes, createNote, openDailyNote } from '../data/notes.js';
 import { folderCounts, tagCounts } from '../data/query.js';
 import { icon } from './icons.js';
+import { openTrash } from './trash-dialog.js';
 import { openSettings } from './settings-dialog.js';
 import { askText } from './dialog.js';
 import { closeDrawers } from './layout.js';
@@ -21,6 +22,7 @@ const NAV = [
   { id: 'calendar', label: 'Calendar', icon: 'calendar' },
   { id: 'timeline', label: 'Timeline', icon: 'timeline' },
   { id: 'daily', label: 'Daily note', icon: 'sun' },
+  { id: 'trash', label: 'Trash', icon: 'trash' },
 ];
 
 export function mountLeftPanel(root) {
@@ -135,6 +137,7 @@ async function onClick(e) {
   else if (act === 'settings') { closeDrawers(); openSettings(); }
   else if (act === 'nav') {
     const id = b.dataset.id;
+    if (id === 'trash') { closeDrawers(); return openTrash(); }
     if (id === 'daily') { const n = openDailyNote(); setState({ view: 'notes', filter: { kind: 'daily' }, search: '', selectedId: n.id }); }
     else if (id === 'notes') setState({ view: 'notes', filter: { kind: 'all' }, search: '' });
     else setState({ view: id });

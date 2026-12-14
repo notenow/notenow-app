@@ -13,9 +13,15 @@ export function debounce(fn, ms) {
 export function uid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
-export function toast(msg, ms = 2600) {
+// action = {label, run} adds a button to the message (used for Undo)
+export function toast(msg, ms = 2600, action) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.hidden = false;
+  if (action) {
+    const b = document.createElement('button'); b.className = 'toast-btn'; b.textContent = action.label;
+    b.onclick = () => { el.hidden = true; clearTimeout(toast.t); action.run(); };
+    el.appendChild(b);
+  }
   clearTimeout(toast.t);
   toast.t = setTimeout(() => { el.hidden = true; }, ms);
 }

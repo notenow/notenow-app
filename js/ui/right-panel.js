@@ -2,9 +2,9 @@
 // In calendar views it shows the selected day (that part lives in day-panel.js).
 import { state, setState } from '../state.js';
 import { on } from '../util/events.js';
-import { esc } from '../util/dom.js';
+import { esc, toast } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
-import { getNote, listNotes, updateNote, deleteNote } from '../data/notes.js';
+import { getNote, listNotes, updateNote, deleteNote, restoreNote } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { extractOutline } from '../text/outline.js';
 import { followLink } from './back-button.js';
@@ -79,6 +79,7 @@ async function onClick(e) {
     const n = getNote(state.selectedId);
     if (n && await askConfirm(`Delete "${n.title}"? It will also move to the Drive trash after the next sync.`, 'Delete', true)) {
       deleteNote(n.id);
+      toast('Note deleted.', 6000, { label: 'Undo', run: () => { const r = restoreNote(n.id); r && setState({ selectedId: r.id }); } });
       const next = listNotes().sort((x, y) => y.updated - x.updated)[0];
       setState({ selectedId: next ? next.id : null });
     }

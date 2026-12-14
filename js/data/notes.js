@@ -8,12 +8,15 @@ import { getSetting, setSetting } from './settings.js';
 import { sampleNotes } from './sample-notes.js';
 
 let notes = [];
+let trash = [];          // deleted notes kept on this device for 30 days: [{...note, deletedAt}]
 let tombstones = [];     // Drive files to delete at the next sync: [{driveId}]
+const TRASH_DAYS = 30;
 const pending = new Set(); // ids waiting to be written to storage
 
 export async function loadNotes() {
   notes = await db.allNotes();
   tombstones = (await db.metaGet('tombstones')) || [];
+  trash = ((await db.metaGet('trash')) || []).filter((t) => Date.now() - t.deletedAt < TRASH_DAYS * 864e5);
   if (!notes.length && !getSetting('samplesLoaded')) await loadSamples();
   emit('notes', { type: 'loaded' });
 }
@@ -67,10 +70,27 @@ export function deleteNote(id) {
   const n = getNote(id);
   if (!n) return;
   notes = notes.filter((x) => x.id !== id);
+  if (!n.sample) { trash.push({ ...n, deletedAt: Date.now() }); db.metaSet('trash', trash); }
   if (n.driveId) { tombstones.push({ driveId: n.driveId }); db.metaSet('tombstones', tombstones); }
   db.deleteNote(id);
   emit('notes', { type: 'deleted', id });
 }
+// ---- trash (this device only, 30 days) ----
+export const listTrash = () => trash;
+// Puts a deleted note back. It is uploaded again as a new file at the next sync.
+export function restoreNote(id) {
+  const t = trash.find((x) => x.id === id);
+  if (!t) return null;
+  trash = trash.filter((x) => x.id !== id); db.metaSet('trash', trash);
+  const { deletedAt, ...rest } = t;
+  const note = makeNote({ ...rest, title: uniqueTitle(rest.title), driveId: '', remoteModified: '', dirty: true });
+  notes.push(note); saveSoon(note.id); saveNow();
+  emit('notes', { type: 'created', id: note.id });
+  return note;
+}
+export function emptyTrash() { trash = []; db.metaSet('trash', trash); emit('notes', { type: 'trash' }); }
+export function forgetTrashed(id) { trash = trash.filter((x) => x.id !== id); db.metaSet('trash', trash); emit('notes', { type: 'trash' }); }
+
 export function renameFolder(from, to) {
   for (const n of notes) if ((n.folder || '') === from) updateNote(n.id, { folder: to });
 }

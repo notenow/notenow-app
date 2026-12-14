@@ -4,7 +4,7 @@ import { emit, on } from '../util/events.js';
 import { toast, esc } from '../util/dom.js';
 import { askConfirm, askText } from './dialog.js';
 import { openChoiceMenu } from './more-menu.js';
-import { deleteNote, getNote, listNotes, updateNote } from '../data/notes.js';
+import { deleteNote, getNote, listNotes, updateNote, restoreNote } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { getSetting } from '../data/settings.js';
 
@@ -67,7 +67,7 @@ async function deleteIds(ids) {
   ids.forEach((id) => deleteNote(id));
   exitSelect();
   if (open) setState({ selectedId: null });
-  toast(ids.length === 1 ? 'Note deleted.' : `${ids.length} notes deleted.`);
+  toast(ids.length === 1 ? 'Note deleted.' : `${ids.length} notes deleted.`, 6000, { label: 'Undo', run: () => { ids.forEach((id) => restoreNote(id)); } });
 }
 
 // Put the picked notes into a group (a folder in the left menu), an existing one or a new one.
