@@ -2,13 +2,14 @@
 import { state, setState } from '../state.js';
 import { on } from '../util/events.js';
 import { esc } from '../util/dom.js';
-import { today, addDays, rangeLabel } from '../util/dates.js';
+import { today, addDays, rangeLabel, startOfWeek } from '../util/dates.js';
 import { taskItems, undatedTasks } from '../calendar/items.js';
 import { getNote, updateNote } from '../data/notes.js';
-import { toggleTaskInBody } from '../text/tasks.js';
+import { toggleTaskInBody, moveTaskInBody } from '../text/tasks.js';
 import { openTaskEditor } from './task-editor.js';
 import { icon } from './icons.js';
 import { openDrawer } from './layout.js';
+import { openChoiceMenu } from './more-menu.js';
 
 let el, bound = false, showDone = false;
 export function mountTasksView(root) {
@@ -32,8 +33,9 @@ function groups() {
 }
 function row(x) {
   return `<div class="tv-row"><input type="checkbox" data-toggle="${esc(x.key)}"${x.done ? ' checked' : ''} aria-label="Done">
-    <div class="tv-main"><button class="dp-title${x.done ? ' done' : ''}" data-open="${x.noteId}" data-line="${x.line}">${esc(x.title)}</button><span class="muted">${esc(x.noteTitle)}</span></div>
+    <div class="tv-main"><button class="dp-title${x.done ? ' done' : ''}" data-open="${x.noteId}" data-line="${x.line}">${esc(x.title)}</button><span class="muted">${esc(x.noteTitle)}${x.repeat ? ` · ↻ ${x.repeat}` : ''}</span></div>
     <button class="chip small-chip" data-edit="${esc(x.key)}">${x.start ? esc(rangeLabel(x.start, x.due)) : '+ date'}</button>
+    ${x.done ? '' : `<button class="chip small-chip" data-move="${esc(x.key)}" aria-label="Move to another day" title="Move to another day">Move ▾</button>`}
     <span class="task-cal">${x.cal ? (x.eventId ? 'On calendar' : 'Waiting') : ''}</span></div>`;
 }
 function render() {
@@ -53,5 +55,16 @@ function onClick(e) {
   if (b.dataset.act === 'drawer-left') return openDrawer('left');
   if (b.dataset.act === 'done') { showDone = !showDone; return render(); }
   if (b.dataset.open) return setState({ view: 'notes', selectedId: b.dataset.open, preview: false });
+  if (b.dataset.move) {
+    const x = find(b.dataset.move); if (!x) return;
+    const t = today(), go = (d) => { const n = getNote(x.noteId); n && updateNote(n.id, { body: moveTaskInBody(n.body, x.line, d) }); };
+    return openChoiceMenu(b, [
+      { label: 'Today', run: () => go(t) },
+      { label: 'Tomorrow', run: () => go(addDays(t, 1)) },
+      { label: 'Next Monday', run: () => go(addDays(startOfWeek(t), 7)) },
+      { label: 'In one week', run: () => go(addDays(t, 7)) },
+      { label: 'Pick a date…', run: () => openTaskEditor({ noteId: x.noteId, line: x.line }) },
+    ]);
+  }
   if (b.dataset.edit) { const x = find(b.dataset.edit); x && openTaskEditor({ noteId: x.noteId, line: x.line }); }
 }

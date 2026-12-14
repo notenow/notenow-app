@@ -12,7 +12,7 @@ export function taskItems() {
     for (const t of extractTasks(n)) {
       if (!t.start) continue;
       out.push({ key: `${n.id}:${t.line}`, kind: 'task', noteId: n.id, noteTitle: n.title, line: t.line, title: t.text || '(no title)',
-        start: t.start, due: t.due || t.start, done: t.done, cal: t.cal, eventId: t.eventId, folder: n.folder || '' });
+        start: t.start, due: t.due || t.start, done: t.done, repeat: t.repeat, cal: t.cal, eventId: t.eventId, folder: n.folder || '' });
     }
   }
   return out;
@@ -20,7 +20,7 @@ export function taskItems() {
 // Tasks with no date at all (shown in the Tasks screen).
 export function undatedTasks() {
   const out = [];
-  for (const n of listNotes()) for (const t of extractTasks(n)) if (!t.start) out.push({ key: `${n.id}:${t.line}`, kind: 'task', noteId: n.id, noteTitle: n.title, line: t.line, title: t.text || '(no title)', done: t.done, folder: n.folder || '', start: '', due: '' });
+  for (const n of listNotes()) for (const t of extractTasks(n)) if (!t.start) out.push({ key: `${n.id}:${t.line}`, kind: 'task', noteId: n.id, noteTitle: n.title, line: t.line, title: t.text || '(no title)', done: t.done, repeat: t.repeat, folder: n.folder || '', start: '', due: '' });
   return out;
 }
 

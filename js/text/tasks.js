@@ -3,10 +3,13 @@
 //   - [ ] Set the budget @2026-12-14..2026-12-18   (start..due)
 //   - [ ] Review results @2026-12-18 +cal           (also on Google Calendar)
 //   - [ ] Review results @2026-12-18 +cal:abc123    (+cal with the calendar event id)
-import { isYmd } from '../util/dates.js';
+//   - [ ] Pay rent @2026-12-01 ~monthly             (repeats: ticking it adds the next one; daily/weekly/monthly/yearly)
+import { isYmd, addDays, addMonths, daysBetween, today } from '../util/dates.js';
 
 const LINE_RE = /^(\s*)([-*+])\s+\[([ xX])\]\s?(.*)$/;
 const DATE_RE = /(?:^|\s)@(\d{4}-\d{2}-\d{2})(?:\.\.(\d{4}-\d{2}-\d{2}))?(?=\s|$)/;
+const REPEAT_RE = /(?:^|\s)~(daily|weekly|monthly|yearly)(?=\s|$)/;
+export const REPEATS = ['daily', 'weekly', 'monthly', 'yearly'];
 const CAL_RE = /(?:^|\s)\+cal(?::([A-Za-z0-9_-]+))?(?=\s|$)/;
 
 export function isTaskLine(line) { return LINE_RE.test(line); }
@@ -23,15 +26,19 @@ export function parseTaskLine(line) {
     else { start = d[1]; due = d[1]; }
     rest = rest.replace(DATE_RE, ' ');
   }
+  let repeat = '';
+  const r = REPEAT_RE.exec(rest);
+  if (r) { repeat = r[1]; rest = rest.replace(REPEAT_RE, ' '); }
   const c = CAL_RE.exec(rest);
   if (c) { cal = true; eventId = c[1] || ''; rest = rest.replace(CAL_RE, ' '); }
-  return { indent: m[1], marker: m[2], done: m[3] !== ' ', text: rest.replace(/\s+/g, ' ').trim(), start, due, cal, eventId };
+  return { indent: m[1], marker: m[2], done: m[3] !== ' ', text: rest.replace(/\s+/g, ' ').trim(), start, due, repeat, cal, eventId };
 }
 
 // Build the line back from a task object.
 export function formatTaskLine(t) {
   let s = `${t.indent || ''}${t.marker || '-'} [${t.done ? 'x' : ' '}] ${t.text}`;
   if (t.start) s += t.due && t.due !== t.start ? ` @${t.start}..${t.due}` : ` @${t.start}`;
+  if (t.repeat) s += ` ~${t.repeat}`;
   if (t.cal) s += t.eventId ? ` +cal:${t.eventId}` : ' +cal';
   return s;
 }
@@ -61,6 +68,30 @@ export function toggleTaskInBody(body, lineNo) {
   const t = parseTaskLine(lines[lineNo] || '');
   if (!t) return body;
   t.done = !t.done;
+  lines[lineNo] = formatTaskLine(t);
+  if (t.done && t.repeat) lines.splice(lineNo + 1, 0, formatTaskLine(nextRepeat(t)));   // a repeating task: add the next one below
+  return lines.join('\n');
+}
+
+// The next copy of a repeating task: not done, dates moved on (past today if it was finished late).
+export function nextRepeat(t) {
+  const step = (d) => t.repeat === 'daily' ? addDays(d, 1) : t.repeat === 'weekly' ? addDays(d, 7) : t.repeat === 'monthly' ? addMonths(d, 1) : addMonths(d, 12);
+  const next = { ...t, done: false, eventId: '' };
+  if (!t.start) return next;
+  const len = daysBetween(t.start, t.due || t.start);
+  let s = step(t.start), n = 0;
+  while (s < today() && n++ < 800) s = step(s);
+  next.start = s; next.due = addDays(s, len);
+  return next;
+}
+
+// Move a task so it starts on newStart; a range keeps its length.
+export function moveTaskInBody(body, lineNo, newStart) {
+  const lines = body.split('\n');
+  const t = parseTaskLine(lines[lineNo] || '');
+  if (!t) return body;
+  const len = t.start ? daysBetween(t.start, t.due || t.start) : 0;
+  t.start = newStart; t.due = addDays(newStart, len);
   lines[lineNo] = formatTaskLine(t);
   return lines.join('\n');
 }

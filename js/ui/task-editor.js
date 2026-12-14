@@ -3,7 +3,7 @@
 import { openDialog } from './dialog.js';
 import { esc } from '../util/dom.js';
 import { getNote, updateNote } from '../data/notes.js';
-import { parseTaskLine, formatTaskLine } from '../text/tasks.js';
+import { parseTaskLine, formatTaskLine, REPEATS } from '../text/tasks.js';
 import { isYmd } from '../util/dates.js';
 import { getSetting } from '../data/settings.js';
 import { emit } from '../util/events.js';
@@ -18,6 +18,7 @@ export function openTaskEditor(ref) {
     <label class="field"><span>Task</span><input type="text" data-f="text" value="${esc(t.text)}"></label>
     <div class="row2"><label class="field"><span>Start date</span><input type="date" data-f="start" value="${esc(t.start)}"></label>
     <label class="field"><span>Due date</span><input type="date" data-f="due" value="${esc(t.due && t.due !== t.start ? t.due : '')}"></label></div>
+    <label class="field"><span>Repeat</span><select data-f="repeat"><option value="">Does not repeat</option>${REPEATS.map((r) => `<option value="${r}"${t.repeat === r ? ' selected' : ''}>${r[0].toUpperCase() + r.slice(1)}</option>`).join('')}</select></label>
     <label class="check"><input type="checkbox" data-f="cal"${t.cal ? ' checked' : ''}> Add to calendar</label>
     <p class="muted small" data-hint></p>
     <div class="dlg-actions"><button class="btn" data-a="clear">Remove dates</button><span style="flex:1"></span><button class="btn" data-a="cancel">Cancel</button><button class="btn primary" data-a="save">Save</button></div>` });
@@ -43,13 +44,13 @@ export function openTaskEditor(ref) {
   d.el.addEventListener('click', (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'cancel') d.close();
-    else if (a === 'clear') { write({ ...t, start: '', due: '', cal: false, eventId: '' }); d.close(); }
+    else if (a === 'clear') { write({ ...t, start: '', due: '', repeat: '', cal: false, eventId: '' }); d.close(); }
     else if (a === 'save') {
       let start = f('start').value, due = f('due').value;
       if (!isYmd(start)) { start = ''; due = ''; }
       if (start && (!isYmd(due) || due < start)) due = start;
       const cal = !!start && f('cal').checked;
-      write({ ...t, text: f('text').value.trim() || t.text, start, due, cal, eventId: cal ? t.eventId : '' });
+      write({ ...t, text: f('text').value.trim() || t.text, start, due, repeat: f('repeat').value, cal, eventId: cal ? t.eventId : '' });
       d.close();
     }
   });

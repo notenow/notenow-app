@@ -9,6 +9,13 @@ export function parseYmd(s) { const [y, m, d] = s.split('-').map(Number); return
 export function today() { return ymd(new Date()); }
 export function addDays(s, n) { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
 export function daysBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+// months can have different lengths: 31 Jan + 1 month = 28/29 Feb
+export function addMonths(s, n) {
+  const d = parseYmd(s), day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+  return ymd(d);
+}
 export function isYmd(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
 // Week starts on Monday (see DECISIONS.md).
 export function startOfWeek(s) { const d = parseYmd(s); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return ymd(d); }

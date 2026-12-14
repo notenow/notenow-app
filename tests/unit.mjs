@@ -163,3 +163,27 @@ console.log('photo text tests passed');
   console.log(matchSnippet('nothing here', 'zzz') === null ? 'ok   no snippet when absent' : 'FAIL no snippet when absent');
   if (!(m && m.hit === 'Brown')) process.exitCode = 1;
 }
+
+// ---- repeating tasks and moving tasks
+{
+  const T = await import('../js/text/tasks.js');
+  const D = await import('../js/util/dates.js');
+  const t = T.parseTaskLine('- [ ] Pay rent @2099-01-31 ~monthly +cal');
+  const a = t.repeat === 'monthly' && t.start === '2099-01-31' && T.formatTaskLine(t) === '- [ ] Pay rent @2099-01-31 ~monthly +cal';
+  console.log(a ? 'ok   repeat parses and formats' : 'FAIL repeat parses and formats ' + T.formatTaskLine(t));
+  const out = T.toggleTaskInBody('- [ ] Pay rent @2099-01-31 ~monthly', 0).split('\n');
+  const b = out[0] === '- [x] Pay rent @2099-01-31 ~monthly' && out[1] === '- [ ] Pay rent @2099-02-28 ~monthly';
+  console.log(b ? 'ok   ticking a repeating task adds the next one' : 'FAIL ticking repeat ' + out.join(' | '));
+  const w = T.toggleTaskInBody('- [ ] Gym @2099-03-01..2099-03-02 ~weekly', 0).split('\n')[1];
+  const c = w === '- [ ] Gym @2099-03-08..2099-03-09 ~weekly';
+  console.log(c ? 'ok   a range keeps its length' : 'FAIL range repeat ' + w);
+  const un = T.toggleTaskInBody('- [x] Gym ~weekly', 0);
+  const d = un === '- [ ] Gym ~weekly';
+  console.log(d ? 'ok   un-ticking adds nothing' : 'FAIL untick ' + un);
+  const mv = T.moveTaskInBody('- [ ] A @2099-05-01..2099-05-03', 0, '2099-06-10');
+  const e = mv === '- [ ] A @2099-06-10..2099-06-12';
+  console.log(e ? 'ok   move keeps range length' : 'FAIL move ' + mv);
+  const f = D.addMonths('2099-01-31', 1) === '2099-02-28';
+  console.log(f ? 'ok   add months clamps' : 'FAIL addMonths');
+  if (!(a && b && c && d && e && f)) process.exitCode = 1;
+}
