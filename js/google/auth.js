@@ -43,13 +43,14 @@ export async function requestToken(interactive) {
 export const signInInteractive = () => requestToken(true);
 
 // Returns a usable token. interactive=false: only quietly, else throws {code:'needs-signin'}.
-// interactive=true: tries quietly first, then shows Google's pop-up.
+// interactive=true: goes straight to Google's pop-up. (A quiet try first would use up the tap, and the browser
+// would then refuse to open the pop-up: "popup_failed_to_open".)
 export async function getToken(interactive = false) {
   if (hasValidToken()) return accessToken;
+  if (interactive) return requestToken(true);
   try { return await requestToken(false); }
   catch (e) {
-    if (!interactive) { const err = new Error('Please sign in to Google again.'); err.code = 'needs-signin'; throw err; }
-    return requestToken(true);
+    const err = new Error('Please sign in to Google again.'); err.code = 'needs-signin'; throw err;
   }
 }
 

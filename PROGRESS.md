@@ -68,6 +68,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Phase 5: Share box > "Save as a file": PDF (opens the print box, choose Save as PDF) or Word file (.doc). Pick several notes > Group menu > "Save these as one PDF / Word file". Pictures, tables and ticked tasks come along.
 - Picking bar on the note list now uses icons (cancel, pick all, pin, group, save as PDF/Word, delete) with names on hover / hold. The PDF/Word choices have their own icon.
 - Sync fix: if Google refuses the sign-in key (401) the app now gets a new one by itself and tries again, instead of showing "Sync failed" until you sign out and in. The failure message now also says why (for example "Google Drive said 403").
+- Sync fix 2 ("popup_failed_to_open"): pressing Sync now with an expired key used to try a quiet renewal first, which used up the tap so the browser then refused to open Google's pop-up. Now it opens the pop-up straight away.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

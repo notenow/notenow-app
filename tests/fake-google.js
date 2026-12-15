@@ -10,7 +10,12 @@ exports.install = async function install(context) {
 
   // pretend sign-in script
   await context.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body:
-    `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:(o)=>setTimeout(()=>c.callback({access_token:'fake-token',expires_in:3600}),5)}),revoke:(t,cb)=>cb&&cb()}}};` }));
+    `window.__gsiPrompts=[];var act=!!(navigator.userActivation&&navigator.userActivation.isActive);document.addEventListener('click',function(){act=true},true);
+window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:(o)=>{window.__gsiPrompts.push(o.prompt);var had=act;act=false;
+/* like a real browser: a pop-up needs a fresh tap, and a quiet try uses the tap up. window.__quietFails makes quiet tries fail. */
+if(o.prompt==='none'&&window.__quietFails){setTimeout(()=>c.error_callback({type:'popup_closed'}),5);return;}
+if(o.prompt!=='none'&&!had){setTimeout(()=>c.error_callback({type:'popup_failed_to_open'}),5);return;}
+setTimeout(()=>c.callback({access_token:'fake-token',expires_in:3600}),5);}}),revoke:(t,cb)=>cb&&cb()}}};` }));
 
   await context.route('https://www.googleapis.com/**', async (route) => {
     const req = route.request(), url = new URL(req.url()), p = url.pathname, m = req.method();
