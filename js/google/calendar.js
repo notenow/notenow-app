@@ -1,14 +1,13 @@
 // calendar.js - talks to Google Calendar (events only). Needs testing by Eric with real Google.
 // Events made by NoteNow hold just a link back to the note, never the task's notes.
-import { getToken } from './auth.js';
+import { authedFetch } from './auth.js';
 import { GOOGLE, APP_URL } from '../config.js';
 import { addDays } from '../util/dates.js';
 
 const BASE = `https://www.googleapis.com/calendar/v3/calendars/${GOOGLE.calendarId}/events`;
 
 async function call(url, opts = {}) {
-  const token = await getToken(false);
-  const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } });
+  const res = await authedFetch(url, { ...opts, headers: { ...(opts.headers || {}), 'Content-Type': 'application/json' } });
   if (!res.ok && res.status !== 404 && res.status !== 410) { const e = new Error(`Google Calendar said ${res.status}`); e.status = res.status; throw e; }
   return res;
 }

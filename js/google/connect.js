@@ -51,8 +51,8 @@ export async function syncNow(manual = false, allowQuiet = false) {
     status('ok', `Synced just now`);
     if (manual) toast(`Synced: ${r.pushed} sent, ${r.pulled} received${r.conflicts ? `, ${r.conflicts} to check` : ''}`);
   } catch (e) {
-    if (e.code === 'needs-signin') status('idle', 'Tap to sign in again');
-    else { status('error', 'Sync failed. Will retry.'); if (manual) toast(`Sync problem: ${e.message}`); console.warn('sync failed', e); }
+    if (e.code === 'needs-signin' || e.status === 401) status('idle', 'Tap to sign in again');
+    else { status('error', `Sync failed${e.message ? ` (${String(e.message).slice(0, 60)})` : ''}. Will retry.`); if (manual) toast(`Sync problem: ${e.message}`); console.warn('sync failed', e); }
   } finally { running = false; syncing.on = false; emit('notes', { type: 'syncdone' }); }
 }
 

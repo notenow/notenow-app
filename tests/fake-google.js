@@ -3,6 +3,7 @@
 exports.install = async function install(context) {
   const drive = { files: new Map(), folderId: null, tick: 0, calls: [] };   // id -> {id,name,mime,content,appProperties,modifiedTime,trashed,parents}
   const cal = { events: new Map(), calls: [] };
+  const flags = { reject401: 0 };            // set to N to make the next N Google calls say "401: token no good"
   let n = 0;
   const now = () => new Date(Date.UTC(2026, 11, 11, 12, 0, ++drive.tick)).toISOString();
   const json = (route, obj, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(obj) });
@@ -14,6 +15,7 @@ exports.install = async function install(context) {
   await context.route('https://www.googleapis.com/**', async (route) => {
     const req = route.request(), url = new URL(req.url()), p = url.pathname, m = req.method();
     if (!(req.headers().authorization || '').startsWith('Bearer ')) return json(route, { error: 'no token' }, 401);
+    if (flags.reject401 > 0) { flags.reject401--; return json(route, { error: 'token expired' }, 401); }
     // ---- Drive ----
     if (p === '/drive/v3/about') return json(route, { user: { emailAddress: 'tester@example.com' } });
     if (p === '/drive/v3/files' && m === 'GET') {
@@ -54,5 +56,5 @@ exports.install = async function install(context) {
     }
     return json(route, { error: 'unhandled ' + m + ' ' + p }, 400);
   });
-  return { drive, cal };
+  return { drive, cal, flags };
 };

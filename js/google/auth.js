@@ -53,6 +53,15 @@ export async function getToken(interactive = false) {
   }
 }
 
+// fetch() with the Google token added. If Google says the token is no good (401: it ran out or was cancelled),
+// throw it away, get a new one quietly and try once more, instead of failing until you sign out and in.
+export async function authedFetch(url, opts = {}, interactive = false) {
+  const go = async () => fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${await getToken(interactive)}` } });
+  let res = await go();
+  if (res.status === 401) { accessToken = ''; expiresAt = 0; res = await go(); }
+  return res;
+}
+
 export function revoke() {
   const t = accessToken;
   accessToken = ''; expiresAt = 0;

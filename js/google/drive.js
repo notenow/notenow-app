@@ -1,14 +1,13 @@
 // drive.js - talks to Google Drive. Only files this app created are visible (drive.file permission).
 // Needs testing by Eric with real Google.
-import { getToken } from './auth.js';
+import { authedFetch } from './auth.js';
 import { GOOGLE } from '../config.js';
 
 const API = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3';
 
 async function call(url, opts = {}, interactive = false) {
-  const token = await getToken(interactive);
-  const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${token}` } });
+  const res = await authedFetch(url, opts, interactive);
   if (!res.ok) { const err = new Error(`Google Drive said ${res.status}`); err.status = res.status; err.body = await res.text().catch(() => ''); throw err; }
   return res;
 }
