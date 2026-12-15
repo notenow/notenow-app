@@ -153,6 +153,10 @@
 }
 .attach-menu{max-height:60vh;overflow:auto}
 .nl-selbar .btn:disabled{opacity:.4}
+.nl-selbar .btn.ibtn{width:var(--tap);padding:0;justify-content:center;flex:none}
+.nl-selbar .btn.ibtn.on{background:var(--accent-soft);border-color:var(--accent)}
+.nl-selbar .btn.ibtn.on svg{fill:var(--accent);stroke:var(--accent)}
+.nl-selbar .btn.ibtn svg{pointer-events:none}
 @media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn{padding:0 12px}.nl-selcount{font-size:13px}}
 
 /* ---- title of the note list = a drop-down of folders ---- */
@@ -182,7 +186,7 @@
 /* pinned notes */
 .card-pin{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--accent)}
 .card-pin svg{fill:var(--accent)}
-@media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn{padding:0 11px!important}}
+@media (max-width:699px){.nl-selbar{gap:6px}.nl-selbar .btn.ibtn{width:46px;padding:0!important}}
 
 /* templates box */
 .tpl-use{flex:1;text-align:left;border:0;background:transparent;color:var(--text-strong);font:inherit;font-weight:600;padding:10px 4px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

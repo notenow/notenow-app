@@ -1,4 +1,4 @@
-// bar-tip.js - shows the full text of a calendar/timeline bar in a small label above it.
+// bar-tip.js - shows the full text of a calendar/timeline bar (or the name of a picking-bar icon) in a small label above it.
 // PC: hover. Touch: hold the bar for half a second (a normal tap still works as before).
 let tip, timer, startX = 0, startY = 0, swallow = false, hideTimer;
 
@@ -20,7 +20,7 @@ function show(bar) {
 function hide() { clearTimeout(hideTimer); if (tip) { tip.remove(); tip = null; } }
 
 export function initBarTip() {
-  const barOf = (e) => e.target.closest && e.target.closest('.bar, .cal-grid .more') && e.target.closest('.bar');
+  const barOf = (e) => e.target.closest && e.target.closest('.bar, .nl-selbar .ibtn');
   document.addEventListener('mouseover', (e) => { const b = barOf(e); if (b) show(b); });
   document.addEventListener('mouseout', (e) => { if (barOf(e)) hide(); });
   document.addEventListener('touchstart', (e) => {

@@ -1,5 +1,7 @@
 // icons.js - all small line icons in one place. icon('name') gives an SVG string.
 const P = {
+  checkAll: '<rect x="3.5" y="4.5" width="12" height="12" rx="2.5"/><path d="m6.5 10.5 2 2 3.5-4M18.5 8.5v8a3 3 0 0 1-3 3h-8"/>',
+  fileDown: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/>',
   pin: '<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v6"/>',
   template: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M9.5 9.5V20"/>',
   note: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',

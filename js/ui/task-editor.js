@@ -3,11 +3,12 @@
 import { openDialog } from './dialog.js';
 import { esc } from '../util/dom.js';
 import { getNote, updateNote } from '../data/notes.js';
-import { parseTaskLine, formatTaskLine, REPEATS } from '../text/tasks.js';
+import { parseTaskLine, formatTaskLine, REPEATS, cleanGroup } from '../text/tasks.js';
 import { isYmd } from '../util/dates.js';
 import { getSetting } from '../data/settings.js';
 import { emit } from '../util/events.js';
 import { remindOptions } from './remind-options.js';
+import { taskGroupNames } from '../calendar/items.js';
 
 // ref = {noteId, line}
 export function openTaskEditor(ref) {
@@ -21,6 +22,8 @@ export function openTaskEditor(ref) {
     <label class="field"><span>Due date</span><input type="date" data-f="due" value="${esc(t.due && t.due !== t.start ? t.due : '')}"></label></div>
     <div class="row2"><label class="field"><span>Time (optional)</span><input type="time" data-f="time" value="${esc(t.time)}"></label>
     <label class="field"><span>Remind me</span><select data-f="remind">${remindOptions(!!t.time, t.remind)}</select></label></div>
+    <label class="field"><span>Campaign or event (optional)</span><input type="text" data-f="group" list="tg-names" maxlength="40" placeholder="For example: Shopee Dec" value="${esc(t.group)}" autocomplete="off"></label>
+    <datalist id="tg-names">${taskGroupNames().map((g) => `<option value="${esc(g)}">`).join('')}</datalist>
     <label class="field"><span>Repeat</span><select data-f="repeat"><option value="">Does not repeat</option>${REPEATS.map((r) => `<option value="${r}"${t.repeat === r ? ' selected' : ''}>${r[0].toUpperCase() + r.slice(1)}</option>`).join('')}</select></label>
     <label class="check"><input type="checkbox" data-f="cal"${t.cal ? ' checked' : ''}> Add to calendar</label>
     <p class="muted small" data-hint></p>
@@ -62,7 +65,7 @@ export function openTaskEditor(ref) {
       if (!isYmd(start)) { start = ''; due = ''; }
       if (start && (!isYmd(due) || due < start)) due = start;
       const cal = !!start && (f('cal').checked || f('remind').value !== '');
-      write({ ...t, text: f('text').value.trim() || t.text, start, due, time: start ? f('time').value : '', remind: start ? f('remind').value : '', repeat: f('repeat').value, cal, eventId: cal ? t.eventId : '' });
+      write({ ...t, text: f('text').value.trim() || t.text, start, due, time: start ? f('time').value : '', remind: start ? f('remind').value : '', repeat: f('repeat').value, group: cleanGroup(f('group').value), cal, eventId: cal ? t.eventId : '' });
       d.close();
     }
   });

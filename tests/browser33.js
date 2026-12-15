@@ -29,6 +29,15 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
     return doc;
   });
   ok(printed.includes('Print me') && printed.includes('hello world'), 'PDF route opens the print box with the note');
+  // picking bar: icon buttons, export menu
+  await p.evaluate(() => document.querySelectorAll('#dialogs [data-close]').forEach((b) => b.click())); await p.waitForTimeout(200);
+  await p.locator('.card').nth(1).click({ button: 'right' }); await p.waitForTimeout(200);
+  ok((await p.locator('.nl-selbar [data-selcancel]').textContent()).trim() === '' && await p.locator('.nl-selbar svg').count() >= 6, 'picking bar buttons are icons');
+  await p.click('[data-selexport]'); await p.waitForSelector('.attach-menu');
+  ok((await p.locator('.attach-menu .pop-item').allTextContents()).some((t) => /PDF/.test(t)) && (await p.locator('.attach-menu .pop-item').allTextContents()).some((t) => /Word/.test(t)), 'export icon opens PDF / Word choices');
+  await p.click('[data-selcount]');
+  await p.hover('[data-selpin]'); await p.waitForTimeout(200);
+  ok((await p.locator('.bar-tip').textContent()).includes('Pin'), 'hovering an icon shows its name');
   ok(errors.length === 0, 'no page errors ' + errors.join(';'));
   await b.close(); process.exit(failed ? 1 : 0);
 })();
