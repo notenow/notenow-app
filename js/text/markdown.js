@@ -43,6 +43,13 @@ function blocks(lines, base, opts) {
         items.push({ indent: mm[1].replace(/\t/g, '    ').length, ordered: /\d/.test(mm[2]), raw: lines[i], text: mm[3], line: base + i });
         i++;
       }
+      // a checkbox with no text, then the text as a paragraph below it (common in pasted lists): show the text beside the box
+      const last = items[items.length - 1], lt = parseTaskLine(last.raw);
+      if (lt && !lt.text) {
+        let j = i; while (j < lines.length && !lines[j].trim()) j++;
+        const buf = []; while (j < lines.length && lines[j].trim() && !BLOCK_START.test(lines[j]) && !(buf.length === 0 && /^\s*\|/.test(lines[j]))) buf.push(lines[j++].trim());
+        if (buf.length) { last.raw = `${last.raw.replace(/\s+$/, '')} ${buf.join(' ')}`; i = j; }
+      }
       html += renderList(items, opts);
     } else if (line.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) { // table
       const head = cells(line); i += 2;

@@ -231,3 +231,20 @@ console.log('photo text tests passed');
   console.log(ok1 && ok2 && ok3 ? 'ok   share-in makes titles and bodies' : 'FAIL share-in ' + JSON.stringify([a, b, c]));
   if (!(ok1 && ok2 && ok3)) process.exitCode = 1;
 }
+
+// ---- checkbox with its text on the next line
+{
+  const { tidyChecklists } = await import('../js/text/lists.js');
+  const { renderMarkdown } = await import('../js/text/markdown.js');
+  const src = '- [x]\n\nExclusive **offer**, 30% off\n\n- [ ]\nSecond\nline\n\n## Next\n- [ ]\n- [ ] real';
+  const t = tidyChecklists(src);
+  const a = t.changed === 2 && t.body === '- [x] Exclusive **offer**, 30% off\n\n- [ ] Second line\n\n## Next\n- [ ]\n- [ ] real';
+  console.log(a ? 'ok   tidy checklists joins text onto its box' : 'FAIL tidy ' + JSON.stringify(t));
+  const h = renderMarkdown('- [x]\n\nExclusive text here\n\nplain paragraph');
+  const b = /<span class="task-text">Exclusive text here<\/span>/.test(h) && h.includes('<p>plain paragraph</p>');
+  console.log(b ? 'ok   preview puts the text beside the box' : 'FAIL preview ' + h);
+  const h2 = renderMarkdown('- [ ]\n- [ ] real');
+  const c = !h2.includes('real</span></label></li>') || h2.includes('<span class="task-text"></span>');
+  console.log(c ? 'ok   an empty box followed by another item is left alone' : 'FAIL left alone ' + h2);
+  if (!(a && b && c)) process.exitCode = 1;
+}

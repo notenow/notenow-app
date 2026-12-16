@@ -72,6 +72,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Sync fix 2 ("popup_failed_to_open"): pressing Sync now with an expired key used to try a quiet renewal first, which used up the tap so the browser then refused to open Google's pop-up. Now it opens the pop-up straight away.
 - Ticked checklist lines in a note (editor and preview) look the same as unticked ones: no strikethrough, no grey text. (The Tasks, Calendar and Timeline pages still strike through done tasks.)
 - Categories: a new label on each note (one or none): Work, Family, Hobby, Community, Personal to start. Left menu > Categories (+ to add, rename, recolour, remove); note details panel has a Category drop-down; the picking bar has a Category icon for several notes at once. Notes show a coloured dot. The category travels with the note through Drive sync and backups; the list and colours are kept on each device. Tasks do not use it yet.
+- Checklist display: a checkbox whose text sits on the next line (common when pasting a list from the web) now shows its text beside the box in Preview. In the note details panel, "Tidy up" moves the text beside the box in the note itself.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

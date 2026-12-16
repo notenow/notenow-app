@@ -36,3 +36,20 @@ function setHeading(lines, kind) {
     return level && !same ? `${'#'.repeat(level)} ${bare}` : bare;
   });
 }
+
+// A checkbox with no text, followed by its text on the next line(s):  "- [x]" / "" / "Buy milk"  ->  "- [x] Buy milk".
+const EMPTY_TASK = /^(\s*[-*+]\s+\[[ xX]\])\s*$/;
+const NOT_TEXT = /^(\s{0,3}#{1,6}\s|\s*```|\s*>|\s*([-*+]|\d+[.)])\s|\s*(-{3,}|\*{3,}|_{3,})\s*$|\s*\|)/;
+export function tidyChecklists(body) {
+  const lines = String(body || '').split('\n'), out = [];
+  let changed = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const m = EMPTY_TASK.exec(lines[i]);
+    if (!m) { out.push(lines[i]); continue; }
+    let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
+    const buf = []; while (j < lines.length && lines[j].trim() && !NOT_TEXT.test(lines[j])) buf.push(lines[j++].trim());
+    if (!buf.length) { out.push(lines[i]); continue; }
+    out.push(`${m[1]} ${buf.join(' ')}`); changed++; i = j - 1;
+  }
+  return { body: out.join('\n'), changed };
+}
