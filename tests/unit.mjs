@@ -248,3 +248,20 @@ console.log('photo text tests passed');
   console.log(c ? 'ok   an empty box followed by another item is left alone' : 'FAIL left alone ' + h2);
   if (!(a && b && c)) process.exitCode = 1;
 }
+
+// ---- tags box: the tag line
+{
+  const T = await import('../js/text/tags.js');
+  const a = T.addTagToBody('Hello world', 'Work') === '#work\n\nHello world';
+  const b = T.addTagToBody('#work\n\nHello', 'ads') === '#work #ads\n\nHello';
+  const c = T.addTagToBody('#work\n\nHello', 'WORK') === '#work\n\nHello';
+  const d = T.addTagToBody('text #inline here', 'inline') === 'text #inline here';
+  const e = T.removeTagFromBody('#work #ads\n\nHello', 'work');
+  const f = T.removeTagFromBody('#work\n\nHello', 'work');
+  const g = T.removeTagFromBody('text #inline', 'inline');
+  const h = T.cleanTag('  #My New Tag!  ') === 'my-new-tag' && T.cleanTag('123') === '' && T.cleanTag('') === '';
+  const i = JSON.stringify(T.tagLineTags('#a #b/c\n\nx #z')) === '["a","b/c"]' && T.tagLineTags('# Heading\n#x').length === 0;
+  const ok = a && b && c && d && e.body === '#ads\n\nHello' && e.removed && f.body === 'Hello' && f.removed && !g.removed && g.body === 'text #inline' && h && i;
+  console.log(ok ? 'ok   tag line helpers' : 'FAIL tag line helpers ' + JSON.stringify([a, b, c, d, e, f, g, h, i]));
+  if (!ok) process.exitCode = 1;
+}

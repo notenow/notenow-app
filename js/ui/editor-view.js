@@ -17,6 +17,7 @@ import { openTaskEditor } from './task-editor.js';
 import { openShare } from './share-dialog.js';
 import { followLink } from './back-button.js';
 import { createCursorPill } from './cursor-pill.js';
+import { mountTagBox } from './tag-box.js';
 import { openMoreMenu, openChoiceMenu } from './more-menu.js';
 import { openAttachMenu, closeAttachMenu, insertPhotos } from './attach.js';
 import { fillImages } from '../data/images.js';
@@ -25,6 +26,7 @@ import { parseTaskLine } from '../text/tasks.js';
 import { toast } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
 
+let tagBox = null;
 let el, editor = null, shownId = null, shownPreview = null, bound = false, buildToken = 0;
 
 export function mountEditorView(root) {
@@ -37,10 +39,16 @@ function onChange(info) {
   if (state.view !== 'notes') return;
   const n = getNote(state.selectedId);
   if (!n) { shownId = null; return showEmpty(); }
+  if (info && info.type === 'bodyfix' && info.id === shownId && state.preview) { refreshPreview(n); return updateMeta(n); }
   if (info && info.type === 'bodyfix' && info.id === shownId && !state.preview) { if (editor && editor.getValue() !== n.body) editor.setValue(n.body); return updateMeta(n); }
   const external = info && ['loaded', 'synced', 'deleted', 'bodyfix'].includes(info.type);
   if (n.id !== shownId || state.preview !== shownPreview || external && !isTyping()) return build(n);
   updateMeta(n);
+}
+function refreshPreview(n) {
+  const body = el.querySelector('[data-body]'); if (!body) return;
+  body.innerHTML = `<div class="note-content">${renderMarkdown(n.body, { titles: new Set(listNotes().map((x) => x.title.toLowerCase())) })}</div>`;
+  fillImages(body);
 }
 function isTyping() { return el.contains(document.activeElement) && document.activeElement.matches('textarea,.cm-content,input'); }
 
@@ -97,9 +105,11 @@ function build(n) {
     <div class="table-bar" data-tablebar hidden>${[['next', 'Next cell'], ['row+', '+ Row'], ['col+', '+ Column'], ['row-', '− Row'], ['col-', '− Column'], ['tidy', 'Tidy']].map(([k, l]) => `<button class="btn small" data-tbl="${k}">${l}</button>`).join('')}</div>
     <div class="write-scroll"><div class="write-col">
       <input class="note-title" aria-label="Note title" value="${esc(n.title)}">
+      <div class="note-tags" data-tagbox></div>
       <div class="note-meta" data-meta></div>
       <div class="write-body" data-body></div>
     </div></div>`;
+  tagBox = mountTagBox(el.querySelector('[data-tagbox]'), n.id);
   updateMeta(n);
   const body = el.querySelector('[data-body]');
   if (state.preview) {
@@ -134,8 +144,8 @@ function updateTableBar() {
 function updateMeta(n) {
   const m = el.querySelector('[data-meta]');
   if (!m) return;
-  const tags = noteTags(n).map((t) => `#${esc(t)}`);
-  const parts = [n.folder ? esc(n.folder) : 'No folder', ...(tags.length ? [tags.slice(0, 4).join(' ')] : []), editedLabel(n.updated)];
+  if (tagBox) tagBox.refresh(n);
+  const parts = [n.folder ? esc(n.folder) : 'No folder', editedLabel(n.updated)];
   m.innerHTML = parts.join(' &nbsp;·&nbsp; ');
   const t = el.querySelector('.note-title');
   if (t && document.activeElement !== t && !titleDirty && t.value !== n.title) t.value = n.title;

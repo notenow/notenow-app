@@ -77,6 +77,7 @@ functions. The editor is swappable (`js/editor/editor.js`). All Google code is i
 | `data/export-doc.js` | Makes a PDF print page or a Word file from one or more notes |
 | `data/categories.js` | The category list (Work, Family...), colours, add / rename / remove |
 | `ui/categories-dialog.js` | The Categories box |
+| `ui/tag-box.js` | The small tags row under the note title (chips, add with suggestions) |
 | `ui/page-bar.js` | Phone bottom bar (menu, page name, +) on Tasks, Calendar, Timeline, Pages |
 | `ui/new-task.js` | The small "New task" box |
 | `ui/folder-dropdown.js` | The list title drop-down: search and jump to a folder |

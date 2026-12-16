@@ -73,6 +73,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Ticked checklist lines in a note (editor and preview) look the same as unticked ones: no strikethrough, no grey text. (The Tasks, Calendar and Timeline pages still strike through done tasks.)
 - Categories: a new label on each note (one or none): Work, Family, Hobby, Community, Personal to start. Left menu > Categories (+ to add, rename, recolour, remove); note details panel has a Category drop-down; the picking bar has a Category icon for several notes at once. Notes show a coloured dot. The category travels with the note through Drive sync and backups; the list and colours are kept on each device. Tasks do not use it yet.
 - Checklist display: a checkbox whose text sits on the next line (common when pasting a list from the web) now shows its text beside the box in Preview. In the note details panel, "Tidy up" moves the text beside the box in the note itself.
+- Tags box: small tag chips under the note title with a "+ tag" box. Typing shows suggestions from tags you already use (Enter, comma or space adds one). The x removes a tag. Tags are written as #words on the first line of the note, so sync, search and the tag lists work as before; a tag typed inside the text shows as a dashed chip without an x.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

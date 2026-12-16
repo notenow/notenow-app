@@ -205,3 +205,19 @@
 .cat-add input{flex:1;min-width:0;background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;padding:0 12px;height:var(--tap)}
 .nl-selcount b{font-weight:700}
 @media (max-width:699px){.nl-selbar .sel-word{display:none}.nl-selbar{gap:4px}.nl-selbar .btn.ibtn{width:40px!important}}
+
+/* tags row under the title */
+.note-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;position:relative}
+.tag-chips{display:contents}
+.tag-chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 4px 0 8px;border-radius:999px;background:var(--bg-raised);border:1px solid var(--border-strong);color:var(--accent-ink,var(--accent));font-size:12px}
+.tag-chip.typed{padding:0 8px;border-style:dashed;color:var(--text-muted)}
+.tag-chip button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:var(--text-muted)}
+.tag-chip button:hover{background:var(--bg-active);color:var(--text-strong)}
+.tag-add{position:relative}
+.tag-input{width:84px;height:22px;box-sizing:border-box;background:transparent;border:1px dashed var(--border-strong);border-radius:999px;padding:0 8px;color:var(--text);font:inherit;font-size:12px;outline:0}
+.tag-input:focus{border-style:solid;border-color:var(--accent);width:130px}
+.tag-sugg{position:absolute;left:0;top:28px;z-index:60;min-width:170px;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:var(--radius);box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column}
+.tag-sugg[hidden]{display:none}
+.tag-sugg button{display:flex;justify-content:space-between;gap:14px;text-align:left;height:34px;align-items:center;padding:0 10px;border-radius:7px;color:var(--text-soft);font-size:14px;white-space:nowrap}
+.tag-sugg button.on,.tag-sugg button:hover{background:var(--bg-active);color:var(--text-strong)}
+@media (max-width:699px){.tag-input{font-size:16px;height:26px}.tag-chip{height:26px}}
