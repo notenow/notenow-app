@@ -39,8 +39,8 @@ export function importZip() {
       for (const n of incoming) {
         const twin = listNotes().find((o) => o.title.toLowerCase() === n.title.toLowerCase() && (o.folder || '') === (n.folder || ''));
         if (twin && twin.body === n.body) { same++; continue; }
-        if (twin) { createNote({ title: `${n.title} (imported)`, folder: n.folder, body: n.body }); copies++; continue; }
-        createNote({ title: n.title, folder: n.folder, body: n.body, created: n.created, updated: n.updated }); added++;
+        if (twin) { createNote({ title: `${n.title} (imported)`, folder: n.folder, category: n.category, body: n.body }); copies++; continue; }
+        createNote({ title: n.title, folder: n.folder, category: n.category, body: n.body, created: n.created, updated: n.updated }); added++;
       }
       toast(`Import done: ${added} new, ${copies} saved as "(imported)" copies, ${same} already here.${pics ? ` ${pics} photos restored.` : ''}`, 6000);
     } catch (e) { toast(`Import did not work: ${e.message}`, 6000); }

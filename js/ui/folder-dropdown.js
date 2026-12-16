@@ -1,4 +1,5 @@
 // folder-dropdown.js - tap the list title ("All notes") to get a panel: search, then every folder to jump to.
+import { categoryCounts } from '../data/categories.js';
 import { state, setState } from '../state.js';
 import { listNotes } from '../data/notes.js';
 import { folderCounts, tagCounts } from '../data/query.js';
@@ -26,6 +27,7 @@ function rows(q) {
   if (!f || 'all notes'.includes(f)) add('All notes', notes.length, { filter: { kind: 'all' } }, 'note', cur.kind === 'all' && !state.search);
   add('Daily notes', null, { filter: { kind: 'daily' } }, 'sun', cur.kind === 'daily');
   for (const [name, c] of folderCounts(notes, getSetting('extraFolders'))) add(name, c, { filter: { kind: 'folder', value: name } }, 'folder', cur.kind === 'folder' && cur.value === name);
+  for (const [name, c] of categoryCounts(notes).rows) add(name, c, { filter: { kind: 'category', value: name } }, 'tag', cur.kind === 'category' && cur.value === name);
   for (const [name, c] of tagCounts(notes)) add(`#${name}`, c, { filter: { kind: 'tag', value: name } }, 'tag', cur.kind === 'tag' && cur.value === name);
   return out;
 }

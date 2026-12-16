@@ -40,7 +40,7 @@ function makeNote(p) {
   const now = Date.now();
   return { id: p.id || uid(), title: p.title || 'Untitled', folder: p.folder || '', body: p.body || '',
     created: p.created || now, updated: p.updated || now, driveId: p.driveId || '', remoteModified: p.remoteModified || '',
-    dirty: p.dirty !== undefined ? p.dirty : true, sample: !!p.sample, pinned: !!p.pinned };
+    dirty: p.dirty !== undefined ? p.dirty : true, sample: !!p.sample, pinned: !!p.pinned, category: p.category || '' };
 }
 // Titles must be different so [[links]] can find the right note.
 export function uniqueTitle(base, exceptId) {
@@ -97,6 +97,14 @@ export function setPinned(ids, pinned) {
     const n = getNote(id); if (!n || !!n.pinned === pinned) continue;
     n.pinned = pinned; n.dirty = true; saveSoon(id);
     emit('notes', { type: 'updated', id, patch: { pinned } });
+  }
+}
+// Give notes a category ('' = none). Like pinning, this does not change the "edited" time.
+export function setCategory(ids, category) {
+  for (const id of ids) {
+    const n = getNote(id); if (!n || (n.category || '') === category) continue;
+    n.category = category; n.dirty = true; saveSoon(id);
+    emit('notes', { type: 'updated', id, patch: { category } });
   }
 }
 export function renameFolder(from, to) {

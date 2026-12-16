@@ -2,7 +2,7 @@
 import { emit } from './util/events.js';
 export const state = {
   view: 'notes',            // 'notes' | 'tasks' | 'calendar' | 'timeline' | 'dashboard'
-  filter: { kind: 'all' },  // {kind:'all'} | {kind:'folder', value} | {kind:'tag', value} | {kind:'daily'}
+  filter: { kind: 'all' },  // {kind:'all'} | {kind:'folder', value} | {kind:'tag', value} | {kind:'category', value ('' = none)} | {kind:'daily'}
   search: '',
   selectedId: null,
   preview: false,           // editor shows rendered preview instead of the text

@@ -2,9 +2,10 @@
 // In calendar views it shows the selected day (that part lives in day-panel.js).
 import { state, setState } from '../state.js';
 import { on } from '../util/events.js';
+import { getCategories, addCategory } from '../data/categories.js';
 import { esc, toast } from '../util/dom.js';
 import { getSetting, setSetting } from '../data/settings.js';
-import { getNote, listNotes, updateNote, deleteNote, restoreNote, setPinned } from '../data/notes.js';
+import { getNote, listNotes, updateNote, deleteNote, restoreNote, setPinned, setCategory } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { extractOutline } from '../text/outline.js';
 import { followLink } from './back-button.js';
@@ -47,6 +48,7 @@ function render() {
     <section><div class="label">Tasks here</div><div class="rp-text">${tasks.length ? `${open} open, ${onCal} on calendar` : 'No tasks. Start a line with - [ ]'}</div></section>
     <section><div class="label">Details</div>
       <label class="field small"><span>Folder</span><select data-folder><option value="">No folder</option>${folders.map((f) => `<option${f === n.folder ? ' selected' : ''}>${esc(f)}</option>`).join('')}<option value="__new">New folder…</option></select></label>
+      <label class="field small"><span>Category</span><select data-category><option value="">No category</option>${getCategories().map((c) => `<option${c.name === n.category ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="__new">New category…</option></select></label>
       <label class="check"><input type="checkbox" data-pin${n.pinned ? ' checked' : ''}> Pin to the top of the list</label>
       <button class="btn danger rp-del" data-act="delete">${icon('trash', 16)}Delete note</button></section></div>`;
 }
@@ -87,6 +89,11 @@ async function onClick(e) {
   }
 }
 async function onChange(e) {
+  if (e.target.matches('[data-category]')) {
+    let v = e.target.value;
+    if (v === '__new') { v = addCategory((await askText('New category', 'Category name', '', 'Create')) || ''); }
+    setCategory([state.selectedId], v); return;
+  }
   if (e.target.matches('[data-pin]')) { setPinned([state.selectedId], e.target.checked); return; }
   if (!e.target.matches('[data-folder]')) return;
   const n = getNote(state.selectedId);

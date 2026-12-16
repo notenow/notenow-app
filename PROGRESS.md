@@ -15,6 +15,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 
 ## Needs testing by Eric with real Google
 (The sync, conflict and calendar logic IS tested against a pretend Google in `tests/browser6.js` and passes. What the pretend Google cannot prove: the real sign-in pop-up and consent screens, real permissions, real network behaviour.)
+- Categories: set one on a note, sync, and check the other device shows the same category. (The category list and colours themselves are not synced; a new name that arrives is added automatically.)
 - Share to NoteNow: after re-installing the app, share a web page from Chrome/another app and choose NoteNow; a note should appear in the Shared folder. (Android decides this, it cannot be tested from here.)
 - Task with a time and "Remind me": the Google event should be 1 hour long at that time, with a pop-up reminder (at the time / 10 min / 30 min / 1 hour / 1 day before). A task with no time and "The day before, at 9:00" should be an all-day event with a reminder at 9:00 the day before. Check the phone really buzzes.
 - Sign in (Settings > Sign in with Google), the unverified-app warning, consent screen
@@ -70,6 +71,7 @@ Working folder: `/home/user/notenow-app` (clone of notenow/notenow-app, branch m
 - Sync fix: if Google refuses the sign-in key (401) the app now gets a new one by itself and tries again, instead of showing "Sync failed" until you sign out and in. The failure message now also says why (for example "Google Drive said 403").
 - Sync fix 2 ("popup_failed_to_open"): pressing Sync now with an expired key used to try a quiet renewal first, which used up the tap so the browser then refused to open Google's pop-up. Now it opens the pop-up straight away.
 - Ticked checklist lines in a note (editor and preview) look the same as unticked ones: no strikethrough, no grey text. (The Tasks, Calendar and Timeline pages still strike through done tasks.)
+- Categories: a new label on each note (one or none): Work, Family, Hobby, Community, Personal to start. Left menu > Categories (+ to add, rename, recolour, remove); note details panel has a Category drop-down; the picking bar has a Category icon for several notes at once. Notes show a coloured dot. The category travels with the note through Drive sync and backups; the list and colours are kept on each device. Tasks do not use it yet.
 - Accent colour is now bright orange (#ff6f28) with dark text.
 - Share button: turns a note into WhatsApp-style text (copy / share / open WhatsApp).
 - All column lines can be dragged to resize (double-click resets; widths remembered).

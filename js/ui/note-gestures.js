@@ -2,10 +2,11 @@
 import { state, setState } from '../state.js';
 import { emit, on } from '../util/events.js';
 import { toast, esc } from '../util/dom.js';
+import { getCategories, addCategory, colorVar } from '../data/categories.js';
 import { exportPdf, exportWord } from '../data/export-doc.js';
 import { askConfirm, askText } from './dialog.js';
 import { openChoiceMenu } from './more-menu.js';
-import { deleteNote, getNote, listNotes, updateNote, restoreNote, setPinned } from '../data/notes.js';
+import { deleteNote, getNote, listNotes, updateNote, restoreNote, setPinned, setCategory } from '../data/notes.js';
 import { folderCounts } from '../data/query.js';
 import { getSetting } from '../data/settings.js';
 
@@ -32,9 +33,10 @@ function paint() {
     pin.title = pin.ariaLabel = allPinned ? 'Unpin' : 'Pin to the top';
   }
   const exp = el.querySelector('[data-selexport]'); if (exp) exp.disabled = !picked.size;
+  const cat = el.querySelector('[data-selcat]'); if (cat) cat.disabled = !picked.size;
   const all = el.querySelector('[data-selall]'), ids = getIds ? getIds() : [];
   if (all) all.title = all.ariaLabel = ids.length && ids.every((id) => picked.has(id)) ? 'Pick none' : 'Pick all';
-  if (count) count.textContent = n ? `${n} selected` : 'Tap notes to pick';
+  if (count) count.innerHTML = n ? `<b>${n}</b><span class="sel-word"> selected</span>` : '<span class="sel-word">Tap notes to pick</span>';
   if (del) del.disabled = !n;
 }
 function enter(id) {
@@ -86,6 +88,16 @@ function moveTo(ids, folder) {
   exitSelect();
   toast(folder ? `${ids.length} note${ids.length === 1 ? '' : 's'} grouped into “${folder}”.` : `${ids.length} note${ids.length === 1 ? '' : 's'} taken out of their group.`);
 }
+function categoryMenu(anchor) {
+  const ids = [...picked];
+  if (!ids.length) return toast('Pick some notes first.');
+  const put = (c) => { setCategory(ids, c); exitSelect(); toast(c ? `${ids.length} note${ids.length === 1 ? '' : 's'} set to “${c}”.` : 'Category taken off.'); };
+  openChoiceMenu(anchor, [
+    ...getCategories().map((c) => ({ label: `<span class="cat-chip"><i style="background:${colorVar(c.color)}"></i>${esc(c.name)}</span>`, run: () => put(c.name) })),
+    { label: 'No category', run: () => put('') },
+    { label: '＋ New category…', run: async () => { const name = addCategory((await askText('New category', 'Category name', '', 'Create')) || ''); if (name) put(name); } },
+  ]);
+}
 function exportMenu(anchor) {
   const notes = [...picked].map((id) => getNote(id)).filter(Boolean);
   if (!notes.length) return toast('Pick some notes first.');
@@ -115,6 +127,7 @@ export function initNoteGestures(root, idsFn) {
       const pin = ids.some((id) => !(getNote(id) || {}).pinned);        // any not pinned: pin them all, else unpin
       setPinned(ids, pin); exitSelect(); return toast(pin ? 'Pinned to the top.' : 'Unpinned.');
     }
+    if (e.target.closest('[data-selcat]')) return categoryMenu(e.target.closest('[data-selcat]'));
     if (e.target.closest('[data-selexport]')) return exportMenu(e.target.closest('[data-selexport]'));
     if (e.target.closest('[data-selgroup]')) return groupMenu(e.target.closest('[data-selgroup]'));
     if (e.target.closest('[data-seldelete]')) return void deleteIds([...picked]);

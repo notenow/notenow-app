@@ -7,6 +7,7 @@ export function filterNotes(notes, filter, search) {
   let list = notes;
   if (filter.kind === 'folder') list = list.filter((n) => (n.folder || '') === filter.value);
   else if (filter.kind === 'tag') list = list.filter((n) => noteTags(n).includes(filter.value));
+  else if (filter.kind === 'category') list = list.filter((n) => (n.category || '') === filter.value);
   else if (filter.kind === 'daily') list = list.filter((n) => noteTags(n).includes('daily'));
   const q = (search || '').trim().toLowerCase();
   if (q) list = list.filter((n) => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q));

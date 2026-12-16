@@ -12,7 +12,7 @@ import { syncImages, isImageFile } from './image-sync.js';
 const INDEX = '_index.json';
 const fileName = (title) => `${title.replace(/[\\/:*?"<>|]/g, '-').trim() || 'Untitled'}.md`;
 const titleOf = (name) => name.replace(/\.md$/i, '');
-const props = (n) => ({ noteId: n.id, folder: (n.folder || '').slice(0, 80), pinned: n.pinned ? '1' : '0' });
+const props = (n) => ({ noteId: n.id, folder: (n.folder || '').slice(0, 80), pinned: n.pinned ? '1' : '0', category: (n.category || '').slice(0, 40) });
 
 // askConflict(note, remoteText) must answer 'local' or 'remote'.
 export async function runSync({ askConflict }) {
@@ -39,7 +39,7 @@ export async function runSync({ askConflict }) {
     const title = local && fileName(local.title) === f.name ? local.title : titleOf(f.name);
     const remoteId = f.appProperties && f.appProperties.noteId;
     applySynced({ id: localId || (remoteId && !getNote(remoteId) ? remoteId : undefined), title, folder: (f.appProperties && f.appProperties.folder) || '',
-      pinned: !!(f.appProperties && f.appProperties.pinned === '1'), body: text, driveId: f.id, remoteModified: f.modifiedTime, updated: Date.parse(f.modifiedTime) || Date.now() });
+      pinned: !!(f.appProperties && f.appProperties.pinned === '1'), category: (f.appProperties && f.appProperties.category) || '', body: text, driveId: f.id, remoteModified: f.modifiedTime, updated: Date.parse(f.modifiedTime) || Date.now() });
     stats.pulled++;
   }
 
@@ -77,7 +77,7 @@ export async function runSync({ askConflict }) {
 
 async function writeIndex(folderId, existing) {
   const notes = listNotes().filter((n) => n.driveId).map((n) => ({
-    id: n.id, file: fileName(n.title), title: n.title, folder: n.folder, tags: noteTags(n), links: extractLinks(n.body),
+    id: n.id, file: fileName(n.title), title: n.title, folder: n.folder, category: n.category || '', tags: noteTags(n), links: extractLinks(n.body),
     tasks: extractTasks(n).map((t) => ({ text: t.text, done: t.done, start: t.start, due: t.due, cal: t.cal })), updated: n.updated,
   }));
   await saveFile({ id: existing && existing.id, folderId, name: INDEX, mime: 'application/json', content: JSON.stringify({ version: 1, notes }, null, 1) });

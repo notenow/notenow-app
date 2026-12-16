@@ -191,3 +191,17 @@
 /* templates box */
 .tpl-use{flex:1;text-align:left;border:0;background:transparent;color:var(--text-strong);font:inherit;font-weight:600;padding:10px 4px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dlg-body textarea{width:100%;box-sizing:border-box;background:var(--bg-raised);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:10px;font-size:14px}
+
+/* categories */
+.cat-chip{display:inline-flex;align-items:center;gap:6px;color:var(--text-soft)}
+.cat-chip i,.cat-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.cat-dot{margin-right:8px}
+.card-foot .cat-chip{margin-right:8px}
+.cat-row{gap:10px}
+.cat-swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--border-strong);flex:none;cursor:pointer}
+.cat-name{flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text-strong);font:inherit;font-weight:600;padding:8px}
+.cat-name:focus{border-color:var(--accent);outline:0;background:var(--bg-raised)}
+.cat-add{display:flex;gap:8px}
+.cat-add input{flex:1;min-width:0;background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;padding:0 12px;height:var(--tap)}
+.nl-selcount b{font-weight:700}
+@media (max-width:699px){.nl-selbar .sel-word{display:none}.nl-selbar{gap:4px}.nl-selbar .btn.ibtn{width:40px!important}}

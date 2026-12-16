@@ -9,6 +9,8 @@ import { getSetting, setSetting } from '../data/settings.js';
 import { listNotes, createNote, openDailyNote } from '../data/notes.js';
 import { folderCounts, tagCounts } from '../data/query.js';
 import { icon } from './icons.js';
+import { categoryCounts, colorVar } from '../data/categories.js';
+import { openCategories } from './categories-dialog.js';
 import { openTemplates } from './templates-dialog.js';
 import { openTrash } from './trash-dialog.js';
 import { openSettings } from './settings-dialog.js';
@@ -61,6 +63,7 @@ function fullShell() {
     <nav class="lp-nav" data-nav aria-label="Main"></nav>
     <div class="lp-pages"><div class="label lp-label">Pages<button class="mini" data-act="add-page" aria-label="Add a page">${icon('plus', 14)}</button></div><div data-pages></div></div>
     <div class="lp-scroll"><div><div class="label lp-label">Folders<button class="mini" data-act="new-folder" aria-label="New folder">${icon('plus', 14)}</button></div><div data-folders class="lp-folders"></div></div>
+    <div><div class="label lp-label">Categories<button class="mini" data-act="manage-categories" aria-label="Add or change categories" title="Add or change categories">${icon('plus', 14)}</button></div><div data-cats class="lp-folders"></div></div>
     <div><div class="label lp-label">Tags</div><div data-tags class="lp-tags"></div></div></div>
     <div class="lp-foot"><span class="dot" data-dot></span><button data-act="sync" data-sync class="lp-sync" title="Sync now"></button>
       <button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear')}</button></div>`;
@@ -78,6 +81,9 @@ function fillFull() {
     `<button class="folder-item${state.view === 'notes' && state.filter.kind === 'folder' && state.filter.value === f ? ' on' : ''}" data-act="folder" data-value="${esc(f)}">
       <span>${icon('folder', 16)}${esc(f)}</span><span class="muted">${c}</span></button>`).join('')
     : '<div class="muted lp-empty">No folders yet</div>';
+  const cc = categoryCounts(notes), onCat = (v) => state.view === 'notes' && state.filter.kind === 'category' && state.filter.value === v;
+  const catRow = (name, c, color, value) => `<button class="folder-item${onCat(value) ? ' on' : ''}" data-act="category" data-value="${esc(value)}"><span><span class="cat-dot" style="background:${color}"></span>${esc(name)}</span><span class="muted">${c}</span></button>`;
+  el.querySelector('[data-cats]').innerHTML = cc.rows.map(([n, c, col]) => catRow(n, c, colorVar(col), n)).join('') + (cc.rows.length ? catRow('No category', cc.none, 'var(--border-strong)', '') : '');
   const tags = tagCounts(notes);
   el.querySelector('[data-tags]').innerHTML = tags.length ? tags.slice(0, 40).map(([t]) =>
     `<button class="chip${state.filter.kind === 'tag' && state.filter.value === t ? ' on' : ''}" data-act="tag" data-value="${esc(t)}">#${esc(t)}</button>`).join('')
@@ -154,6 +160,8 @@ async function onClick(e) {
     openPage(b.dataset.id); closeDrawers();
   }
   else if (act === 'folder') { setState({ view: 'notes', filter: { kind: 'folder', value: b.dataset.value }, search: '' }); closeDrawers(); }
+  else if (act === 'category') { setState({ view: 'notes', filter: { kind: 'category', value: b.dataset.value }, search: '' }); closeDrawers(); }
+  else if (act === 'manage-categories') { closeDrawers(); openCategories(); }
   else if (act === 'tag') { setState({ view: 'notes', filter: { kind: 'tag', value: b.dataset.value }, search: '' }); closeDrawers(); }
   else if (act === 'new-folder') {
     const name = await askText('New folder', 'Folder name');

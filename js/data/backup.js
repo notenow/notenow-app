@@ -14,7 +14,7 @@ export async function exportZip(notes, images = []) {
     while (used.has(path.toLowerCase())) path = `${dir ? dir + '/' : ''}${safe(n.title)} (${k++}).md`;
     used.add(path.toLowerCase());
     files.push({ name: path, data: n.body, date: new Date(n.updated) });
-    meta.push({ path, id: n.id, title: n.title, folder: n.folder || '', created: n.created, updated: n.updated });
+    meta.push({ path, id: n.id, title: n.title, folder: n.folder || '', category: n.category || '', created: n.created, updated: n.updated });
   }
   for (const im of images) files.push({ name: `_images/${im.id}.${im.ext}`, data: im.bytes });
   files.push({ name: META, data: JSON.stringify({ app: 'NoteNow', version: 1, exported: new Date().toISOString(), notes: meta }, null, 1) });
@@ -39,7 +39,7 @@ export async function readNotesFromZip(buffer) {
     const parts = e.name.split('/');
     const file = parts.pop().replace(/\.(md|markdown|txt)$/i, '');
     const m = byPath.get(e.name);
-    out.push({ title: m ? m.title : file, folder: m ? m.folder : parts.join('/'), body: textOf(await e.bytes()), id: m && m.id, created: m && m.created, updated: m && m.updated });
+    out.push({ title: m ? m.title : file, folder: m ? m.folder : parts.join('/'), category: m ? m.category || '' : '', body: textOf(await e.bytes()), id: m && m.id, created: m && m.created, updated: m && m.updated });
   }
   return out;
 }
